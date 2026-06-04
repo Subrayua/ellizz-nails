@@ -1,0 +1,21 @@
+{
+  "name": "nails-whatsapp-bot",
+  "version": "1.0.0",
+  "description": "Ellizz.Nails — WhatsApp бот для онлайн-запису. Спільна SQLite БД з Telegram ботом та Flask сайтом.",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js",
+    "dev":   "node --watch bot.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "dotenv":            "^16.4.5",
+    "qrcode-terminal":   "^0.12.0",
+    "sqlite3":           "^5.1.7",
+    "whatsapp-web.js":   "^1.23.0"
+  },
+  "author": "Ellizz.Nails",
+  "license": "UNLICENSED"
+}
