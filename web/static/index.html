@@ -1010,20 +1010,102 @@ footer {
   animation: progress .8s var(--transition) forwards;
 }
 
-/* ═══ TOAST ═══ */
-.toast {
-  position: fixed; bottom: 30px; right: 30px;
-  background: var(--charcoal); color: var(--white);
-  padding: 16px 24px; border-radius: 14px;
-  font-size: .85rem; font-weight: 300; max-width: 320px;
-  box-shadow: 0 12px 40px rgba(0,0,0,.2);
-  transform: translateY(80px); opacity: 0;
-  transition: all .4s var(--transition); z-index: 8000;
-  border-left: 3px solid var(--lavender-deep);
+/* ═══ TOAST (Sonner-style) ═══ */
+#toast-container {
+  position: fixed; bottom: 24px; right: 24px;
+  z-index: 8000;
+  display: flex; flex-direction: column-reverse;
+  gap: 8px;
+  pointer-events: none;
+  max-width: 360px;
+  width: 100%;
 }
-.toast.show { transform: translateY(0); opacity: 1; }
-.toast.error { border-color: #e07070; }
-.toast.success { border-color: #80c8a0; }
+@media (max-width: 420px) {
+  #toast-container {
+    left: 16px; right: 16px; bottom: 16px;
+    max-width: none;
+  }
+}
+.sonner-toast {
+  pointer-events: auto;
+  background: var(--charcoal);
+  color: var(--white);
+  padding: 14px 20px;
+  padding-right: 32px;
+  border-radius: 12px;
+  font-size: .85rem;
+  font-weight: 300;
+  line-height: 1.4;
+  box-shadow: 0 12px 40px rgba(0,0,0,.2);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-left: 3px solid var(--lavender-mid);
+  animation: toastIn .35s var(--transition) forwards;
+  cursor: grab;
+  user-select: none;
+}
+.sonner-toast.dragging { cursor: grabbing; transition: none; }
+.sonner-toast.removing {
+  animation: toastOut .25s var(--transition) forwards;
+}
+.sonner-toast.success { border-left-color: #80c8a0; }
+.sonner-toast.error { border-left-color: #e07070; }
+.sonner-toast .sonner-icon {
+  flex-shrink: 0;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+}
+.sonner-toast.default .sonner-icon { display: none; }
+.sonner-toast.success .sonner-icon { background: #80c8a0; color: #1a3a2a; }
+.sonner-toast.error .sonner-icon { background: #e07070; color: #3a1a1a; }
+.sonner-toast .sonner-content { flex: 1; min-width: 0; }
+.sonner-toast .sonner-close {
+  position: absolute; top: 8px; right: 10px;
+  background: none; border: none; color: rgba(255,255,255,.35);
+  cursor: pointer; font-size: 14px; line-height: 1;
+  padding: 2px; transition: color .2s;
+}
+.sonner-toast .sonner-close:hover { color: rgba(255,255,255,.7); }
+.sonner-toast .sonner-progress {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: rgba(255,255,255,.12);
+}
+.sonner-toast .sonner-progress::after {
+  content: ''; display: block; height: 100%;
+  background: rgba(255,255,255,.25);
+  animation: sonnerShrink 4s linear forwards;
+}
+.sonner-toast.error .sonner-progress::after {
+  animation-duration: 6s;
+}
+.sonner-toast.success .sonner-progress::after {
+  background: rgba(128,200,160,.5);
+}
+.sonner-toast.error .sonner-progress::after {
+  background: rgba(224,112,112,.5);
+}
+
+@keyframes toastIn {
+  from { transform: translateY(20px) scale(.96); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes toastOut {
+  from { transform: translateX(0); opacity: 1; }
+  to   { transform: translateX(40px); opacity: 0; }
+}
+@keyframes sonnerShrink {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
 
 /* ═══ KEYFRAMES ═══ */
 @keyframes fadeUp { to { opacity: 1; transform: none; } }
@@ -1188,7 +1270,6 @@ footer {
   .footer-copy { font-size: .65rem; }
   .footer-links { flex-wrap: wrap; justify-content: center; gap: 20px; }
   .footer-links a { font-size: .65rem; }
-  .toast { left: 18px; right: 18px; bottom: 18px; max-width: none; font-size: .8rem; }
   .booking-success { padding: 20px 10px; }
   .success-icon { font-size: 3rem; }
   .success-title { font-size: 1.6rem; }
@@ -1245,7 +1326,7 @@ footer {
 
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
-<div class="toast" id="toast"></div>
+<div id="toast-container"></div>
 
 <!-- NAV -->
 <nav id="navbar">
@@ -1997,13 +2078,69 @@ document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale')
 });
 
 /* ══════════════════════════════════════════
-   TOAST
+   TOAST (Sonner-style)
 ══════════════════════════════════════════ */
 function showToast(msg, type = '') {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = 'toast show ' + type;
-  setTimeout(() => t.classList.remove('show'), 4000);
+  const container = document.getElementById('toast-container');
+  const icons = { success: '✓', error: '✗' };
+  const t = document.createElement('div');
+  t.className = 'sonner-toast ' + (type || 'default');
+  t.innerHTML =
+    (icons[type] ? `<div class="sonner-icon">${icons[type]}</div>` : '') +
+    `<div class="sonner-content">${msg}</div>` +
+    `<button class="sonner-close" aria-label="Close">&times;</button>` +
+    `<div class="sonner-progress"></div>`;
+
+  container.appendChild(t);
+
+  let dismissTimer = setTimeout(dismiss, type === 'error' ? 6000 : 4000);
+  let dragState = null;
+
+  const closeBtn = t.querySelector('.sonner-close');
+  closeBtn.addEventListener('click', (e) => { e.stopPropagation(); dismiss(); });
+
+  function dismiss() {
+    if (t.classList.contains('removing')) return;
+    clearTimeout(dismissTimer);
+    t.classList.add('removing');
+    t.style.overflow = 'hidden';
+    setTimeout(() => t.remove(), 260);
+  }
+
+  // Swipe to dismiss (desktop + mobile)
+  t.addEventListener('pointerdown', (e) => {
+    dragState = { startX: e.clientX, startY: e.clientY, moved: false, t: Date.now() };
+    t.classList.add('dragging');
+    t.setPointerCapture(e.pointerId);
+  });
+  t.addEventListener('pointermove', (e) => {
+    if (!dragState) return;
+    const dx = e.clientX - dragState.startX;
+    const dy = e.clientY - dragState.startY;
+    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) dragState.moved = true;
+    if (dx > 0) {
+      t.style.translate = dx + 'px';
+      t.style.opacity = Math.max(0, 1 - dx / 200);
+    }
+  });
+  t.addEventListener('pointerup', (e) => {
+    if (!dragState) return;
+    const dx = e.clientX - dragState.startX;
+    t.classList.remove('dragging');
+    t.releasePointerCapture(e.pointerId);
+    if (dx > 100 && dragState.moved) {
+      t.style.transition = 'translate .2s var(--transition), opacity .2s var(--transition)';
+      t.style.translate = '120%';
+      t.style.opacity = '0';
+      setTimeout(() => t.remove(), 200);
+    } else {
+      t.style.transition = 'translate .3s var(--transition), opacity .3s var(--transition)';
+      t.style.translate = '0';
+      t.style.opacity = '1';
+      setTimeout(() => { t.style.transition = ''; }, 300);
+    }
+    dragState = null;
+  });
 }
 
 /* ══════════════════════════════════════════
