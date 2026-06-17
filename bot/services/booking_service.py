@@ -1,11 +1,11 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 from datetime import date, datetime, time, timedelta, timezone
 from sqlite3 import IntegrityError
 from zoneinfo import ZoneInfo
 
 from config import BOOKING_DAYS_AHEAD, RESERVE_MINUTES, TIMEZONE, WEEKDAY_SLOTS, WEEKEND_SLOTS
-from database import get_db, log_event, utc_now_iso
+from database import get_db, log_event, utc_now_iso, update_client_stats, find_or_create_client
 from locales import DEFAULT_LANGUAGE, format_date
 
 STATUS_RESERVED = "RESERVED"
@@ -20,10 +20,6 @@ class BookingError(Exception):
 
 
 class SlotUnavailableError(BookingError):
-    pass
-
-
-class ActiveBookingError(BookingError):
     pass
 
 
@@ -140,21 +136,6 @@ def reserve_slot(
         conn.execute("BEGIN IMMEDIATE")
         cleanup_expired_reservations(conn)
 
-        active = conn.execute(
-            """
-            SELECT id, status FROM bookings
-            WHERE user_id = ? AND status IN (?, ?, ?)
-            """,
-            (user_id, *ACTIVE_STATUSES),
-        ).fetchone()
-        if active and active["status"] in {STATUS_PENDING, STATUS_BOOKED}:
-            raise ActiveBookingError("User already has an active booking")
-        if active and active["status"] == STATUS_RESERVED:
-            conn.execute(
-                "UPDATE bookings SET status = ?, updated_at = ? WHERE id = ?",
-                (STATUS_CANCELED, now, active["id"]),
-            )
-
         day = date.fromisoformat(day_iso)
         if is_blocked_day(day_iso) or time_slot not in slots_for_date(day) or not is_future_slot(day, time_slot):
             raise SlotUnavailableError("Slot is unavailable")
@@ -218,6 +199,13 @@ def submit_booking_request(booking_id: int, user_id: int, name: str, phone: str 
             """,
             (name, phone or "", comment or "", STATUS_PENDING, now, booking_id),
         )
+        # Link or create client profile
+        if phone:
+            client_id = find_or_create_client(phone, name=name, language="uk", source="telegram")
+            conn.execute(
+                "UPDATE bookings SET client_id = ? WHERE id = ?",
+                (client_id, booking_id),
+            )
         row = conn.execute("SELECT * FROM bookings WHERE id = ?", (booking_id,)).fetchone()
         log_event("booking_pending", f"Booking {booking_id}: {row['date']} {row['time_slot']}", conn)
         return dict(row)
@@ -239,6 +227,8 @@ def approve_booking(booking_id: int) -> dict | None:
         )
         approved = conn.execute("SELECT * FROM bookings WHERE id = ?", (booking_id,)).fetchone()
         log_event("booking_approved", f"Booking {booking_id} approved by admin", conn)
+        if approved and approved["client_id"]:
+            update_client_stats(approved["client_id"])
         return dict(approved)
 
 
@@ -332,10 +322,15 @@ def get_booking(booking_id: int) -> dict | None:
 
 def cancel_booking(booking_id: int) -> bool:
     with get_db() as conn:
+        row = conn.execute(
+            "SELECT client_id FROM bookings WHERE id = ?", (booking_id,)
+        ).fetchone()
         cursor = conn.execute(
             "UPDATE bookings SET status = ?, updated_at = ? WHERE id = ? AND status IN (?, ?, ?)",
             (STATUS_CANCELED, utc_now_iso(), booking_id, STATUS_RESERVED, STATUS_PENDING, STATUS_BOOKED),
         )
+        if cursor.rowcount and row and row["client_id"]:
+            update_client_stats(row["client_id"])
         if cursor.rowcount:
             log_event("booking_canceled", f"Booking {booking_id} canceled", conn)
         return bool(cursor.rowcount)

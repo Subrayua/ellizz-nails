@@ -66,7 +66,7 @@ function getTakenSlots(date) {
  */
 function getBookingsForDate(date) {
   return query(
-    `SELECT id, time_slot, name, phone, comment, status
+    `SELECT id, time_slot, name, phone, comment, status, source, service
      FROM bookings
      WHERE date = ? AND status IN ('RESERVED','PENDING','BOOKED')
      ORDER BY time_slot`,
@@ -82,8 +82,8 @@ async function createBooking(data) {
   const result = await run(
     `INSERT INTO bookings
        (user_id, username, name, phone, date, time_slot, comment,
-        created_at, updated_at, language, source, source_user_id, service, status)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+        created_at, updated_at, language, source, source_user_id, service, status, client_id)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
     [
       data.user_id   || -phoneUserId,
       data.username  || 'whatsapp',
@@ -99,6 +99,7 @@ async function createBooking(data) {
       data.source_user_id || data.phone,
       data.service   || null,
       data.status    || 'PENDING',
+      data.client_id || null,
     ]
   );
   return result.lastID;
@@ -193,9 +194,85 @@ function markOutboundNotification(id, error = null) {
   );
 }
 
+// ─── CLIENTS ─────────────────────────────────────────────────────────────────
+
+async function findOrCreateClient(phone, name, language = 'uk', source = 'whatsapp') {
+  let row = await query(`SELECT id FROM clients WHERE phone = ?`, [phone]);
+  if (row.length) {
+    if (name) {
+      await run(`UPDATE clients SET name = ?, updated_at = ? WHERE id = ?`,
+        [name, new Date().toISOString(), row[0].id]);
+    }
+    return row[0].id;
+  }
+  const now = new Date().toISOString();
+  const r = await run(
+    `INSERT INTO clients (phone, name, language, source, created_at, updated_at)
+     VALUES (?,?,?,?,?,?)`,
+    [phone, name || '', language, source, now, now]
+  );
+  return r.lastID;
+}
+
+function getClientByPhone(phone) {
+  return query(`SELECT * FROM clients WHERE phone = ?`, [phone])
+    .then(rows => rows[0] || null);
+}
+
+function getClientById(id) {
+  return query(`SELECT * FROM clients WHERE id = ?`, [id])
+    .then(rows => rows[0] || null);
+}
+
+function getClientBookings(clientId, limit = 20) {
+  return query(
+    `SELECT id, date, time_slot, service, status, created_at
+     FROM bookings WHERE client_id = ? ORDER BY created_at DESC LIMIT ?`,
+    [clientId, limit]
+  );
+}
+
+async function updateClientStats(clientId) {
+  const rows = await query(
+    `SELECT
+       COUNT(*) as total_visits,
+       SUM(CASE WHEN status = 'BOOKED' THEN 1 ELSE 0 END) as total_booked,
+       SUM(CASE WHEN status = 'CANCELED' THEN 1 ELSE 0 END) as total_canceled,
+       MIN(date) as first_visit,
+       MAX(date) as last_visit
+     FROM bookings WHERE client_id = ?`,
+    [clientId]
+  );
+  const s = rows[0];
+  if (s && s.total_visits) {
+    await run(
+      `UPDATE clients SET
+         total_visits = ?, total_canceled = ?,
+         first_visit_date = ?, last_visit_date = ?,
+         updated_at = ?
+       WHERE id = ?`,
+      [s.total_visits, s.total_canceled,
+       s.first_visit, s.last_visit,
+       new Date().toISOString(), clientId]
+    );
+  }
+}
+
+function getAllClients(limit = 100) {
+  return query(
+    `SELECT id, phone, name, language, source,
+            total_visits, total_canceled,
+            first_visit_date, last_visit_date, notes, tags
+     FROM clients ORDER BY last_visit_date DESC LIMIT ?`,
+    [limit]
+  );
+}
+
 // ─── EXPORTS ─────────────────────────────────────────────────────────────────
 module.exports = {
   getDb,
+  query,
+  run,
   getTakenSlots,
   getBookingsForDate,
   createBooking,
@@ -207,4 +284,10 @@ module.exports = {
   getSetting,
   getPendingOutboundNotifications,
   markOutboundNotification,
+  findOrCreateClient,
+  getClientByPhone,
+  getClientById,
+  getClientBookings,
+  updateClientStats,
+  getAllClients,
 };

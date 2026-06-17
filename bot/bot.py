@@ -83,6 +83,9 @@ def build_app() -> Application:
     app.add_handler(CommandHandler("blockday", admin.blockday))
     app.add_handler(CommandHandler("freeslot", admin.freeslot))
     app.add_handler(CommandHandler("adminid", admin.adminid))
+    app.add_handler(CommandHandler("cliente", admin.cliente))
+    app.add_handler(CommandHandler("clientes", admin.clientes))
+    app.add_handler(CommandHandler("migrate", admin.migrate))
     app.add_handler(CallbackQueryHandler(admin.handle_booking_action, pattern="^admin:(confirm|cancel):\\d+$"))
 
     app.add_handler(booking_conversation)
@@ -98,8 +101,13 @@ def build_app() -> Application:
     app.add_handler(MessageHandler(filters.Regex("^🆔 Мій chat_id$"), admin.adminid))
     app.add_handler(MessageHandler(filters.Regex("^(💵 Ціни|💵 Precios)$"), start.prices))
     app.add_handler(MessageHandler(filters.Regex("^📸 Instagram$"), start.instagram))
+    app.add_handler(MessageHandler(filters.Regex("^(🖼️ Роботи|🖼️ Trabajos)$"), start.portfolio))
     app.add_handler(MessageHandler(filters.Regex("^(ℹ️ Інформація|ℹ️ Información)$"), start.info))
     app.add_handler(MessageHandler(filters.Regex("^(🌐 Мова|🌐 Idioma)$"), start.language_menu))
+
+    app.add_handler(MessageHandler(filters.Regex("^🖼️ Фотографії$"), admin.photos))
+    app.add_handler(CallbackQueryHandler(admin.photo_callback, pattern="^photo:"))
+    app.add_handler(MessageHandler(filters.PHOTO, admin.handle_admin_photo))
 
     if app.job_queue:
         app.job_queue.run_repeating(reminders_job, interval=3600, first=30)

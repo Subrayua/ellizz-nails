@@ -19,6 +19,25 @@ from zoneinfo import ZoneInfo
 from flask import Flask, jsonify, request, send_from_directory
 
 BASE_DIR = Path(__file__).resolve().parent
+
+
+def _load_env() -> None:
+    env_path = BASE_DIR.parent / "bot" / ".env"
+    if not env_path.exists():
+        env_path = BASE_DIR / ".env"
+    if not env_path.exists():
+        env_path = BASE_DIR.parent / ".env"
+    if env_path.exists():
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip().lstrip("\ufeff")
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            os.environ.setdefault(key.strip(), value.strip().strip('"'))
+
+
+_load_env()
+
 DEFAULT_DB_PATH = BASE_DIR.parent / "data" / "bookings.db"
 DATABASE_PATH = Path(os.getenv("DB_PATH", DEFAULT_DB_PATH))
 TIMEZONE = os.getenv("TIMEZONE", "Europe/Madrid")
@@ -143,9 +162,41 @@ def notify_admin(booking_id: int, data: dict) -> None:
         app.logger.exception("Unable to notify master in Telegram")
 
 
+IMAGES_DIR = BASE_DIR / "static" / "images"
+
+
+def get_photo_list() -> list[str]:
+    conn = sqlite3.connect(DATABASE_PATH, timeout=5)
+    try:
+        row = conn.execute(
+            "SELECT value FROM app_settings WHERE key = 'portfolio_images'"
+        ).fetchone()
+        if row:
+            return json.loads(row["value"])
+    except Exception:
+        pass
+    finally:
+        conn.close()
+
+    try:
+        existing = sorted(
+            f for f in os.listdir(IMAGES_DIR)
+            if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))
+        )
+        return existing
+    except FileNotFoundError:
+        return []
+
+
 @app.get("/api/health")
 def health() -> tuple:
     return jsonify({"ok": True, "database": str(DATABASE_PATH)})
+
+
+@app.get("/api/photos")
+def photos():
+    images = get_photo_list()
+    return jsonify({"images": images})
 
 
 @app.get("/api/slots/<date_str>")
@@ -191,6 +242,10 @@ def book_slot() -> tuple:
     time_slot = str(data.get("time_slot", "")).strip()
     comment = str(data.get("comment", "")).strip()
     service = str(data.get("service", "")).strip()
+    lang = str(data.get("lang", "es")).strip()[:2]
+    if lang not in ("es", "ua", "uk"):
+        lang = "es"
+    db_lang = "uk" if lang in ("ua", "uk") else "es"
 
     if len(name) < 2 or not phone or service not in SERVICES:
         return jsonify({"error": "Revisa el nombre, el teléfono español y el servicio."}), 400
@@ -201,11 +256,13 @@ def book_slot() -> tuple:
     if time_slot not in slots_for_date(target) or is_past_slot(target, time_slot):
         return jsonify({"error": "Ese horario ya no está disponible."}), 400
 
+    uid = website_user_id(phone)
     now = now_iso()
     try:
         with get_db() as conn:
             if conn.execute("SELECT 1 FROM blocked_days WHERE date = ?", (date_str,)).fetchone():
                 return jsonify({"error": "Ese día no está disponible."}), 409
+
             cursor = conn.execute(
                 """
                 INSERT INTO bookings(
@@ -214,7 +271,7 @@ def book_slot() -> tuple:
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
-                    website_user_id(phone),
+                    uid,
                     "website",
                     name,
                     phone,
@@ -223,7 +280,7 @@ def book_slot() -> tuple:
                     comment,
                     now,
                     now,
-                    "es",
+                    db_lang,
                     "website",
                     phone,
                     service,
@@ -231,10 +288,65 @@ def book_slot() -> tuple:
                 ),
             )
             booking_id = int(cursor.lastrowid)
+
+            # Create / update client profile
+            try:
+                client_row = conn.execute(
+                    "SELECT id FROM clients WHERE phone = ?", (phone,)
+                ).fetchone()
+                if client_row:
+                    conn.execute(
+                        "UPDATE clients SET name = ?, updated_at = ? WHERE id = ?",
+                        (name, now, client_row["id"]),
+                    )
+                    client_id = client_row["id"]
+                else:
+                    conn.execute(
+                        """
+                        INSERT INTO clients(phone, name, language, source, created_at, updated_at)
+                        VALUES (?, ?, ?, ?, ?, ?)
+                        """,
+                        (phone, name, db_lang, "website", now, now),
+                    )
+                    client_id = conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+                conn.execute(
+                    "UPDATE bookings SET client_id = ? WHERE id = ?",
+                    (client_id, booking_id),
+                )
+            except Exception:
+                app.logger.exception("Unable to create/update client profile")
+
+            # Enqueue WhatsApp notification to client
+            try:
+                if lang == "es":
+                    pending_msg = (
+                        "🌸 *Bienvenida!* 💅\n\n"
+                        "Tu solicitud ha sido enviada y está pendiente de confirmación ✨\n\n"
+                        f"📅 {date_str}\n"
+                        f"🕓 {time_slot}\n\n"
+                        "En cuanto la maestra lo revise, te avisaré. ¡Buen día! 💜"
+                    )
+                else:
+                    pending_msg = (
+                        "🌸 *Вітаю!* 💅\n\n"
+                        "Ваша заявка оформлена та очікує на підтвердження майстра ✨\n\n"
+                        f"📅 {date_str}\n"
+                        f"🕓 {time_slot}\n\n"
+                        "Як тільки майстер перевірить — я одразу напишу вам. Гарного дня! 💜"
+                    )
+                conn.execute(
+                    """
+                    INSERT INTO outbound_notifications(channel, recipient, message, created_at)
+                    VALUES (?, ?, ?, ?)
+                    """,
+                    ("whatsapp", phone, pending_msg, now),
+                )
+            except Exception:
+                app.logger.exception("Unable to queue WhatsApp notification")
     except sqlite3.IntegrityError:
         return jsonify({"error": "Ese horario acaba de ocuparse. Elige otro."}), 409
 
-    notify_admin(booking_id, {**data, "phone": phone})
+    notify_admin(booking_id, {**data, "phone": phone, "lang": lang})
     return jsonify(
         {
             "success": True,
@@ -277,6 +389,9 @@ def add_cors_headers(response) -> tuple:
 @app.get("/<path:path>")
 def serve(path: str):
     if path and (Path(app.static_folder) / path).exists():
+        ext = Path(path).suffix.lower()
+        if ext in (".jpg", ".jpeg", ".png", ".webp"):
+            return send_from_directory(app.static_folder, path, max_age=0)
         return send_from_directory(app.static_folder, path)
     return send_from_directory(app.static_folder, "index.html")
 

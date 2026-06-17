@@ -9,7 +9,6 @@ from database import get_user_language
 from keyboards.menus import contact_keyboard, confirm_keyboard, dates_keyboard, main_menu, slots_keyboard
 from locales import DEFAULT_LANGUAGE, normalize_lang, t
 from services.booking_service import (
-    ActiveBookingError,
     BlacklistedError,
     SlotUnavailableError,
     cancel_user_reservation,
@@ -124,9 +123,6 @@ async def choose_slot(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int
 
     try:
         booking_id = reserve_slot(user.id, _username(update), day_iso, time_slot, language=language)
-    except ActiveBookingError:
-        await query.edit_message_text(t(language, "active_booking"))
-        return ConversationHandler.END
     except BlacklistedError:
         await query.edit_message_text(t(language, "blacklisted"))
         return ConversationHandler.END

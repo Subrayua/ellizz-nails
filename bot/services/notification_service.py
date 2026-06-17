@@ -8,6 +8,16 @@ from keyboards.menus import admin_booking_actions
 from locales import t
 from services.booking_service import format_date_i18n, format_date_ua
 
+_SOURCE_LABELS = {
+    "telegram": "📱 Telegram",
+    "website": "🌐 Веб-сайт",
+    "whatsapp": "💬 WhatsApp",
+}
+
+
+def _source_label(source: str) -> str:
+    return _SOURCE_LABELS.get(source, source)
+
 
 def admin_message(booking: dict) -> str:
     username = escape(booking.get("username") or "без username")
@@ -16,17 +26,22 @@ def admin_message(booking: dict) -> str:
     name = escape(booking.get("name") or "—")
     language = booking.get("language") or "uk"
     source = booking.get("source") or "telegram"
+    if source == "telegram":
+        contact = f"@{username}"
+    else:
+        contact = phone
     return (
         "🕊️ <b>НОВА ЗАЯВКА НА ЗАПИС</b>\n"
         "━━━━━━━━━━━━━━\n"
-        f"👤 Ім’я: {name}\n"
+        f"👤 Ім'я: {name}\n"
         f"📞 Телефон: {phone}\n"
         f"📅 Дата: {format_date_ua(booking['date'])}\n"
         f"🕓 Час: {booking['time_slot']}\n"
+        f"💅 Послуга: {escape(booking.get('service') or '—')}\n"
         f"💬 Коментар: {comment}\n"
-        f"🌐 Мова клієнта: {language.upper()}\n"
-        f"📥 Джерело: {source}\n"
-        f"Telegram: @{username}\n"
+        f"🌐 Мова: {language.upper()}\n"
+        f"📥 Джерело: {_source_label(source)}\n"
+        f"💌 Контакт: {contact}\n"
         f"ID запису: {booking['id']}\n\n"
         "Підтвердити запис?"
     )

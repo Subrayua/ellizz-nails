@@ -47,25 +47,35 @@ WEEKDAYS = {
 
 TEXTS = {
     "uk": {
-        "choose_language": "💅 Вітаємо у Nails Studio\n\nОберіть мову / Elige idioma:",
+        "choose_language": "💅 Вітаю у Ellizz Nails\n\nОберіть мову / Elige idioma:",
         "language_saved": "✨ Мову обрано: Українська",
         "welcome": (
-            "💅 <b>Nails Studio</b>\n"
-            "━━━━━━━━━━━━━━\n"
-            "Привіт! Я допоможу швидко записатись на манікюр.\n\n"
-            "Оберіть дію нижче:"
+            "💅 <b>Ellizz Nails</b>\n"
+            "━━━━━━━━━━━━━━━━━━━━\n\n"
+            "Дівчатка, привіт 🌸\n\n"
+            "Мене звати <b>Ліза</b> — я професійно навчаюсь манікюру та шукаю моделей для відпрацювання нових технік і дизайнів.\n\n"
+            "✨ <b>Чому варто записатись?</b>\n"
+            "▫️ Робота від сертифікованої майстрині\n"
+            "▫️ Нові професійні інструменти, стерилізація та дезінфекція\n"
+            "▫️ Сучасні матеріали та дизайни\n"
+            "▫️ Тепла, приємна атмосфера ☕️\n\n"
+            "💖 <b>Оплата — тільки за матеріал!</b>\n\n"
+            "Місце знаходиться в <b>Парлі</b> (Calle Carolina Coronado, 15).\n\n"
+            "Нижче можете обрати дію 👇"
         ),
         "book": "📅 Записатись",
         "prices": "💵 Ціни",
         "instagram": "📸 Instagram",
+        "portfolio": "🖼️ Роботи",
         "info": "ℹ️ Інформація",
         "change_language": "🌐 Мова",
         "prices_text": (
-            "💵 <b>Прайс Nails Studio</b>\n"
+            "💵 <b>Прайс Ellizz Nails</b>\n"
             "━━━━━━━━━━━━━━\n"
-            "💅 Манікюр — від 25€\n"
-            "✨ Покриття гель-лаком — від 30€\n"
-            "🎨 Дизайн — за домовленістю\n\n"
+            "💅 Манікюр (моделі) — від 15€\n"
+            "✨ Нарощування нігтів — за домовленністю\n"
+            "✨ Покриття гель-лаком — за домовленністю\n"
+            "🎨 Дизайн — за домовленністю\n\n"
             "Точна ціна залежить від дизайну та довжини."
         ),
         "info_text": (
@@ -77,6 +87,8 @@ TEXTS = {
         ),
         "instagram_text": "📸 <b>Instagram майстра</b>\n\nНатисніть кнопку нижче, щоб відкрити профіль.",
         "instagram_button": "📸 Відкрити Instagram",
+        "portfolio_button": "🖼️ Подивитись роботи",
+        "portfolio_caption": "✨ <b>Мої роботи</b>\n\nТут ви можете побачити приклад робіт, які я виконую. Кожен дизайн створюється з любов'ю та увагою до деталей 💅\n\n📅 Записатись можна через меню нижче.",
         "cooldown": "⏳ Зачекайте кілька секунд перед наступною дією.",
         "no_dates": "🌙 На найближчий тиждень вільних слотів немає. Спробуйте пізніше або напишіть майстру.",
         "choose_date": "📅 <b>Оберіть дату</b>\n\nПоказую тільки доступні дні на найближчий тиждень:",
@@ -100,7 +112,7 @@ TEXTS = {
         "share_phone": "📲 Поділитись номером",
         "skip_phone": "Без номера",
         "phone_saved": "✅ Номер отримано.",
-        "phone_skipped": "Добре, оформимо без номера. Майстер побачить ваш Telegram.",
+        "phone_skipped": "Добре, оформлю без номера. Майстер побачить ваш Telegram.",
         "ask_comment": "💬 Коментар до запису. Якщо коментаря немає, напишіть -",
         "confirm_title": "🪄 <b>Підтвердіть запис</b>",
         "confirm": "✅ Підтвердити",
@@ -118,7 +130,7 @@ TEXTS = {
             "━━━━━━━━━━━━━━\n"
             "📅 {date}\n"
             "🕓 {time}\n\n"
-            "До зустрічі в Nails Studio 💅"
+            "До зустрічі в Ellizz Nails 💅"
         ),
         "rejected": (
             "❌ <b>На жаль, майстер скасував цю заявку.</b>\n\n"
@@ -129,34 +141,44 @@ TEXTS = {
             "━━━━━━━━━━━━━━\n"
             "📅 {date}\n"
             "🕓 {time}\n\n"
-            "До зустрічі в Nails Studio 💅"
+            "До зустрічі в Ellizz Nails 💅"
         ),
         "reservation_missing": "Резерв не знайдено. Почніть запис заново.",
         "reservation_expired": "⏰ Резерв минув. Почніть запис заново через кнопку 📅 Записатись.",
         "booking_canceled": "❌ Запис скасовано.",
         "choose_action": "Оберіть дію в меню нижче 💅",
         "admin_will_see": "🕊️ Заявку створено. Майстер побачить її в меню підтвердження.",
-        "reminder": "⏰ Нагадуємо про ваш запис 💅\n\n📅 {date}\n🕓 {time}\n\nЧекаємо вас!",
+        "reminder": "⏰ Нагадую про ваш запис 💅\n\n📅 {date}\n🕓 {time}\n\nЧекаю вас!",
     },
     "es": {
-        "choose_language": "💅 Bienvenida a Nails Studio\n\nElige idioma / Оберіть мову:",
+        "choose_language": "💅 Bienvenida a Ellizz Nails\n\nElige idioma / Оберіть мову:",
         "language_saved": "✨ Idioma seleccionado: Español",
         "welcome": (
-            "💅 <b>Nails Studio</b>\n"
-            "━━━━━━━━━━━━━━\n"
-            "Hola, te ayudo a reservar tu manicura en un momento.\n\n"
-            "Elige una opción:"
+            "💅 <b>Ellizz Nails</b>\n"
+            "━━━━━━━━━━━━━━━━━━━━\n\n"
+            "Chicas, hola 🌸\n\n"
+            "Me llamo <b>Liza</b> — me estoy formando profesionalmente en manicura y busco modelos para practicar nuevas técnicas y diseños.\n\n"
+            "✨ <b>¿Por qué reservar?</b>\n"
+            "▫️ Trabajo de una manicurista certificada\n"
+            "▫️ Instrumentos profesionales nuevos, esterilizados y desinfectados\n"
+            "▫️ Materiales y diseños modernos\n"
+            "▫️ Ambiente acogedor y agradable ☕️\n\n"
+            "💖 <b>¡Solo pagas el material!</b>\n\n"
+            "Estamos en <b>Parla</b> (Calle Carolina Coronado, 15).\n\n"
+            "Elige una opción abajo 👇"
         ),
         "book": "📅 Reservar cita",
         "prices": "💵 Precios",
         "instagram": "📸 Instagram",
+        "portfolio": "🖼️ Trabajos",
         "info": "ℹ️ Información",
         "change_language": "🌐 Idioma",
         "prices_text": (
-            "💵 <b>Precios Nails Studio</b>\n"
+            "💵 <b>Precios Ellizz Nails</b>\n"
             "━━━━━━━━━━━━━━\n"
-            "💅 Manicura — desde 25€\n"
-            "✨ Esmaltado semipermanente — desde 30€\n"
+            "💅 Manicura (modelo) — desde 15€\n"
+            "✨ Extensiones de uñas — por confirmar\n"
+            "✨ Esmaltado semipermanente — por confirmar\n"
             "🎨 Diseño — según el trabajo\n\n"
             "El precio final depende del diseño y la longitud."
         ),
@@ -169,6 +191,8 @@ TEXTS = {
         ),
         "instagram_text": "📸 <b>Instagram de la manicurista</b>\n\nPulsa el botón para abrir el perfil.",
         "instagram_button": "📸 Abrir Instagram",
+        "portfolio_button": "🖼️ Ver trabajos",
+        "portfolio_caption": "✨ <b>Nuestros trabajos</b>\n\nAquí puedes ver algunos ejemplos de nuestros trabajos. Cada diseño se crea con amor y atención al detalle 💅\n\n📅 Puedes reservar tu cita desde el menú de abajo.",
         "cooldown": "⏳ Espera unos segundos antes de la siguiente acción.",
         "no_dates": "🌙 No hay huecos libres para la próxima semana. Inténtalo más tarde o escribe a la manicurista.",
         "choose_date": "📅 <b>Elige fecha</b>\n\nSolo muestro días disponibles de la próxima semana:",
@@ -210,7 +234,7 @@ TEXTS = {
             "━━━━━━━━━━━━━━\n"
             "📅 {date}\n"
             "🕓 {time}\n\n"
-            "Nos vemos en Nails Studio 💅"
+            "Nos vemos en Ellizz Nails 💅"
         ),
         "rejected": (
             "❌ <b>La manicurista ha cancelado esta solicitud.</b>\n\n"
@@ -221,7 +245,7 @@ TEXTS = {
             "━━━━━━━━━━━━━━\n"
             "📅 {date}\n"
             "🕓 {time}\n\n"
-            "Nos vemos en Nails Studio 💅"
+            "Nos vemos en Ellizz Nails 💅"
         ),
         "reservation_missing": "No encontré la reserva. Empieza de nuevo.",
         "reservation_expired": "⏰ La reserva temporal expiró. Empieza de nuevo con 📅 Reservar cita.",

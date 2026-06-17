@@ -1,9 +1,10 @@
-from telegram import Update
+from telegram import InputMediaPhoto, Update
 from telegram.ext import ContextTypes
 
 from database import get_user_language, set_user_language
 from keyboards.menus import instagram_keyboard, language_keyboard, main_menu
 from locales import DEFAULT_LANGUAGE, normalize_lang, t
+from services.photo_service import get_photo_list, get_photo_path
 
 
 def get_language(update: Update, context: ContextTypes.DEFAULT_TYPE) -> str:
@@ -61,4 +62,30 @@ async def instagram(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         t(language, "instagram_text"),
         reply_markup=instagram_keyboard(language),
         parse_mode="HTML",
+    )
+
+
+async def portfolio(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    language = get_language(update, context)
+    images = get_photo_list()
+    if not images:
+        await update.message.reply_text(
+            "📸 Наразі фотографій робіт немає. Загляньте пізніше!" if language == "uk"
+            else "📸 No hay fotos de trabajos disponibles. ¡Vuelve más tarde!",
+            reply_markup=main_menu(language),
+        )
+        return
+    media_group = []
+    for i, filename in enumerate(images):
+        path = get_photo_path(filename)
+        with open(path, "rb") as f:
+            data = f.read()
+            if i == 0:
+                media_group.append(InputMediaPhoto(media=data, caption=t(language, "portfolio_caption"), parse_mode="HTML"))
+            else:
+                media_group.append(InputMediaPhoto(media=data))
+    await update.message.reply_media_group(media=media_group)
+    await update.message.reply_text(
+        t(language, "choose_action"),
+        reply_markup=main_menu(language),
     )

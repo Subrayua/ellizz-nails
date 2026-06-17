@@ -15,7 +15,7 @@ def main_menu(language: str = "uk") -> ReplyKeyboardMarkup:
     return ReplyKeyboardMarkup(
         [
             [t(language, "book")],
-            [t(language, "prices"), t(language, "instagram")],
+            [t(language, "prices"), t(language, "instagram"), t(language, "portfolio")],
             [t(language, "info"), t(language, "change_language")],
         ],
         resize_keyboard=True,
@@ -40,7 +40,8 @@ def admin_menu() -> ReplyKeyboardMarkup:
             ["📅 Сьогодні", "🌙 Завтра"],
             ["🗓️ Тиждень", "📋 Підтверджені записи"],
             ["🚫 Заблоковані дні", "🛠️ Керування слотами"],
-            ["🔄 Оновити меню", "🆔 Мій chat_id"],
+            ["🖼️ Фотографії", "🔄 Оновити меню"],
+            ["🆔 Мій chat_id"],
         ],
         resize_keyboard=True,
     )

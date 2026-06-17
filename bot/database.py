@@ -41,9 +41,6 @@ def init_db() -> None:
             ON bookings(date, time_slot)
             WHERE status IN ('RESERVED', 'PENDING', 'BOOKED');
 
-            CREATE UNIQUE INDEX IF NOT EXISTS uniq_user_active_booking
-            ON bookings(user_id)
-            WHERE status IN ('RESERVED', 'PENDING', 'BOOKED');
 
             CREATE TABLE IF NOT EXISTS blocked_days (
                 date TEXT PRIMARY KEY,
@@ -90,6 +87,33 @@ def init_db() -> None:
         _ensure_column(conn, "bookings", "source", "TEXT NOT NULL DEFAULT 'telegram'")
         _ensure_column(conn, "bookings", "source_user_id", "TEXT")
         _ensure_column(conn, "bookings", "service", "TEXT")
+        _ensure_column(conn, "bookings", "client_id", "INTEGER")
+
+        conn.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS clients (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                phone TEXT NOT NULL UNIQUE,
+                name TEXT,
+                language TEXT DEFAULT 'uk',
+                source TEXT DEFAULT 'website',
+                first_visit_date TEXT,
+                last_visit_date TEXT,
+                total_visits INTEGER DEFAULT 0,
+                total_canceled INTEGER DEFAULT 0,
+                total_spent REAL DEFAULT 0,
+                notes TEXT DEFAULT '',
+                tags TEXT DEFAULT '',
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+            """
+        )
+
+        # One-time migration of existing booking data to clients table
+        migrated = migrate_bookings_to_clients()
+        if migrated:
+            log_event("info", f"Migrated {migrated} existing phones to clients table")
 
 
 def _create_bookings_table(conn: sqlite3.Connection) -> None:
@@ -237,3 +261,149 @@ def enqueue_notification(channel: str, recipient: str, message: str) -> None:
             """,
             (channel, recipient, message, utc_now_iso()),
         )
+
+
+# ─── CLIENTS ──────────────────────────────────────────────────────────────────
+
+def find_or_create_client(phone: str, name: str | None = None,
+                          language: str = "uk", source: str = "website") -> int:
+    with get_db() as conn:
+        row = conn.execute("SELECT id FROM clients WHERE phone = ?", (phone,)).fetchone()
+        if row:
+            if name:
+                conn.execute(
+                    "UPDATE clients SET name = ?, updated_at = ? WHERE id = ?",
+                    (name, utc_now_iso(), row["id"]),
+                )
+            return row["id"]
+        now = utc_now_iso()
+        conn.execute(
+            """
+            INSERT INTO clients(phone, name, language, source, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (phone, name or "", language, source, now, now),
+        )
+        return conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+
+
+def get_client_by_phone(phone: str) -> dict | None:
+    with get_db() as conn:
+        row = conn.execute("SELECT * FROM clients WHERE phone = ?", (phone,)).fetchone()
+        return dict(row) if row else None
+
+
+def get_client_by_id(client_id: int) -> dict | None:
+    with get_db() as conn:
+        row = conn.execute("SELECT * FROM clients WHERE id = ?", (client_id,)).fetchone()
+        return dict(row) if row else None
+
+
+def get_client_bookings(client_id: int, limit: int = 20) -> list[dict]:
+    with get_db() as conn:
+        rows = conn.execute(
+            """
+            SELECT id, date, time_slot, service, status, created_at
+            FROM bookings WHERE client_id = ?
+            ORDER BY created_at DESC LIMIT ?
+            """,
+            (client_id, limit),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+
+def update_client_stats(client_id: int) -> None:
+    with get_db() as conn:
+        row = conn.execute(
+            """
+            SELECT
+                COUNT(*) as total_visits,
+                SUM(CASE WHEN status = 'BOOKED' THEN 1 ELSE 0 END) as total_booked,
+                SUM(CASE WHEN status = 'CANCELED' THEN 1 ELSE 0 END) as total_canceled,
+                MIN(date) as first_visit,
+                MAX(date) as last_visit
+            FROM bookings WHERE client_id = ?
+            """,
+            (client_id,),
+        ).fetchone()
+        if row and row["total_visits"]:
+            conn.execute(
+                """
+                UPDATE clients SET
+                    total_visits = ?, total_canceled = ?,
+                    first_visit_date = ?, last_visit_date = ?,
+                    updated_at = ?
+                WHERE id = ?
+                """,
+                (
+                    row["total_visits"], row["total_canceled"],
+                    row["first_visit"], row["last_visit"],
+                    utc_now_iso(), client_id,
+                ),
+            )
+
+
+def get_all_clients(limit: int = 100) -> list[dict]:
+    with get_db() as conn:
+        rows = conn.execute(
+            """
+            SELECT id, phone, name, language, source,
+                   total_visits, total_canceled,
+                   first_visit_date, last_visit_date, notes, tags
+            FROM clients ORDER BY last_visit_date DESC LIMIT ?
+            """,
+            (limit,),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+
+def migrate_bookings_to_clients() -> int:
+    with get_db() as conn:
+        phones = conn.execute(
+            "SELECT DISTINCT phone FROM bookings WHERE phone IS NOT NULL AND phone != ''"
+        ).fetchall()
+        migrated = 0
+        for row in phones:
+            phone = row["phone"]
+            booking = conn.execute(
+                """
+                SELECT name, language, source FROM bookings
+                WHERE phone = ? ORDER BY created_at ASC LIMIT 1
+                """,
+                (phone,),
+            ).fetchone()
+            if not booking:
+                continue
+            now = utc_now_iso()
+            conn.execute(
+                """
+                INSERT OR IGNORE INTO clients(phone, name, language, source, created_at, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (phone, booking["name"] or "", booking["language"] or "uk",
+                 booking["source"] or "website", now, now),
+            )
+            migrated += 1
+        # Link existing bookings to clients
+        conn.execute(
+            """
+            UPDATE bookings SET client_id = (
+                SELECT id FROM clients WHERE clients.phone = bookings.phone
+            ) WHERE client_id IS NULL AND phone IS NOT NULL AND phone != ''
+            """
+        )
+        # Recalculate stats
+        for row in conn.execute("SELECT id FROM clients").fetchall():
+            conn.execute(
+                """
+                UPDATE clients SET
+                    total_visits = (SELECT COUNT(*) FROM bookings WHERE client_id = clients.id),
+                    total_canceled = (SELECT COUNT(*) FROM bookings WHERE client_id = clients.id AND status = 'CANCELED'),
+                    first_visit_date = (SELECT MIN(date) FROM bookings WHERE client_id = clients.id),
+                    last_visit_date = (SELECT MAX(date) FROM bookings WHERE client_id = clients.id),
+                    updated_at = ?
+                WHERE id = ?
+                """,
+                (utc_now_iso(), row["id"]),
+            )
+        return migrated
