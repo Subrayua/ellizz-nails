@@ -1,306 +1,155 @@
-# Ellizz.Nails 🌸
+# Ellizz.Booking 🌸
 
-> Багатоканальна система онлайн-запису на манікюр у Parlі, Madrid.
-> Три канали зв'язку — **вебсайт**, **Telegram-бот** і **WhatsApp-бот** — працюють через єдину базу даних.
+**Багатоканальна система запису для малого бізнесу**
 
----
+Три клієнтські канали (вебсайт, Telegram, WhatsApp) — одна спільна база даних. Клієнти бронюють, адміністратор підтверджує, усі сповіщення в реальному часі.
 
-## ✨ Можливості
-
-### Загальні
-- **Бронювання через 3 канали**: веб, Telegram, WhatsApp — усі дані в одній БД
-- **Двомовність**: іспанська (ES) та українська (UA) — вибір мови зберігається
-- **Розумний розклад**: будні (16:00–20:00) та вихідні (14:00–20:00)
-- **7-денне вікно запису**: доступні найближчі дати
-- **Захист від дублів**: SQLite унікальні індекси не дають записатись двічі на один слот
-- **Адмін-панель у Telegram**: підтвердження/скасування записів, блокування днів, звіти
-- **Сповіщення майстра**: новий запис з будь-якого каналу → Telegram із кнопками
-- **Сповіщення клієнта**: WhatsApp-повідомлення про підтвердження
-- **Нагадування за 24 години**: автоматична перевірка щогодини
-
-### 🌐 Вебсайт
-- Сучасний дизайн: пастельна палітра, glassmorphism, плавні анімації
-- **5-крокова форма запису**: календар → час → послуга → контакти → підтвердження
-- **Кастомний Select** замість нативного `<select>` — однаковий вигляд на всіх браузерах
-- **Адаптивність**: мобільне меню (hamburger), сенсорний режим, breakpoints
-- **Карта**: інтерактивна Google Maps вставка з адресою
-- **Rate limiting**: 5 запитів/хв на бронювання, 10/хв на загальні endpoint'и
-
-### 🤖 Telegram-бот
-- Інтерактивне меню з кнопками
-- **Тимчасове резервування** слота на 2 хвилини під час заповнення даних
-- **Кнопки дат** з назвами днів тижня двома мовами
-- **Підтвердження через контакт Telegram** (або вручну)
-- **Команди адміна**: `/master`, `/pending`, `/blockday`, `/freeslot`, `/cancel`
-- **Запобігання спаму**: 5-секундна затримка між повідомленнями
-
-### 💬 WhatsApp-бот
-- **Стейт-машина**: покроковий діалог (послуга → дата → час → ім'я → телефон)
-- **Гаряча перевірка слота**: повторна перевірка перед фінальним підтвердженням
-- **Автоматичне чищення**: витікання сесій через 30 хв бездіяльності
-- **Адмін-команди**: `/agenda` (сьогодні), `/mañana` (завтра), `/bloquear`, `/desbloquear`
-- **Опитування `outbound_notifications`** кожні 15 секунд для відправки підтверджень
+> *Це не просто манікюрний салон. Це готова архітектура для будь-якого бізнесу, де потрібен запис: барбершоп, стоматологія, коворкінг, ресторан, онлайн-консультації.*
 
 ---
 
-## 🏗 Архітектура
+## Архітектура
 
 ```
-                   ┌──────────────────┐
-                   │    Клієнт (Web)   │
-                   └────────┬─────────┘
-                            │
-                            ▼
-              ┌─────────────────────────┐
-              │   nginx (reverse proxy) │
-              │   port 80 → 301 HTTPS   │
-              │   port 443 → :5000      │
-              └─────────────┬───────────┘
-                            │
-                            ▼
-              ┌─────────────────────────┐
-              │   Flask Web App         │
-              │   /api/book             │
-              │   /api/slots/<date>     │
-              │   /api/available-dates  │
-              │   /api/health           │
-              └─────────────┬───────────┘
-                            │
-      ┌─────────────────────┼─────────────────────┐
-      │                     │                      │
-      ▼                     ▼                      ▼
-┌─────────────┐   ┌───────────────┐   ┌──────────────────┐
-│ Telegram Bot │   │  SQLite DB    │   │  WhatsApp Bot    │
-│ (python-tele│   │ bookings.db   │   │ (Node.js +       │
-│  gram-bot)   │   │               │   │  whatsapp-web.js)│
-└──────┬──────┘   └───────────────┘   └────────┬─────────┘
-       │                                        │
-       └──────────────┬─────────────────────────┘
-                      │
-                      ▼
-        ┌──────────────────────────┐
-        │  Telegram Admin          │
-        │  (notifications + inline │
-        │   confirm/cancel buttons)│
-        └──────────────────────────┘
+Клієнт ──→ 🌐 Вебсайт ──→┐
+Клієнт ──→ 🤖 Telegram ──→┤  SQLite  ──→ 📱 Telegram Admin
+Клієнт ──→ 💬 WhatsApp ──→┘  (WAL)        (підтвердження)
 ```
 
-### Схема даних
-
-**`bookings`** — основна таблиця:
-| Поле | Тип | Опис |
-|------|-----|------|
-| `id` | INTEGER PK | ID запису |
-| `user_id` | INTEGER | ID клієнта |
-| `name` | TEXT | Ім'я |
-| `phone` | TEXT | Телефон |
-| `date` | TEXT (YYYY-MM-DD) | Дата |
-| `time_slot` | TEXT | Час (напр. `16:00-18:00`) |
-| `service` | TEXT | Послуга |
-| `status` | TEXT | `PENDING` / `BOOKED` / `CANCELED` / `RESERVED` |
-| `source` | TEXT | `website` / `telegram` / `whatsapp` |
-
-Інші таблиці: `blocked_days`, `blacklist`, `user_settings`, `app_settings`, `outbound_notifications`, `bot_logs`.
+Усі три канали читають і пишуть в одну базу. Адмін керує всім через Telegram — бачить заявки звідусіль, підтверджує або скасовує кнопкою.
 
 ---
 
-## 🧰 Стек технологій
+## Як це працює
 
-| Компонент | Мова | Фреймворк | База даних |
-|-----------|------|-----------|------------|
-| **Вебсайт** | Python 3 | Flask + gunicorn | SQLite |
-| **Telegram-бот** | Python 3 | python-telegram-bot 21.x | SQLite |
-| **WhatsApp-бот** | Node.js 18+ | whatsapp-web.js 1.23 | SQLite |
-| **Сервер** | Ubuntu | nginx + Let's Encrypt (certbot) | DuckDNS |
+### Життєвий цикл запису
 
-**Основні залежності:**
-- Python: `Flask>=3.1`, `flask-cors>=5`, `gunicorn>=23`, `python-telegram-bot>=21`
-- Node.js: `whatsapp-web.js`, `sqlite3`, `qrcode-terminal`, `dotenv`
+```
+ВІЛЬНО → РЕЗЕРВ (2 хв) → ОЧІКУЄ → ПІДТВЕРДЖЕНО
+                            └→ СКАСОВАНО
+```
+
+1. Клієнт обирає дату, час, послугу через будь-який канал
+2. Слот тимчасово резервується на 2 хвилини
+3. Клієнт вводить ім'я та телефон
+4. Заявка надсилається адміну з кнопками підтвердження
+5. Адмін підтверджує → клієнт отримує сповіщення
+6. За 24 години — автоматичне нагадування
+
+Подвійне бронювання неможливе: SQLite унікальний індекс блокує конфлікти на рівні бази.
+
+### Канали
+
+**🌐 Вебсайт** — односторінковий додаток (SPA) із покроковою формою, календарем, Google Maps, двома мовами (ES/UK). Адмін отримує сповіщення через Telegram Bot API з інлайн-кнопками.
+
+**🤖 Telegram** — діалог із кнопками: обрати дату → час → послугу. Можна поділитися контактом. Стани розмови — ConversationHandler на 6 кроків.
+
+**💬 WhatsApp** — нумероване меню: `1 — записатись, 2 — ціни, 3 — роботи...`. Повноцінний скінченний автомат із пам'яттю сесії на 30 хвилин.
 
 ---
 
-## 📁 Структура проекту
+## Стеки
 
-```
-ellizz-nails/
-├── web/                      # Вебсайт + API
-│   ├── app.py                # Flask додаток (endpoint'и, БД, rate limiting)
-│   ├── requirements.txt
-│   ├── .env.example
-│   └── static/
-│       └── index.html        # SPA фронтенд (HTML + CSS + JS)
-│
-├── bot/                      # Telegram-бот
-│   ├── bot.py                # Точка входу
-│   ├── config.py             # Конфігурація з .env
-│   ├── database.py           # Ініціалізація БД та схема
-│   ├── locales.py            # Локалізація (ES/UA)
-│   ├── handlers/
-│   │   ├── start.py          # /start, меню, мова
-│   │   ├── booking.py        # Бронювання (діалог)
-│   │   └── admin.py          # Адмін-команди
-│   ├── services/
-│   │   ├── booking_service.py    # Логіка бронювання
-│   │   └── notification_service.py  # Сповіщення
-│   └── keyboards/
-│       └── menus.py          # Клавіатури
-│
-├── whatsapp/                 # WhatsApp-бот
-│   ├── bot.js                # Головний файл (стейт-машина)
-│   ├── database.js           # Робота з SQLite
-│   ├── logger.js             # Логування
-│   ├── package.json
-│   └── start.bat             # Запуск на Windows
-│
-├── data/
-│   └── bookings.db           # Спільна база даних (SQLite)
-│
-├── env/                      # Файли з секретами (не в git)
-│   ├── telegram.env
-│   ├── web.env
-│   └── whatsapp.env
-│
-├── .env.example              # Шаблон змінних середовища
-├── .gitignore
-└── README.md
-```
+| Компонент | Технологія |
+|-----------|-----------|
+| Вебсайт | Flask (Python 3.14) + SPA (vanilla HTML/CSS/JS) |
+| Telegram бот | python-telegram-bot 21.x |
+| WhatsApp бот | whatsapp-web.js + Puppeteer |
+| База даних | SQLite (WAL, однин файл) |
+| Сервер | nginx + gunicorn + Let's Encrypt |
 
 ---
 
-## 🚀 Швидкий старт
+## Особливості
 
-### Передумови
-- Python 3.10+
-- Node.js 18+ (для WhatsApp)
-- SQLite 3
+- **Анти-конфлікт**: унікальний індекс `uniq_active_slot` не дає двом клієнтам зайняти один слот
+- **Таймаут резерву**: недозаповнені заявки автоматично скасовуються через 2 хвилини
+- **Блекаут-дні**: адмін може заблокувати день — усі заявки на цю дату скасуються автоматично
+- **Чорний список**: заблоковані користувачі не можуть бронювати
+- **Рейт-ліміти**: 5с між діями в Telegram, 5/хв на API
+- **Нагадування**: за 24 години до запису через обидва боти
+- **CRM**: профілі клієнтів із статистикою візитів, нотатками, тегами
+- **Багатомовність**: українська та іспанська
+- **Портфоліо**: адмін завантажує фото через Telegram → публікується на сайті та в обох ботах
 
-### 1. Клонувати репозиторій
+---
+
+## Універсалізація
+
+Ця архітектура не прив'язана до манікюру. Замініть назви послуг, час слотів і вітання — і ви отримаєте готову систему для:
+
+| Бізнес | Приклад |
+|--------|---------|
+| 🪑 Барбершоп | Стрижки, гоління, укладка |
+| 🦷 Стоматологія | Чистка, лікування, відбілювання |
+| 💻 Коворкінг | Бронювання столів, переговорних |
+| 🍽️ Ресторан | Бронювання столиків |
+| 🧘 Йога-студія | Запис на заняття |
+| 📞 Онлайн-консультації | Юристи, психологи, репетитори |
+| 🚗 Автосервіс | Запис на ТО, шиномонтаж |
+
+Усе, що потрібно змінити:
+- `config.py`: слоти, робочі дні, вікно бронювання
+- `locales.py`: назви послуг, вітальні тексти
+- Один рядок у БД або `.env`: `SERVICES`
+
+---
+
+## Розгортання
 
 ```bash
-git clone https://github.com/Subrayua/ellizz-nails.git
+git clone https://github.com/Subrayua/ellizz-nails
 cd ellizz-nails
+
+# Python (бот + веб)
+python3 -m venv venv-bot
+venv-bot/bin/pip install -r bot/requirements.txt
+python3 -m venv venv-web
+venv-web/bin/pip install -r web/requirements.txt
+
+# Node.js (WhatsApp)
+cd whatsapp && npm install
+
+# Налаштувати .env файли (бот, веб, WhatsApp)
+# Запустити:
+systemctl start ellizz-bot           # Telegram бот
+cd whatsapp && node bot.js           # WhatsApp бот
+venv-web/bin/gunicorn -w 2 -b 127.0.0.1:5000 app:app  # Веб
 ```
 
-### 2. Налаштувати змінні середовища
+**Змінні оточення:**
 
-```bash
-cp .env.example .env
-# Відредагуйте .env — вставте свої токени
+| Змінна | Для | Опис |
+|--------|-----|------|
+| `TELEGRAM_BOT_TOKEN` | bot, web, whatsapp | Токен від BotFather |
+| `ADMIN_USERNAME` | bot | Telegram username адміна |
+| `ADMIN_NUMBER` | whatsapp | Номер адміна у WhatsApp |
+| `ADMIN_CHAT_ID` | bot, web | Chat ID (автовизначається) |
+| `DB_PATH` | всі | Шлях до SQLite файлу |
+| `CHROME_PATH` | whatsapp | Шлях до Chrome для Puppeteer |
+
+---
+
+## Структура проекту
+
 ```
-
-### 3. Запустити вебсайт
-
-```bash
-cd web
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-DB_PATH=../data/bookings.db python app.py
-# Відкрити http://localhost:5000
-```
-
-### 4. Запустити Telegram-бота
-
-```bash
-cd bot
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-python bot.py
-```
-
-### 5. Запустити WhatsApp-бота
-
-```bash
-cd whatsapp
-npm install
-node bot.js
-# Відскануйте QR-код у терміналі
+├── bot/          # Telegram бот (Python)
+│   ├── bot.py          # Точка входу
+│   ├── handlers/       # start.py, booking.py, admin.py
+│   ├── services/       # booking_service, notification_service, photo_service
+│   └── keyboards/      # Інлайн та реплай клавіатури
+├── web/          # Вебсайт + API (Flask)
+│   ├── app.py          # Ендпоінти та статика
+│   └── static/         # index.html + зображення
+├── whatsapp/     # WhatsApp бот (Node.js)
+│   └── bot.js          # Скінченний автомат + адмінка
+└── data/         # SQLite база (один файл)
 ```
 
 ---
 
-## 🔧 Змінні середовища
+## Розробка
 
-| Змінна | Де використовується | Опис |
-|--------|---------------------|------|
-| `TELEGRAM_BOT_TOKEN` | bot, web, whatsapp | Токен Telegram-бота (від [@BotFather](https://t.me/botfather)) |
-| `ADMIN_USERNAME` | bot | Telegram username майстра |
-| `ADMIN_CHAT_ID` | bot, web | Chat ID для сповіщень (можна отримати через `/adminid`) |
-| `ADMIN_NUMBER` | whatsapp | WhatsApp ID майстра (формат `XXXXXXXXXXX@c.us`) |
-| `INSTAGRAM_URL` | bot | Посилання на Instagram |
-| `TIMEZONE` | всі | Часовий пояс (за замовчуванням `Europe/Madrid`) |
-| `DB_PATH` | всі | Шлях до SQLite БД |
-| `PORT` | web | Порт Flask (за замовчуванням `5000`) |
-| `CHROME_PATH` | whatsapp | Шлях до Chromium (для whatsapp-web.js) |
+Проект створювався для реального бізнесу — манікюрного салону в Парлі, Мадрид. Уся логіка перевірена на живих клієнтах: бот щодня приймає заявки, адмін підтверджує через Telegram, клієнти отримують сповіщення у WhatsApp.
 
----
-
-## 🌐 Деплой на сервері
-
-Вебсайт розгорнуто на **Ubuntu** з **nginx** як reverse proxy:
-
-```
-ellizz-nails.duckdns.org:443 (HTTPS)
-         ↓
-nginx (reverse proxy)
-         ↓
-localhost:5000 (Flask / gunicorn)
-```
-
-**SSL-сертифікат** від Let's Encrypt, автоматичне оновлення через certbot.
-
-```bash
-# Перевірити статус
-curl https://ellizz-nails.duckdns.org/api/health
-
-# Перевірити SSL
-echo | openssl s_client -connect ellizz-nails.duckdns.org:443 2>/dev/null | openssl x509 -noout -enddate
-```
-
----
-
-## 📜 API Endpoints (Web)
-
-| Метод | Шлях | Опис |
-|-------|------|------|
-| `GET` | `/api/health` | Перевірка стану |
-| `GET` | `/api/available-dates` | Наступні 7 днів зі статусом |
-| `GET` | `/api/slots/<YYYY-MM-DD>` | Слоти на дату |
-| `POST` | `/api/book` | Створити запис (JSON body) |
-
-**Приклад POST /api/book:**
-```json
-{
-  "name": "Анна",
-  "phone": "+34612345678",
-  "date": "2026-06-08",
-  "time_slot": "16:00-18:00",
-  "service": "Manicura",
-  "comment": "Без покриття"
-}
-```
-
----
-
-## 🤝 Як зробити свій внесок
-
-1. Fork репозиторію
-2. Створіть гілку: `git checkout -b feature/your-feature`
-3. Зробіть зміни та закомітьте: `git commit -am 'Add feature'`
-4. Запуште: `git push origin feature/your-feature`
-5. Відкрийте Pull Request
-
----
-
-## 📄 Ліцензія
-
-MIT License — вільно використовуйте, модифікуйте та поширюйте.
-
----
-
-## 💬 Контакти
-
-- **Instagram**: [@nails.ellizzbeauty](https://instagram.com/nails.ellizzbeauty)
-- **Telegram**: [@ellizzabez](https://t.me/ellizzabez)
-- **Адреса**: Calle Carolina Coronado, 15, Parla, Madrid
+**Ліцензія:** MIT
