@@ -38,10 +38,9 @@ def admin_menu() -> ReplyKeyboardMarkup:
         [
             ["🕊️ Очікують підтвердження"],
             ["📅 Сьогодні", "🌙 Завтра"],
-            ["🗓️ Тиждень", "📋 Підтверджені записи"],
+            ["🗓️ Розклад", "📋 Підтверджені"],
             ["🚫 Заблоковані дні", "🛠️ Керування слотами"],
             ["🖼️ Фотографії", "🔄 Оновити меню"],
-            ["🆔 Мій chat_id"],
         ],
         resize_keyboard=True,
     )
@@ -88,6 +87,17 @@ def admin_booking_actions(booking_id: int) -> InlineKeyboardMarkup:
         [
             [
                 InlineKeyboardButton("✅ Підтвердити", callback_data=f"admin:confirm:{booking_id}"),
+                InlineKeyboardButton("❌ Скасувати", callback_data=f"admin:cancel:{booking_id}"),
+            ]
+        ]
+    )
+
+
+def confirmed_booking_actions(booking_id: int) -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(
+        [
+            [
+                InlineKeyboardButton("🔖 Завершити", callback_data=f"admin:complete:{booking_id}"),
                 InlineKeyboardButton("❌ Скасувати", callback_data=f"admin:cancel:{booking_id}"),
             ]
         ]

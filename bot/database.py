@@ -88,6 +88,7 @@ def init_db() -> None:
         _ensure_column(conn, "bookings", "source_user_id", "TEXT")
         _ensure_column(conn, "bookings", "service", "TEXT")
         _ensure_column(conn, "bookings", "client_id", "INTEGER")
+        _ensure_column(conn, "bookings", "completed_at", "TEXT")
 
         conn.executescript(
             """
@@ -266,25 +267,29 @@ def enqueue_notification(channel: str, recipient: str, message: str) -> None:
 # ─── CLIENTS ──────────────────────────────────────────────────────────────────
 
 def find_or_create_client(phone: str, name: str | None = None,
-                          language: str = "uk", source: str = "website") -> int:
-    with get_db() as conn:
-        row = conn.execute("SELECT id FROM clients WHERE phone = ?", (phone,)).fetchone()
-        if row:
-            if name:
-                conn.execute(
-                    "UPDATE clients SET name = ?, updated_at = ? WHERE id = ?",
-                    (name, utc_now_iso(), row["id"]),
-                )
-            return row["id"]
-        now = utc_now_iso()
-        conn.execute(
-            """
-            INSERT INTO clients(phone, name, language, source, created_at, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?)
-            """,
-            (phone, name or "", language, source, now, now),
-        )
-        return conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+                          language: str = "uk", source: str = "website",
+                          conn: sqlite3.Connection | None = None) -> int:
+    if conn is None:
+        with get_db() as own_conn:
+            return find_or_create_client(phone, name, language, source, own_conn)
+
+    row = conn.execute("SELECT id FROM clients WHERE phone = ?", (phone,)).fetchone()
+    if row:
+        if name:
+            conn.execute(
+                "UPDATE clients SET name = ?, updated_at = ? WHERE id = ?",
+                (name, utc_now_iso(), row["id"]),
+            )
+        return row["id"]
+    now = utc_now_iso()
+    conn.execute(
+        """
+        INSERT INTO clients(phone, name, language, source, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?)
+        """,
+        (phone, name or "", language, source, now, now),
+    )
+    return conn.execute("SELECT last_insert_rowid()").fetchone()[0]
 
 
 def get_client_by_phone(phone: str) -> dict | None:
@@ -312,35 +317,38 @@ def get_client_bookings(client_id: int, limit: int = 20) -> list[dict]:
         return [dict(r) for r in rows]
 
 
-def update_client_stats(client_id: int) -> None:
-    with get_db() as conn:
-        row = conn.execute(
+def update_client_stats(client_id: int, conn: sqlite3.Connection | None = None) -> None:
+    if conn is None:
+        with get_db() as own_conn:
+            return update_client_stats(client_id, own_conn)
+
+    row = conn.execute(
+        """
+        SELECT
+            COUNT(*) as total_visits,
+            SUM(CASE WHEN status = 'BOOKED' THEN 1 ELSE 0 END) as total_booked,
+            SUM(CASE WHEN status = 'CANCELED' THEN 1 ELSE 0 END) as total_canceled,
+            MIN(date) as first_visit,
+            MAX(date) as last_visit
+        FROM bookings WHERE client_id = ?
+        """,
+        (client_id,),
+    ).fetchone()
+    if row and row["total_visits"]:
+        conn.execute(
             """
-            SELECT
-                COUNT(*) as total_visits,
-                SUM(CASE WHEN status = 'BOOKED' THEN 1 ELSE 0 END) as total_booked,
-                SUM(CASE WHEN status = 'CANCELED' THEN 1 ELSE 0 END) as total_canceled,
-                MIN(date) as first_visit,
-                MAX(date) as last_visit
-            FROM bookings WHERE client_id = ?
+            UPDATE clients SET
+                total_visits = ?, total_canceled = ?,
+                first_visit_date = ?, last_visit_date = ?,
+                updated_at = ?
+            WHERE id = ?
             """,
-            (client_id,),
-        ).fetchone()
-        if row and row["total_visits"]:
-            conn.execute(
-                """
-                UPDATE clients SET
-                    total_visits = ?, total_canceled = ?,
-                    first_visit_date = ?, last_visit_date = ?,
-                    updated_at = ?
-                WHERE id = ?
-                """,
-                (
-                    row["total_visits"], row["total_canceled"],
-                    row["first_visit"], row["last_visit"],
-                    utc_now_iso(), client_id,
-                ),
-            )
+            (
+                row["total_visits"], row["total_canceled"],
+                row["first_visit"], row["last_visit"],
+                utc_now_iso(), client_id,
+            ),
+        )
 
 
 def get_all_clients(limit: int = 100) -> list[dict]:

@@ -5,18 +5,21 @@ from __future__ import annotations
 import json
 import os
 import re
+import smtplib
 import sqlite3
+import ssl
 from datetime import date, datetime, time, timedelta, timezone
 import re
 import sqlite3
 import time as _time
 from contextlib import contextmanager
+from email.mime.text import MIMEText
 from html import escape
 from pathlib import Path
 from urllib import parse, request as urlrequest
 from zoneinfo import ZoneInfo
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, redirect, request, send_from_directory
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -43,6 +46,9 @@ DATABASE_PATH = Path(os.getenv("DB_PATH", DEFAULT_DB_PATH))
 TIMEZONE = os.getenv("TIMEZONE", "Europe/Madrid")
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 ADMIN_CHAT_ID = os.getenv("ADMIN_CHAT_ID", "")
+SMTP_EMAIL = os.getenv("SMTP_EMAIL", "romanaha17@gmail.com")
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
+CONTACT_EMAIL = os.getenv("CONTACT_EMAIL", "romanaha17@gmail.com")
 
 WEEKDAY_SLOTS = ["16:00-18:00", "18:00-20:00"]
 WEEKEND_SLOTS = ["14:00-16:00", "16:00-18:00", "18:00-20:00"]
@@ -356,6 +362,49 @@ def book_slot() -> tuple:
     )
 
 
+@app.post("/api/contact")
+def contact_form() -> tuple:
+    client_ip = request.remote_addr or "unknown"
+    if not _check_ratelimit(f"contact:{client_ip}", 5):
+        return jsonify({"error": "Demasiadas solicitudes. Espera un momento."}), 429
+
+    data = request.get_json(silent=True) or {}
+    name = str(data.get("name", "")).strip()
+    phone = str(data.get("phone", "")).strip()
+    email = str(data.get("email", "")).strip()
+    service = str(data.get("service", "")).strip()
+    msg = str(data.get("message", "")).strip()
+
+    if not name or not phone or not msg:
+        return jsonify({"error": "Nombre, teléfono y mensaje son obligatorios."}), 400
+
+    # Send email notification (if SMTP configured)
+    if SMTP_EMAIL and SMTP_PASSWORD:
+        body = (
+            f"Nuevo mensaje desde la web\n\n"
+            f"Nombre: {name}\n"
+            f"Teléfono: {phone}\n"
+            f"Email: {email or '—'}\n"
+            f"Servicio: {service or '—'}\n\n"
+            f"Mensaje:\n{msg}\n"
+        )
+        m = MIMEText(body, "plain", "utf-8")
+        m["Subject"] = f"✉️ Nuevo contacto de {name}"
+        m["From"] = SMTP_EMAIL
+        m["To"] = CONTACT_EMAIL
+
+        try:
+            ctx = ssl.create_default_context()
+            with smtplib.SMTP("smtp.gmail.com", 587, timeout=15) as s:
+                s.starttls(context=ctx)
+                s.login(SMTP_EMAIL, SMTP_PASSWORD)
+                s.send_message(m)
+        except Exception:
+            app.logger.exception("Failed to send contact email")
+
+    return jsonify({"success": True, "message": "Mensaje enviado correctamente."})
+
+
 @app.get("/api/available-dates")
 def available_dates() -> tuple:
     start = madrid_now().date()
@@ -383,6 +432,41 @@ def add_cors_headers(response) -> tuple:
     response.headers["Access-Control-Allow-Headers"] = "Content-Type"
     response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
     return response
+
+
+@app.get("/taller/")
+@app.get("/taller/<path:subpath>")
+def serve_taller(subpath: str = ""):
+    taller_dir = Path(app.static_folder) / "taller"
+    if not subpath:
+        return send_from_directory(str(taller_dir), "index.html")
+    full = taller_dir / subpath
+    if full.exists() and full.is_file():
+        ext = full.suffix.lower()
+        if ext in (".jpg", ".jpeg", ".png", ".webp"):
+            return send_from_directory(str(taller_dir), subpath, max_age=0)
+        return send_from_directory(str(taller_dir), subpath)
+    return send_from_directory(str(taller_dir), "index.html")
+
+@app.get("/taller")
+def redirect_taller():
+    return redirect("/taller/"), 301
+
+
+@app.get("/roman/")
+@app.get("/roman")
+@app.get("/roman/<path:subpath>")
+def serve_roman(subpath: str = ""):
+    roman_dir = Path(app.static_folder) / "roman"
+    if not subpath:
+        return send_from_directory(str(roman_dir), "index.html")
+    full = roman_dir / subpath
+    if full.exists() and full.is_file():
+        ext = full.suffix.lower()
+        if ext in (".jpg", ".jpeg", ".png", ".webp"):
+            return send_from_directory(str(roman_dir), subpath, max_age=0)
+        return send_from_directory(str(roman_dir), subpath)
+    return send_from_directory(str(roman_dir), "index.html")
 
 
 @app.get("/", defaults={"path": ""})

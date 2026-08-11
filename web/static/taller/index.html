@@ -1,0 +1,2539 @@
+<!DOCTYPE html>
+
+<html lang="uk" data-bybit-channel-name="AiIvnVs1G7g1odTRsRXBH" data-bybit-is-default-wallet="true" style="scroll-behavior: smooth;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GarAuto — Taller Mecánico en Fuenlabrada</title>
+<meta name="description" content="Taller mecánico profesional en Fuenlabrada. Reparación, mantenimiento y diagnóstico de vehículos. C. Atienza, 12, 28946 Fuenlabrada, Madrid.">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --green: #00e676;
+  --green-dark: #00c853;
+  --green-glow: rgba(0, 230, 118, 0.12);
+  --green-dim: rgba(0, 230, 118, 0.06);
+  --bg: #000;
+  --bg-card: #0a0a0a;
+  --bg-card-hover: #111;
+  --bg-elevated: #0d0d0d;
+  --text: #fff;
+  --text-muted: #888;
+  --text-dim: #444;
+  --border: #1a1a1a;
+  --border-green: rgba(0, 230, 118, 0.15);
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --ease-power: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+}
+*,
+*::before,
+*::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+::selection { background: var(--green); color: #000; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: var(--green); border-radius: 3px; }
+
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 2px;
+  background: linear-gradient(90deg, var(--green), var(--green-dark));
+  z-index: 10001; width: 0%; pointer-events: none;
+  transition: width 0.1s linear;
+}
+
+.noise {
+  position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ─── Nav ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 20px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.5s var(--ease-smooth), padding 0.5s var(--ease-smooth), backdrop-filter 0.5s var(--ease-smooth);
+}
+nav.scrolled {
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  padding: 12px 48px;
+  border-bottom: 1px solid var(--border-green);
+}
+.nav-logo {
+  font-family: var(--font-display); font-size: 28px; font-weight: 800; letter-spacing: -1px;
+  display: flex; align-items: center; gap: 2px;
+}
+.nav-logo .gar { color: var(--green); }
+.nav-logo .auto { color: var(--text); }
+.nav-logo .dot { color: var(--green); font-size: 32px; line-height: 1; }
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a {
+  font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px;
+  color: var(--text-muted); position: relative; transition: color 0.3s;
+  padding: 4px 0;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+  background: var(--green); transition: width 0.35s var(--ease-smooth);
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links a:hover::after { width: 100%; }
+.lang-toggle { display: flex; gap: 4px; margin-left: 8px; }
+.lang-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--text-muted);
+  font: inherit; font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 4px;
+  cursor: pointer; transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px;
+}
+.lang-btn.active { background: var(--green); color: #000; border-color: var(--green); }
+.lang-btn:hover:not(.active) { border-color: var(--text-muted); color: var(--text); }
+.nav-toggle {
+  display: none; background: none; border: none; color: var(--text);
+  font-size: 24px; cursor: pointer; padding: 4px;
+}
+
+/* ─── Hero ─── */
+.hero {
+  min-height: 100vh; display: flex; align-items: center; position: relative;
+  padding: 120px 48px 80px; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+}
+.hero-bg img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.45) saturate(1.1);
+  will-change: transform;
+}
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(135deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 70%),
+    radial-gradient(ellipse 80% 60% at 20% 50%, rgba(0, 230, 118, 0.12) 0%, transparent 70%);
+}
+.hero-grid {
+  position: absolute; inset: 0; z-index: 1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 70%);
+}
+.hero-content { position: relative; z-index: 2; max-width: 820px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--border-green); border-radius: 100px;
+  padding: 8px 20px; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 2px;
+  color: var(--green); margin-bottom: 32px; background: var(--green-dim);
+}
+.hero-badge i { font-size: 10px; }
+.hero-badge {
+  animation: badgeFloat 4s ease-in-out 3s infinite;
+}
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0); box-shadow: 0 0 0 rgba(0,230,118,0); }
+  50% { transform: translateY(-4px); box-shadow: 0 6px 24px rgba(0,230,118,0.2); }
+}
+.hero h1 {
+  font-family: var(--font-display); font-size: clamp(48px, 8vw, 120px);
+  font-weight: 900; line-height: 1; letter-spacing: -3px; margin-bottom: 24px;
+}
+.hero h1 .gar { color: var(--green); }
+.hero h1 .auto { color: var(--text); }
+.hero p {
+  font-size: clamp(16px, 2vw, 22px); color: rgba(255, 255, 255, 0.8);
+  max-width: 600px; margin-bottom: 40px; line-height: 1.6;
+}
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--green); color: #000; border: none;
+  font-family: var(--font-display); font-size: 14px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  padding: 16px 36px; border-radius: var(--radius-sm); cursor: pointer;
+  transition: all 0.35s var(--ease-power); position: relative; overflow: hidden;
+}
+.btn-primary::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), transparent);
+  opacity: 0; transition: opacity 0.35s;
+}
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 230, 118, 0.35);
+}
+.btn-primary:active { transform: scale(0.97); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(255, 255, 255, 0.12); color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  font-family: var(--font-display); font-size: 14px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  padding: 16px 36px; border-radius: var(--radius-sm); cursor: pointer;
+  transition: all 0.35s var(--ease-power);
+}
+.btn-secondary:hover {
+  background: var(--green); color: #000;
+  border-color: var(--green);
+  transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0, 230, 118, 0.35);
+}
+
+.scroll-indicator {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--text-dim); font-size: 10px; text-transform: uppercase; letter-spacing: 2px;
+  z-index: 2;
+}
+.scroll-line { width: 1px; height: 60px; background: linear-gradient(to bottom, var(--green), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+@keyframes scrollPulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+/* ─── Sections ─── */
+section { padding: 140px 48px; position: relative; }
+.section-header { text-align: center; margin-bottom: 80px; max-width: 640px; margin-left: auto; margin-right: auto; }
+.section-label {
+  display: inline-block;
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 3px;
+  color: var(--green); margin-bottom: 16px; position: relative;
+}
+.section-label::before, .section-label::after {
+  content: ''; display: inline-block; width: 24px; height: 1px;
+  background: var(--border-green); vertical-align: middle; margin: 0 12px;
+}
+.section-title {
+  font-family: var(--font-display); font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 800; line-height: 1.12; letter-spacing: -1.5px; margin-bottom: 16px;
+}
+.section-subtitle { font-size: 16px; color: var(--text-muted); line-height: 1.7; }
+
+/* ─── About ─── */
+#about { background: var(--bg-card); position: relative; overflow: hidden; }
+#about::before {
+  content: ''; position: absolute; top: -50%; right: -30%;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 230, 118, 0.03), transparent 70%);
+  pointer-events: none;
+}
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  max-width: 1200px; margin: 0 auto; position: relative; z-index: 1;
+}
+.about-text p { font-size: 15px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.8; }
+.about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+.about-feature {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px; border-radius: var(--radius-sm);
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  transition: all 0.35s var(--ease-smooth);
+  font-size: 13px; font-weight: 500; color: var(--text);
+}
+.about-feature:hover { border-color: var(--border-green); transform: translateX(4px); }
+.about-feature i { color: var(--green); font-size: 14px; flex-shrink: 0; }
+.about-visual { position: relative; }
+.about-image-wrap {
+  position: relative; width: 100%; padding-bottom: 75%;
+  border-radius: var(--radius-lg); overflow: hidden;
+  border: 1px solid var(--border-green);
+}
+.about-image-wrap .clip-reveal {
+  position: absolute; inset: 0;
+  clip-path: inset(0% 100% 0% 0%);
+}
+.about-image-wrap img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s var(--ease-smooth);
+}
+.about-image-wrap:hover img { transform: scale(1.05); }
+.about-image-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(0, 230, 118, 0.1), transparent 50%);
+}
+.about-floating-badge {
+  position: absolute; bottom: -20px; right: -20px;
+  background: var(--green); color: #000; padding: 16px 28px;
+  border-radius: var(--radius-md); font-weight: 700;
+  font-size: 14px; text-transform: uppercase; letter-spacing: 1px;
+  box-shadow: 0 8px 32px rgba(0, 230, 118, 0.3);
+  z-index: 2;
+}
+
+/* ─── Stats ─── */
+#stats {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 100px 48px;
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+  max-width: 1000px; margin: 0 auto;
+}
+.stat-item { text-align: center; }
+.stat-number {
+  font-family: var(--font-display); font-size: clamp(40px, 4vw, 64px);
+  font-weight: 900; color: var(--green); line-height: 1; margin-bottom: 8px;
+}
+.stat-label { font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 500; }
+
+/* ─── Services ─── */
+#services { background: var(--bg); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px;
+  max-width: 1200px; margin: 0 auto;
+}
+.service-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 36px 32px;
+  transition: all 0.5s var(--ease-smooth);
+  position: relative; overflow: hidden;
+  cursor: default; will-change: transform;
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--green-dark));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.5s var(--ease-smooth);
+}
+.service-card::after {
+  content: ''; position: absolute; bottom: -40px; right: -40px;
+  width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 230, 118, 0.04), transparent 70%);
+  transition: transform 0.5s var(--ease-smooth);
+  pointer-events: none;
+}
+.service-card:hover::after { transform: scale(2); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover {
+  border-color: var(--border-green); background: var(--bg-card-hover);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 230, 118, 0.03);
+}
+.service-icon {
+  width: 52px; height: 52px; border-radius: var(--radius-sm);
+  background: var(--green-dim); border: 1px solid var(--border-green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: var(--green); margin-bottom: 20px;
+  transition: all 0.35s var(--ease-smooth);
+}
+.service-card:hover .service-icon { background: var(--green); color: #000; transform: scale(1.05); }
+.service-card h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.service-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; }
+.service-card .service-cta {
+  font-size: 12px; font-weight: 600; color: var(--green); text-transform: uppercase; letter-spacing: 1px;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: gap 0.3s var(--ease-smooth);
+}
+.service-card:hover .service-cta { gap: 14px; }
+
+.service-cta { cursor: pointer; }
+
+/* ─── Service Modal ─── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s var(--ease-smooth);
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-green);
+  border-radius: var(--radius-lg);
+  max-width: 560px; width: 100%;
+  max-height: 90vh; overflow-y: auto;
+  position: relative;
+  transform: scale(0.92) translateY(24px);
+  transition: transform 0.5s var(--ease-spring);
+}
+.modal-overlay.open .modal-panel { transform: scale(1) translateY(0); }
+.modal-x {
+  position: absolute; top: 16px; right: 16px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  color: var(--text-muted); font-size: 16px;
+  cursor: pointer; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s;
+}
+.modal-x:hover { background: var(--green); color: #000; border-color: var(--green); }
+.modal-body { padding: 48px 40px 40px; }
+.modal-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--green); margin-bottom: 12px;
+}
+.modal-icon {
+  width: 56px; height: 56px; border-radius: var(--radius-sm);
+  background: var(--green-dim); border: 1px solid var(--border-green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; color: var(--green); margin-bottom: 20px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 24px; font-weight: 800; line-height: 1.2;
+  margin-bottom: 16px;
+}
+.modal-problem {
+  font-size: 14px; color: var(--green); font-weight: 500; margin-bottom: 16px;
+  padding: 14px 18px;
+  background: rgba(0,230,118,0.06);
+  border-left: 3px solid var(--green);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  line-height: 1.6;
+}
+.modal-desc {
+  font-size: 14px; color: var(--text-muted); line-height: 1.8;
+  margin-bottom: 20px;
+}
+.modal-stat {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 20px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 24px;
+  font-size: 13px; color: var(--text); line-height: 1.5;
+}
+.modal-stat i { font-size: 22px; color: var(--green); flex-shrink: 0; }
+.modal-why { margin-bottom: 24px; }
+.modal-why h4 {
+  font-family: var(--font-display);
+  font-size: 15px; font-weight: 700; margin-bottom: 12px;
+}
+.modal-why ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.modal-why li {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--text-muted);
+}
+.modal-why li i { color: var(--green); font-size: 12px; }
+.modal-order-btn {
+  width: 100%; justify-content: center;
+  padding: 18px 36px; font-size: 15px;
+}
+
+/* ─── Contact form service select ─── */
+.contact-form select {
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 16px 20px; font: inherit; font-size: 14px; color: var(--text);
+  outline: none; transition: border-color 0.3s, box-shadow 0.3s;
+  font-family: var(--font-body);
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath fill='%23666' d='M1 2l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  cursor: pointer;
+}
+.contact-form select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.08); }
+.contact-form select option {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ─── Reviews ─── */
+#reviews { background: var(--bg-card); }
+.reviews-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px;
+  max-width: 1200px; margin: 0 auto;
+}
+.review-card {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 32px 28px;
+  transition: all 0.4s var(--ease-smooth); position: relative;
+  will-change: transform;
+}
+.review-card:hover { border-color: var(--border-green); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+.review-stars { font-size: 16px; color: #ffc107; letter-spacing: 3px; margin-bottom: 16px; }
+.review-text {
+  font-size: 14px; color: var(--text-muted); line-height: 1.8;
+  margin-bottom: 20px; font-style: italic;
+}
+.review-text::before { content: '"'; }
+.review-text::after { content: '"'; }
+.review-author { display: flex; align-items: center; gap: 14px; }
+.review-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; flex-shrink: 0;
+}
+.review-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.review-date { font-size: 12px; color: var(--text-dim); }
+
+/* ─── Car Brands ─── */
+#brands { background: var(--bg); }
+.brands-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px;
+  max-width: 1100px; margin: 0 auto;
+}
+.brand-card {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 28px 16px 24px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: all 0.4s var(--ease-smooth);
+  cursor: default; will-change: transform;
+}
+.brand-card:hover { border-color: var(--border-green); transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+.brand-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--green-dim); border: 1px solid var(--border-green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: var(--green);
+  transition: all 0.35s var(--ease-spring);
+}
+.brand-card:hover .brand-icon { background: var(--green); color: #000; transform: scale(1.1) rotate(-8deg); }
+.brand-card span {
+  font-family: var(--font-display); font-size: 13px; font-weight: 600; color: var(--text);
+  text-align: center;
+}
+
+/* ─── Back to Top ─── */
+.back-to-top {
+  position: fixed; bottom: 24px; left: 24px; z-index: 999;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08); color: var(--text);
+  border: 1px solid var(--border); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; opacity: 0; visibility: hidden;
+  transition: all 0.4s var(--ease-smooth);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.back-to-top.visible { opacity: 1; visibility: visible; }
+.back-to-top:hover {
+  background: var(--green); color: #000; border-color: var(--green);
+  transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0, 230, 118, 0.3);
+}
+
+/* ─── WhatsApp Float ─── */
+.whatsapp-float {
+  position: fixed; bottom: 24px; right: 24px; z-index: 999;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25d366; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+  transition: all 0.3s var(--ease-spring);
+}
+.whatsapp-float:hover {
+  transform: scale(1.1); box-shadow: 0 8px 32px rgba(37, 211, 102, 0.55);
+  color: #fff;
+}
+
+/* ─── Why Us ─── */
+#why { background: var(--bg-card); }
+.why-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  max-width: 1100px; margin: 0 auto;
+}
+.why-card {
+  text-align: center; padding: 48px 32px;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  transition: all 0.5s var(--ease-smooth); position: relative;
+  background: var(--bg); overflow: hidden;
+  cursor: default; will-change: transform;
+}
+.why-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(0, 230, 118, 0.04), transparent 70%);
+  opacity: 0; transition: opacity 0.5s;
+  pointer-events: none;
+}
+.why-card:hover::before { opacity: 1; }
+.why-card:hover { border-color: var(--border-green); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4); }
+.why-icon {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--green-dim); border: 1px solid var(--border-green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; color: var(--green); margin: 0 auto 24px;
+  transition: all 0.4s var(--ease-spring);
+}
+.why-card:hover .why-icon { background: var(--green); color: #000; transform: scale(1.1) rotate(5deg); }
+.why-card h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.why-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+/* ─── Gallery ─── */
+#gallery { background: var(--bg); }
+/* ─── Gallery Carousel ─── */
+.carousel-wrap {
+  position: relative; max-width: 1200px; margin: 0 auto;
+  overflow: hidden;
+}
+.carousel-track {
+  display: flex; gap: 24px;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; padding: 8px 0;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-slide {
+  flex: 0 0 calc(50% - 12px); scroll-snap-align: start;
+  border-radius: var(--radius-md); overflow: hidden;
+  position: relative; aspect-ratio: 4/3;
+  border: 1px solid var(--border);
+  transition: transform 0.4s var(--ease-power), box-shadow 0.4s;
+  cursor: pointer;
+}
+.carousel-slide:hover { transform: scale(1.02); box-shadow: 0 16px 48px rgba(0,0,0,.4); }
+.carousel-slide img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: block;
+}
+.carousel-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 40px 20px 16px;
+  background: linear-gradient(transparent, rgba(0,0,0,.85));
+  font-size: 13px; font-weight: 600; color: #fff;
+  text-transform: uppercase; letter-spacing: 1.5px;
+}
+.carousel-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.15);
+  color: #fff; font-size: 16px; cursor: pointer;
+  transition: all .3s; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+}
+.carousel-btn:hover { background: var(--green); color: #000; border-color: var(--green); }
+.carousel-prev { left: 12px; }
+.carousel-next { right: 12px; }
+.carousel-dots {
+  display: flex; justify-content: center; gap: 8px; margin-top: 20px;
+}
+.carousel-dots button {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--text-dim); border: none; cursor: pointer;
+  transition: all .3s; padding: 0;
+}
+.carousel-dots button.active { background: var(--green); width: 24px; border-radius: 4px; }
+
+/* ─── Game ─── */
+#game {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+.game-wrap {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.game-canvas-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 0 60px rgba(0, 230, 118, 0.04);
+}
+.game-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2/3;
+}
+.game-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.4s var(--ease-smooth);
+}
+.game-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.game-state {
+  text-align: center;
+}
+.game-state-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  animation: gameBounce 1.5s ease-in-out infinite;
+}
+@keyframes gameBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.game-state-title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 4vw, 28px);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.game-state-controls {
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+.game-score {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  pointer-events: none;
+}
+.game-score-val {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--green);
+  text-shadow: 0 0 20px rgba(0, 230, 118, 0.3);
+}
+.game-highscore {
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+.game-highscore span:last-child {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* ─── Contact ─── */
+#contact {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+#contact .section-title { color: var(--text); }
+#contact::after {
+  content: ''; position: absolute; bottom: -30%; left: -20%;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 230, 118, 0.03), transparent 70%);
+  pointer-events: none;
+}
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+  max-width: 1200px; margin: 0 auto; position: relative; z-index: 1;
+}
+.contact-info h3 {
+  font-family: var(--font-display); font-size: 24px; font-weight: 700; margin-bottom: 28px;
+}
+.contact-item {
+  display: flex; gap: 18px; margin-bottom: 28px; align-items: flex-start;
+  padding: 20px; border-radius: var(--radius-sm);
+  border: 1px solid transparent; transition: all 0.35s var(--ease-smooth);
+}
+.contact-item:hover {
+  border-color: var(--border-green);
+  background: var(--bg-elevated);
+  transform: translateX(6px);
+}
+.contact-item .ci-icon {
+  width: 48px; height: 48px; border-radius: var(--radius-sm); flex-shrink: 0;
+  background: var(--green-dim); border: 1px solid var(--border-green);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--green); font-size: 18px;
+}
+.contact-item .ci-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+.contact-item .ci-value { font-size: 15px; font-weight: 500; }
+.contact-item .ci-value a { color: var(--green); transition: color 0.3s; }
+.contact-item .ci-value a:hover { color: var(--green-dark); }
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.contact-form input,
+.contact-form textarea {
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 16px 20px; font: inherit; font-size: 14px; color: var(--text);
+  outline: none; transition: border-color 0.3s, box-shadow 0.3s;
+  font-family: var(--font-body);
+}
+.contact-form input:focus,
+.contact-form textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.08); }
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color: var(--text-dim); }
+.contact-form textarea { resize: vertical; min-height: 130px; }
+.contact-form .btn-primary { align-self: flex-start; }
+
+.map-wrap {
+  margin-top: 80px; border-radius: var(--radius-lg); overflow: hidden;
+  border: 1px solid var(--border); max-width: 1200px; margin-left: auto; margin-right: auto;
+  position: relative; z-index: 1;
+}
+.map-wrap iframe { width: 100%; height: 400px; display: block; }
+
+/* ─── Footer ─── */
+footer {
+  padding: 60px 48px 32px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+  max-width: 1200px; margin: 0 auto 48px;
+}
+.footer-brand .nav-logo { margin-bottom: 12px; }
+.footer-brand p { font-size: 13px; color: var(--text-muted); line-height: 1.7; max-width: 320px; }
+.footer-col h4 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text); margin-bottom: 20px; }
+.footer-col a {
+  display: block; font-size: 13px; color: var(--text-muted); padding: 6px 0;
+  transition: color 0.3s, transform 0.3s;
+}
+.footer-col a:hover { color: var(--green); transform: translateX(4px); }
+.footer-bottom {
+  border-top: 1px solid var(--border); padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: 1200px; margin: 0 auto;
+  font-size: 12px; color: var(--text-dim);
+}
+.footer-socials { display: flex; gap: 12px; }
+.footer-socials a {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); transition: all 0.35s var(--ease-spring); font-size: 15px;
+}
+.footer-socials a:hover { border-color: var(--green); color: var(--green); background: var(--green-dim); transform: translateY(-3px); }
+
+/* ─── Toast ─── */
+.toast-container {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.toast {
+  background: var(--bg-card); border: 1px solid var(--border-green);
+  border-radius: var(--radius-sm); padding: 16px 20px;
+  display: flex; align-items: center; gap: 12px;
+  font-size: 13px; color: var(--text);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  animation: toastIn 0.35s var(--ease-spring);
+  max-width: 380px;
+}
+.toast i { color: var(--green); font-size: 16px; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(16px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+/* ─── Mobile overlay ─── */
+.mobile-overlay {
+  position: fixed; inset: 0; z-index: 1500;
+  background: rgba(0, 0, 0, 0.95); backdrop-filter: blur(24px);
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+}
+.mobile-overlay.open { display: flex; opacity: 0; animation: overlayIn 0.4s var(--ease-smooth) forwards; }
+@keyframes overlayIn { to { opacity: 1; } }
+.mobile-overlay a {
+  font-family: var(--font-display); font-size: 28px; font-weight: 700;
+  color: var(--text-muted); transition: color 0.3s;
+}
+.mobile-overlay a:hover { color: var(--green); }
+.mobile-overlay .close-btn {
+  position: absolute; top: 24px; right: 24px;
+  background: none; border: none; color: var(--text); font-size: 32px; cursor: pointer;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1024px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .carousel-slide { flex: 0 0 calc(50% - 12px); }
+  .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+}
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  nav.scrolled { padding: 12px 24px; }
+  section { padding: 100px 24px; }
+  .hero { padding: 120px 24px 60px; }
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+  .services-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .carousel-slide { flex: 0 0 100%; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  #stats { padding: 80px 24px; }
+  .map-wrap iframe { height: 280px; }
+  .about-floating-badge { position: relative; bottom: auto; right: auto; margin-top: 16px; display: inline-block; }
+}
+@media (max-width: 480px) {
+  nav { padding: 12px 16px; }
+  .nav-logo { font-size: 22px; }
+  .hero h1 { font-size: 40px; letter-spacing: -1px; }
+  section { padding: 80px 16px; }
+  .hero { padding: 100px 16px 40px; }
+  .carousel-slide { flex: 0 0 100%; aspect-ratio: 4/3; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .gallery-item:hover img { transform: none !important; }
+  .why-card:hover .why-icon { transform: none !important; }
+}
+</style>
+</head>
+<body cz-shortcut-listen="true" style="">
+
+<div class="noise"></div>
+
+<!-- ─── Nav ─── -->
+<nav id="nav" role="navigation" class="scrolled">
+  <a href="https://ellizz-nails.duckdns.org/taller#" class="nav-logo">
+    <span class="gar">Gar</span><span class="auto">Auto</span><span class="dot">.</span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="https://ellizz-nails.duckdns.org/taller#hero" data-l10n="nav.home">Головна</a>
+    <a href="https://ellizz-nails.duckdns.org/taller#about" data-l10n="nav.about">Про нас</a>
+    <a href="https://ellizz-nails.duckdns.org/taller#services" data-l10n="nav.services">Послуги</a>
+      <a href="https://ellizz-nails.duckdns.org/taller#why" data-l10n="nav.why">Чому ми</a>
+      <a href="https://ellizz-nails.duckdns.org/taller#gallery" data-l10n="nav.gallery">Галерея</a>
+      <a href="https://ellizz-nails.duckdns.org/taller#game" data-l10n="nav.game">Грати</a>
+      <a href="https://ellizz-nails.duckdns.org/taller#contact" data-l10n="nav.contact">Контакти</a>
+    <div class="lang-toggle">
+      <button class="lang-btn" data-lang="es">ES</button>
+      <button class="lang-btn active" data-lang="ua">UA</button>
+    </div>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+</nav>
+
+<!-- ─── Mobile Overlay ─── -->
+<div class="mobile-overlay" id="mobileOverlay">
+  <button class="close-btn" id="closeOverlay"><i class="fas fa-times"></i></button>
+  <a href="https://ellizz-nails.duckdns.org/taller#hero" data-l10n="nav.home">Головна</a>
+  <a href="https://ellizz-nails.duckdns.org/taller#about" data-l10n="nav.about">Про нас</a>
+  <a href="https://ellizz-nails.duckdns.org/taller#services" data-l10n="nav.services">Послуги</a>
+  <a href="https://ellizz-nails.duckdns.org/taller#why" data-l10n="nav.why">Чому ми</a>
+  <a href="https://ellizz-nails.duckdns.org/taller#gallery" data-l10n="nav.gallery">Галерея</a>
+  <a href="https://ellizz-nails.duckdns.org/taller#contact" data-l10n="nav.contact">Контакти</a>
+  <div class="lang-toggle" style="margin-top: 16px;">
+    <button class="lang-btn" data-lang="es">ES</button>
+    <button class="lang-btn active" data-lang="ua">UA</button>
+  </div>
+</div>
+
+<div class="scroll-progress" id="scrollProgress" style="width: 87.1729%;"></div>
+
+<!-- ─── Hero ─── -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="/taller/taller.jpg" alt="GarAuto Taller Mecánico" id="heroImg" style="translate: none; rotate: none; scale: none; transform: translate(0px, 15%);">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);"><i class="fas fa-star"></i> <span data-l10n="hero.badge">Надійний автосервіс</span></div>
+    <h1 style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);"><span class="gar">Gar</span><span class="auto">Auto</span></h1>
+    <p data-l10n="hero.subtitle" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">Професійний ремонт та обслуговування автомобілів у Fuenlabrada</p>
+    <div class="hero-actions">
+      <a href="https://ellizz-nails.duckdns.org/taller#contact" class="btn-primary" style="translate: none; rotate: none; scale: none; transform: translate(0px, 20px);"><span data-l10n="hero.cta">Записатися на сервіс</span> <i class="fas fa-arrow-right"></i></a>
+      <a href="https://ellizz-nails.duckdns.org/taller#services" class="btn-secondary" style="translate: none; rotate: none; scale: none; transform: translate(0px, 20px);"><span data-l10n="hero.services">Наші послуги</span> <i class="fas fa-tools"></i></a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ─── About ─── -->
+<section id="about">
+  <div class="section-header" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+    <div class="section-label" data-l10n="about.label">Про нас</div>
+    <h2 class="section-title" data-l10n="about.title">Досконалість у кожному ремонті</h2>
+    <p class="section-subtitle" data-l10n="about.subtitle">Понад 15 років дбаємо про автомобілі наших клієнтів з професіоналізмом та відданістю</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-text" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <p data-l10n="about.p1"><strong>GarAuto</strong> — це надійний автосервіс, розташований у Fuenlabrada. Ми спеціалізуємося на діагностиці, ремонті та обслуговуванні автомобілів усіх марок, поєднуючи технічний досвід з чесним та прозорим підходом.</p>
+      <p data-l10n="about.p2">Наша команда сертифікованих механіків використовує новітнє діагностичне обладнання, щоб гарантувати, що кожен автомобіль отримує належний догляд. Ми віримо в чесність, якість та винятковий сервіс.</p>
+      <div class="about-features">
+        <div class="about-feature" style="translate: none; rotate: none; scale: none; transform: translate(-20px, 0px);"><i class="fas fa-check"></i> <span data-l10n="about.f1">Сертифіковані механіки</span></div>
+        <div class="about-feature" style="translate: none; rotate: none; scale: none; transform: translate(-20px, 0px);"><i class="fas fa-check"></i> <span data-l10n="about.f2">Сучасне діагностичне обладнання</span></div>
+        <div class="about-feature" style="translate: none; rotate: none; scale: none; transform: translate(-20px, 0px);"><i class="fas fa-check"></i> <span data-l10n="about.f3">Безкоштовний кошторис</span></div>
+        <div class="about-feature" style="translate: none; rotate: none; scale: none; transform: translate(-20px, 0px);"><i class="fas fa-check"></i> <span data-l10n="about.f4">Гарантія на всі роботи</span></div>
+      </div>
+    </div>
+    <div class="about-visual" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <div class="about-image-wrap">
+        <div class="clip-reveal" id="aboutClipReveal" style="clip-path: inset(0%);">
+          <img src="/taller/coche2.jpg" alt="GarAuto Taller" loading="lazy">
+          <div class="about-image-overlay"></div>
+        </div>
+      </div>
+      <div class="about-floating-badge">★ 15+ años</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Stats ─── -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <div class="stat-number" data-count="15">15</div>
+      <div class="stat-label" data-l10n="stat.1">Років досвіду</div>
+    </div>
+    <div class="stat-item" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <div class="stat-number" data-count="5000">5000</div>
+      <div class="stat-label" data-l10n="stat.2">Відремонтовано авто</div>
+    </div>
+    <div class="stat-item" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <div class="stat-number" data-count="98">98<span>%</span></div>
+      <div class="stat-label" data-l10n="stat.3">Задоволених клієнтів</div>
+    </div>
+    <div class="stat-item" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <div class="stat-number" data-count="50">50<span>+</span></div>
+      <div class="stat-label" data-l10n="stat.4">Різних послуг</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Services ─── -->
+<section id="services">
+  <div class="section-header" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+    <div class="section-label" data-l10n="services.label">Наші послуги</div>
+    <h2 class="section-title" data-l10n="services.title">Все для вашого авто</h2>
+    <p class="section-subtitle" data-l10n="services.subtitle">Пропонуємо повний спектр послуг з ремонту та обслуговування, щоб ваш автомобіль був у ідеальному стані</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card" data-service="srv.1" style="translate: none; rotate: none; scale: none; transform: translate(0px, 50px);">
+      <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+      <h3 data-l10n="srv.1.title">Комп'ютерна діагностика</h3>
+      <p data-l10n="srv.1.desc">Точне виявлення електронних та механічних несправностей з використанням новітнього обладнання.</p>
+      <div class="service-cta" role="button" tabindex="0"><span data-l10n="srv.cta">Детальніше</span> <i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="service-card" data-service="srv.2" style="translate: none; rotate: none; scale: none; transform: translate(0px, 50px);">
+      <div class="service-icon"><i class="fas fa-oil-can"></i></div>
+      <h3 data-l10n="srv.2.title">Заміна масла та фільтрів</h3>
+      <p data-l10n="srv.2.desc">Високоякісні масла для продовження терміну служби двигуна. Включає заміну масляного та повітряного фільтрів.</p>
+      <div class="service-cta" role="button" tabindex="0"><span data-l10n="srv.cta">Детальніше</span> <i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="service-card" data-service="srv.3" style="translate: none; rotate: none; scale: none; transform: translate(0px, 50px);">
+      <div class="service-icon"><i class="fas fa-stop"></i></div>
+      <h3 data-l10n="srv.3.title">Ремонт гальмівної системи</h3>
+      <p data-l10n="srv.3.desc">Перевірка та заміна колодок, дисків та гальмівної рідини для вашої безпеки.</p>
+      <div class="service-cta" role="button" tabindex="0"><span data-l10n="srv.cta">Детальніше</span> <i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="service-card" data-service="srv.4" style="translate: none; rotate: none; scale: none; transform: translate(0px, 50px);">
+      <div class="service-icon"><i class="fas fa-car-side"></i></div>
+      <h3 data-l10n="srv.4.title">Ремонт підвіски</h3>
+      <p data-l10n="srv.4.desc">Амортизатори, пружини та кермове управління. Відновлюємо стабільність та комфорт керування.</p>
+      <div class="service-cta" role="button" tabindex="0"><span data-l10n="srv.cta">Детальніше</span> <i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="service-card" data-service="srv.5" style="translate: none; rotate: none; scale: none; transform: translate(0px, 50px);">
+      <div class="service-icon"><i class="fas fa-snowflake"></i></div>
+      <h3 data-l10n="srv.5.title">Кондиціонер</h3>
+      <p data-l10n="srv.5.desc">Заправка газу, перевірка компресора та обслуговування системи клімат-контролю.</p>
+      <div class="service-cta" role="button" tabindex="0"><span data-l10n="srv.cta">Детальніше</span> <i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="service-card" data-service="srv.6" style="translate: none; rotate: none; scale: none; transform: translate(0px, 50px);">
+      <div class="service-icon"><i class="fas fa-fire"></i></div>
+      <h3 data-l10n="srv.6.title">Ремонт двигуна</h3>
+      <p data-l10n="srv.6.desc">Діагностика та ремонт бензинових та дизельних двигунів. Заміна ременя ГРМ.</p>
+      <div class="service-cta" role="button" tabindex="0"><span data-l10n="srv.cta">Детальніше</span> <i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="service-card" data-service="srv.7" style="translate: none; rotate: none; scale: none; transform: translate(0px, 50px);">
+      <div class="service-icon"><i class="fas fa-bolt"></i></div>
+      <h3 data-l10n="srv.7.title">Електросистема</h3>
+      <p data-l10n="srv.7.desc">Акумулятор, генератор, стартер та вся електроніка автомобіля.</p>
+      <div class="service-cta" role="button" tabindex="0"><span data-l10n="srv.cta">Детальніше</span> <i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="service-card" data-service="srv.8" style="translate: none; rotate: none; scale: none; transform: translate(0px, 50px);">
+      <div class="service-icon"><i class="fas fa-circle"></i></div>
+      <h3 data-l10n="srv.8.title">Шини та балансування</h3>
+      <p data-l10n="srv.8.desc">Монтаж, балансування та сход-розвал коліс. Консультація у виборі шин.</p>
+      <div class="service-cta" role="button" tabindex="0"><span data-l10n="srv.cta">Детальніше</span> <i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="service-card" data-service="srv.9" style="translate: none; rotate: none; scale: none; transform: translate(0px, 50px);">
+      <div class="service-icon"><i class="fas fa-clipboard-check"></i></div>
+      <h3 data-l10n="srv.9.title">Підготовка до ITV</h3>
+      <p data-l10n="srv.9.desc">Повна перевірка перед техоглядом, щоб ваш автомобіль пройшов ITV без проблем.</p>
+      <div class="service-cta" role="button" tabindex="0"><span data-l10n="srv.cta">Детальніше</span> <i class="fas fa-arrow-right"></i></div>
+    </div>
+    <div class="service-card" data-service="srv.10" style="translate: none; rotate: none; scale: none; transform: translate(0px, 50px);">
+      <div class="service-icon"><i class="fas fa-cogs"></i></div>
+      <h3 data-l10n="srv.10.title">Коробка передач</h3>
+      <p data-l10n="srv.10.desc">Ремонт та обслуговування механічних та автоматичних трансмісій.</p>
+      <div class="service-cta" role="button" tabindex="0"><span data-l10n="srv.cta">Детальніше</span> <i class="fas fa-arrow-right"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Why Us ─── -->
+<section id="why">
+  <div class="section-header" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+    <div class="section-label" data-l10n="why.label">Чому ми</div>
+    <h2 class="section-title" data-l10n="why.title">Наші зобов'язання перед вами</h2>
+    <p class="section-subtitle" data-l10n="why.subtitle">У GarAuto ми не просто ремонтуємо авто — ми будуємо довірливі відносини з кожним клієнтом</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 40px) scale(0.92, 0.92);">
+      <div class="why-icon"><i class="fas fa-user-check"></i></div>
+      <h3 data-l10n="wh.1.title">Досвідчені механіки</h3>
+      <p data-l10n="wh.1.desc">Команда з безперервним навчанням та багаторічним досвідом у сфері.</p>
+    </div>
+    <div class="why-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 40px) scale(0.92, 0.92);">
+      <div class="why-icon"><i class="fas fa-microchip"></i></div>
+      <h3 data-l10n="wh.2.title">Сучасні технології</h3>
+      <p data-l10n="wh.2.desc">Діагностичне обладнання та інструменти останнього покоління.</p>
+    </div>
+    <div class="why-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 40px) scale(0.92, 0.92);">
+      <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+      <h3 data-l10n="wh.3.title">Повна гарантія</h3>
+      <p data-l10n="wh.3.desc">Всі наші роботи мають письмову гарантію.</p>
+    </div>
+    <div class="why-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 40px) scale(0.92, 0.92);">
+      <div class="why-icon"><i class="fas fa-tag"></i></div>
+      <h3 data-l10n="wh.4.title">Чесні ціни</h3>
+      <p data-l10n="wh.4.desc">Прозорий кошторис без несподіванок та прихованих платежів.</p>
+    </div>
+    <div class="why-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 40px) scale(0.92, 0.92);">
+      <div class="why-icon"><i class="fas fa-clock"></i></div>
+      <h3 data-l10n="wh.5.title">Швидкість та ефективність</h3>
+      <p data-l10n="wh.5.desc">Швидка діагностика та ремонт у найкоротші терміни.</p>
+    </div>
+    <div class="why-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 40px) scale(0.92, 0.92);">
+      <div class="why-icon"><i class="fas fa-gem"></i></div>
+      <h3 data-l10n="wh.6.title">Якісні запчастини</h3>
+      <p data-l10n="wh.6.desc">Використовуємо лише оригінальні запчастини або найвищої якості.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Mini Game ─── -->
+<section id="game">
+  <div class="section-header" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+    <div class="section-label" data-l10n="game.label">Міні гра</div>
+    <h2 class="section-title" data-l10n="game.title">Керуй та ухиляйся</h2>
+    <p class="section-subtitle" data-l10n="game.subtitle">Ухиляйся від машин та проживи якомога довше</p>
+  </div>
+  <div class="game-wrap">
+    <div class="game-canvas-wrap">
+      <canvas id="gameCanvas" width="440" height="660" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);"></canvas>
+      <div class="game-ui" id="gameUI">
+        <div class="game-overlay" id="gameOverlay">
+          <div class="game-state" id="gameState">
+            <div class="game-state-icon">🏎️</div>
+            <div class="game-state-title" data-l10n="game.play">Торкнись щоб грати</div>
+            <div class="game-state-controls" data-l10n="game.controls">← → або натисни A/D</div>
+          </div>
+        </div>
+        <div class="game-score" id="gameScore">
+          <span class="game-score-val" id="scoreDisplay">0</span>
+        </div>
+      </div>
+    </div>
+    <div class="game-highscore">
+      <span data-l10n="game.best">Рекорд</span>: <span id="highScoreDisplay">28</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Gallery carousel ─── -->
+<section id="gallery">
+  <div class="section-header" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+    <div class="section-label" data-l10n="gallery.label">Галерея</div>
+    <h2 class="section-title" data-l10n="gallery.title">Наш сервіс</h2>
+    <p class="section-subtitle" data-l10n="gallery.subtitle">Ознайомтеся з нашими приміщеннями та роботами</p>
+  </div>
+  <div class="carousel-wrap">
+    <div class="carousel-track" id="carouselTrack">
+      <div class="carousel-slide" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><img src="/taller/coche2.jpg" alt="Instalaciones" loading="lazy"><span class="carousel-label" data-l10n="gal.2">Інтер'єр</span></div>
+      <div class="carousel-slide" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><img src="/taller/coche1.jpg" alt="Reparaciones" loading="lazy"><span class="carousel-label" data-l10n="gal.4">Ремонт</span></div>
+      <div class="carousel-slide" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><img src="/taller/coche3.jpg" alt="Diagnóstico" loading="lazy"><span class="carousel-label" data-l10n="gal.5">Діагностика</span></div>
+      <div class="carousel-slide" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><img src="/taller/coche1.jpg" alt="Calidad" loading="lazy"><span class="carousel-label" data-l10n="gal.3">Якість</span></div>
+      <div class="carousel-slide" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><img src="/taller/taller.jpg" alt="Nuestro espacio" loading="lazy"><span class="carousel-label" data-l10n="gal.1">Наше приміщення</span></div>
+      <div class="carousel-slide" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><img src="/taller/coche3.jpg" alt="Equipamiento" loading="lazy"><span class="carousel-label" data-l10n="gal.6">Обладнання</span></div>
+    </div>
+    <button class="carousel-btn carousel-prev" id="carouselPrev"><i class="fas fa-chevron-left"></i></button>
+    <button class="carousel-btn carousel-next" id="carouselNext"><i class="fas fa-chevron-right"></i></button>
+    <div class="carousel-dots" id="carouselDots"><button class="active"></button><button></button><button></button><button></button><button></button><button></button></div>
+  </div>
+</section>
+
+<!-- ─── Reviews ─── -->
+<section id="reviews">
+  <div class="section-header" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+    <div class="section-label" data-l10n="reviews.label">Відгуки</div>
+    <h2 class="section-title" data-l10n="reviews.title">Що кажуть наші клієнти</h2>
+    <p class="section-subtitle" data-l10n="reviews.subtitle">Понад 14 відгуків підтверджують нашу якість — рейтинг 5.0 на Google</p>
+  </div>
+  <div class="reviews-grid" id="reviewsGrid">
+    <div class="review-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Muy recomendable! El trato del personal es excepcional, muy atentos tanto la administradora Viktoriia como el mecánico Pavlo. Toman tiempo para atender, explicar todo con detalle y dar opciones. Todo al servicio y comodidad del cliente."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:#00e676;color:#000">MT</div>
+        <div>
+          <div class="review-name">Mijail Tomey</div>
+          <div class="review-date">Hace 4 meses</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Servicio excelente! Llevé el coche para una revisión previa a la ITV. El mecánico revisó todo con detalle, me explicó y mostró lo que no estaba bien, rellenó líquidos y fue muy atento y cuidadoso en todo momento. El trato fue muy amable."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:#00c853;color:#000">NR</div>
+        <div>
+          <div class="review-name">Natalia Raz</div>
+          <div class="review-date">Hace 9 meses</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Rapidez, en 24 horas me arreglaron el coche y baratos. Muy profesionales, muchas gracias. Sin duda repetiré y lo recomendaré a mis amigos y familiares."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:#00e676;color:#000">IA</div>
+        <div>
+          <div class="review-name">Ismael Arribas Sánchez</div>
+          <div class="review-date">Hace 3 meses</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Llevo años confiando mi coche a GarAuto. Siempre me han resuelto cualquier problema, desde cambios de aceite hasta reparaciones más complejas. Precios justos y trabajo impecable."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:#00c853;color:#000">CL</div>
+        <div>
+          <div class="review-name">Carlos López</div>
+          <div class="review-date">Hace 6 meses</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Excelente taller. Me diagnosticaron un problema que otro taller no había podido encontrar. Muy agradecido por su profesionalidad y honestidad. Recomiendo 100%."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:#00e676;color:#000">MG</div>
+        <div>
+          <div class="review-name">Miguel García</div>
+          <div class="review-date">Hace 1 año</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Car Brands ─── -->
+<section id="brands">
+  <div class="section-header" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+    <div class="section-label" data-l10n="brands.label">Марки</div>
+    <h2 class="section-title" data-l10n="brands.title">Працюємо з усіма марками</h2>
+    <p class="section-subtitle" data-l10n="brands.subtitle">Діагностуємо, ремонтуємо та обслуговуємо автомобілі будь-якої марки та моделі</p>
+  </div>
+  <div class="brands-grid">
+    <div class="brand-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><div class="brand-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M0 10.325l23.98 4.46c-.021.657-.062 2.712-.103 3.903-.041 1.418-.35 2.281-.925 2.815-.801.72-1.747.884-4.007 1.007-5.219.288-10.54.247-17.219-.226-.699-.04-.966-.185-1.089-.267-.288-.205-.329-.431-.411-1.603-.062-.801-.164-3.123-.205-3.904 3.102.206 7.849.37 11.712.37.966 0 3.493.02 4.171.02.534 0 1.233-.143 1.582-.698L0 13.222zm.02-1.253c.021-.76.062-2.65.103-3.76.041-1.418.35-2.281.925-2.815.801-.72 1.747-.884 4.007-1.007 5.219-.288 10.54-.247 17.219.226.699.04.966.185 1.089.267.288.205.329.431.411 1.603.041.678.144 2.486.185 3.472-2.301-.123-6.206-.308-9.596-.35-3.39-.04-6.452.021-6.822.063-.74.102-1.089.452-1.192.595L24 10.634v2.568Z"></path></svg></div><span>Seat</span></div>
+    <div class="brand-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><div class="brand-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.36 0 0 5.36 0 12S5.36 24 12 24 24 18.64 24 12 18.64 0 12 0M12 1.41C13.2 1.41 14.36 1.63 15.43 2L12.13 9.13C12.09 9.17 12.09 9.26 12 9.26S11.91 9.17 11.87 9.13L8.57 2C9.64 1.63 10.8 1.42 12 1.42M6.9 2.74L10.72 10.97C10.8 11.14 10.89 11.19 11 11.19H13C13.12 11.19 13.2 11.14 13.29 10.97L17.06 2.74C18.64 3.64 20 4.93 20.96 6.47L15.6 16.84C15.56 16.93 15.5 16.97 15.47 16.97C15.39 16.97 15.39 16.89 15.34 16.84L13.29 12.3C13.2 12.13 13.12 12.09 13 12.09H11C10.89 12.09 10.8 12.13 10.71 12.3L8.66 16.84C8.61 16.89 8.62 16.97 8.53 16.97C8.44 16.97 8.44 16.89 8.4 16.84L3 6.47C3.94 4.93 5.32 3.64 6.9 2.74M2.06 8.53L8.23 20.53C8.31 20.7 8.4 20.83 8.62 20.83C8.83 20.83 8.91 20.7 9 20.53L11.87 14.14C11.91 14.06 11.96 14 12 14C12.09 14 12.09 14.1 12.13 14.14L15.04 20.53C15.13 20.7 15.21 20.83 15.43 20.83C15.64 20.83 15.73 20.7 15.81 20.53L22 8.53C22.37 9.6 22.59 10.76 22.59 12C22.54 17.79 17.79 22.59 12 22.59C6.21 22.59 1.46 17.79 1.46 12C1.46 10.8 1.67 9.65 2.06 8.53Z"></path></svg></div><span>Volkswagen</span></div>
+    <div class="brand-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><div class="brand-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.463 11.99l-4.097-7.692-.924 1.707 3.213 5.985-5.483 10.283L4.69 11.99 11.096 0H9.27L2.882 11.99 9.269 24h1.807zm3.655 0L14.711 0h-1.807L6.517 11.99l4.117 7.712.904-1.707-3.193-6.005 5.463-10.263L19.29 11.99 12.904 24h1.807Z"></path></svg></div><span>Renault</span></div>
+    <div class="brand-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><div class="brand-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12.0001 0c3.499 0 7.1308.2987 10.8171.9349.055 1.4778.1175 3.762.0126 5.7004-.2349 4.3217-1.1861 7.676-2.9943 10.5564-1.8026 2.872-4.5938 5.3416-7.8354 6.8083-3.2416-1.4667-6.0331-3.9362-7.8356-6.8083-1.808-2.8804-2.7594-6.2348-2.9941-10.5564-.1053-1.9383-.0427-4.2226.0124-5.7004C4.8691.2987 8.5011 0 12.0001 0zm0 .4163c-3.4494 0-6.9514.2933-10.4139.8722-.076 2.1923-.076 3.9367-.0005 5.3243.2305 4.248 1.1619 7.5394 2.9309 10.3575 1.7688 2.8179 4.421 5.1457 7.4835 6.5718 3.0622-1.4261 5.7147-3.7539 7.4835-6.5718 1.769-2.8182 2.7001-6.1095 2.9309-10.3575.0755-1.3876.0755-3.132-.0005-5.3243C18.9515.7096 15.4493.4163 12.0001.4163zM11.97 13.0361s.0681.4045.0888.5218c.0116.0665.0141.0843-.0027.1495-.0477.1695-.3633 1.59-.5385 2.6258-.0822.4767-.1533.9498-.1947 1.3546-.0234.23-.0158.2851.0449.4892.172.5767.8082 2.0834.9304 2.3581a.3288.3288 0 0 1 .0257.0951l.0459.3553c-.2038-.3081-1.3115-2.3458-1.7465-3.4742-.0513-.1329-.0612-.1984-.0044-.4428.3025-1.2962 1.1211-3.4992 1.3511-4.0324zm-1.6153-3.1317c.0312.0913.2909.9805.3107 1.1919.016.1174.0133.149-.0284.2614-.2276.606-.9159 2.1129-1.1814 2.6161-.059.1107-.1145.1828-.2256.2958-.2535.2582-.7386.7462-1.039 1.0192-.1091.0993-.1385.1841-.1607.3126-.0358.2063-.0713.5584-.0812.7402-.0086.1599.0173.2347.1064.3931.5294.9451 2.2966 3.1194 2.8001 3.576.0365.0331.0632.0553.1402.1065.074.0494.3154.2061.3154.2061a.085.085 0 0 1 .0239.0257l.0874.1539c-.2256-.1123-.5874-.2928-.7742-.3929a.7527.7527 0 0 1-.1249-.0845c-.5896-.4902-2.3963-2.6064-2.9277-3.49-.1325-.2206-.1461-.292-.1283-.5008.0333-.3887.0849-.8774.1301-1.0916.0274-.1292.0558-.2051.1547-.3192.7533-.8648 2.2059-2.7743 2.6293-3.5908.0471-.0924.0511-.1245.0521-.2117.0027-.253-.078-.7457-.0992-.8702a.2385.2385 0 0 1-.0025-.0591l.0228-.2877zm4.931-.4748c.0812.0377.2137.0801.2732.1502.9366.9784 1.6856 1.9929 1.8356 2.2603.0289.0514.0486.1028.0558.1616.1683 1.4269.0237 2.9385-.3201 4.2535-.0311.1186-.0659.1794-.1799.2651-.7607.5713-2.5689 2.0716-3.176 2.6297a.996.996 0 0 0-.1718.2088c-.153.2511-.3419.6012-.462.825-.1234-.2696-.3924-.9273-.4847-1.1931-.0301-.0867-.0355-.1322-.0037-.2483.1505-.5512.862-2.1538 1.0005-2.4436-.0018.0372.0063.1347-.0079.1693-.0624.1895-.445 1.4526-.5227 2.0003-.0173.1218-.0158.1547 0 .2743.0341.2557.1868.7247.1868.7247.0174-.0414.1887-.3836.309-.4774.7089-.6984 2.1971-1.9725 3.0499-2.6638.0958-.0776.1315-.1295.1528-.2767.1056-.7254.1362-2.0275.0726-2.9751a1.012 1.012 0 0 0-.1708-.5003c-.231-.3417-.5072-.6651-.926-1.0805a.4152.4152 0 0 1-.1157-.2187c-.1222-.6524-.3949-1.8453-.3949-1.8453zm-7.9201 1.5091a.3306.3306 0 0 1 .1794-.0067c.267.0642.8322.2029 1.2594.3123.06.0153.1347.0714.1666.1245l.093.1549a.1822.1822 0 0 1 .0059.1774 21.7947 21.7947 0 0 1-.3055.5651l-.0886.1583c-.1631.2896-.3254.5691-.4176.7161-.0607.0971-.0945.1401-.2026.1784-.4203.148-.9423.3249-1.2525.4255-.0634.0205-.0849.0591-.0726.1295.0222.1282.0938.5636.1212.6906.0101.0469.0476.0843.1172.0709.1834-.0348.6715-.1544.6715-.1544s-.1439.1332-.23.2117a.1456.1456 0 0 1-.0545.0324c-.133.0445-.4578.1356-.559.1579-.079.017-.1293-.0141-.1496-.1035 0 0-.1385-.59-.1885-.7907a1.552 1.552 0 0 0-.0254-.0872c-.0375-.1161-.1276-.3444-.1784-.464a.108.108 0 0 1-.0087-.044c.0015-.1366.0267-.4415.0267-.4415s.2989.2804.4435.3817c.0326.023.0521.0277.0921.0175.1987-.0511.6555-.2024.9062-.2962a.3475.3475 0 0 0 .1463-.1048c.2594-.3135.5846-.8013.7725-1.1692a.2194.2194 0 0 0 .0146-.1631l-.0405-.1334c-.0118-.039-.0531-.083-.0911-.0976a34.0249 34.0249 0 0 0-1.1999-.4329l.0489-.0155zm8.7416-3.7975a.407.407 0 0 1 .2994.0069c.7409.3113 1.9867 1.0437 2.6792 1.5596.0669.0499.0935.0843.1111.1648.1626.7402.2243 1.8845.1219 2.8478-.0074.0692-.0212.1107-.0573.1846-.4388.8981-.9326 1.7434-1.4524 2.3954.0078-.0807.0446-.4617.0471-.6834a.0765.0765 0 0 1 .0304-.0605 9.0576 9.0576 0 0 0 .304-.2468c.0365-.0316.0568-.0553.0758-.086.2117-.3425.5903-1.0595.7428-1.4909a.787.787 0 0 0 .0429-.3281c-.0489-.6011-.1431-1.434-.2836-1.9776a.3337.3337 0 0 0-.1703-.2147c-.1212-.0623-.3588-.1707-.9-.3879a.7631.7631 0 0 1-.2068-.1238c-.3549-.2985-.9097-.7459-1.2549-1.0034a.4301.4301 0 0 0-.3527-.0749 21.4993 21.4993 0 0 0-.7517.1856c-.0612.0166-.0854.018-.1486.0106-.1009-.0117-.3007-.0275-.382-.0336.5871-.2761 1.152-.5142 1.5057-.6437zM8.274 12.0001c-.1836.3024-.403.6236-.5689.8243a.1988.1988 0 0 1-.0834.0588 14.1489 14.1489 0 0 1-.7063.2382l1.3586-1.1213zm-2.4267-.397l-.1083.7484-.3685-.4329c.0671-.1455.2633-.2829.4768-.3155zm-.6866-1.6986l-.133.0838c-.0333.0212-.0424.0304-.0563.0595a2.6968 2.6968 0 0 1-.0856.1616c-.0091.0158-.0336.0403-.0466.0504a16.6112 16.6112 0 0 1-.4773.3533c-.0089.0062-.0202.0035-.0279-.004-.0165-.0166-.0859-.0954-.0982-.1139a.0823.0823 0 0 1-.0151-.0489 2.0329 2.0329 0 0 1 .0062-.1337c.0039-.0509.0185-.0751.0805-.1394.0693-.0719.1449-.1475.2243-.2251.1947-.1641.6863-.5633 1.5642-1.1904a.1927.1927 0 0 0 .0437-.0423c.0921-.1244.354-.4644.4186-.5452a.1928.1928 0 0 1 .0308-.0311 2.4849 2.4849 0 0 1 .2595-.1833c.2445-.1542.7181-.4354.9834-.5898l-.1007.124c-.0056.0055-.0111.0106-.0167.0163a42.2875 42.2875 0 0 0-.5625.4314c-.0286.0227-.04.0425-.0466.0783-.0227.1266-.0605.367-.0716.5001-.0032.039-.02.0583-.0597.0744-.173.0704-.3781.1445-.5439.211-.0356.0141-.0454.0195-.0664.0356-.0166.0128-.2369.2098-.2369.2098s.479-.1181.6547-.1579c.042-.0094.06-.0069.0987.0114.0363.0168.0967.0408.1286.0524.0489.018.0748.0172.1288.0054.1979-.0442.5308-.1233.708-.1695.0921-.024.1424-.0489.2204-.1035.0849-.0591.2999-.2205.2999-.2205s-.004.0285-.0069.0443a.0591.0591 0 0 1-.0161.0318 3.986 3.986 0 0 1-.1581.1777c-.0871.0902-.1392.1223-.2485.168-.5035.21-1.3638.5362-2.0091.7598-.0423.0148-.0606.0269-.0919.059-.0341.0346-.0795.085-.0795.085s.5262.0383.6868.0568c.0521.0059.0893.023.1291.0573.132.1137.5691.5641.6999.7205 0 0-1.2426.2068-1.8184.3499-.0711.0175-.1066.0628-.1227.1198-.0476.1675-.1599.7062-.1599.7062s-.04-.0128-.0958-.045c-.0383-.022-.0577-.0403-.0997-.0847-.1362-.144-.3601-.4198-.4677-.5796-.0316-.0472-.0449-.1072-.0054-.1554.1167-.1438.3512-.4062.4805-.5411.0138-.0146.0313-.04.0499-.0766.0498-.1032.1038-.3175.1282-.4139zm8.0217-2.8166a.1805.1805 0 0 1 .1083.0148l.2564.1228a.0935.0935 0 0 1 .0503.0628c.0348.1468.0775.3412.1061.5065a.2993.2993 0 0 1-.036.1994c-.1061.1846-.324.5166-.446.695-.0271.04-.0304.0885-.022.1361.0553.3059.2858 1.374.2858 1.374l-.1451-.1322a.2102.2102 0 0 1-.0602-.0917c-.1032-.3022-.2962-.9335-.385-1.2406a.1588.1588 0 0 1 .0299-.145c.1513-.1838.3717-.4778.5005-.6641.036-.0524.0479-.1102.0267-.1534a4.6142 4.6142 0 0 0-.1273-.2369.1058.1058 0 0 0-.0597-.0489l-.174-.0558a.1452.1452 0 0 0-.093.0017c-.3791.1376-.8889.336-1.2009.4655-.0457.019-.0644.0205-.1197.0121-.0903-.0133-.3534-.0605-.4825-.0847a.0344.0344 0 0 1-.023-.0511l.153-.2654a.1474.1474 0 0 1 .0955-.0704c.4922-.1123 1.143-.2413 1.7619-.3505zM7.7369 8.3065a.0544.0544 0 0 1 .0548.0326c.0309.072.0225.1523-.0074.2209-.0116.028-.0474.0551-.0767.0616l-.2456.0546a.0227.0227 0 0 1-.0274-.0237l.023-.2886a.04.04 0 0 1 .0365-.0366l.2428-.0208zm2.7941-1.8543a.0366.0366 0 0 1 .0321.0549l-.5987 1.032a.2643.2643 0 0 1-.1552.126l-1.1227.3516a1.6503 1.6503 0 0 1-.3761.0712c-.249.0188-.9886.042-.9886.042l.0162-.0351a.0741.0741 0 0 1 .038-.0368l.35-.1487a.169.169 0 0 0 .0666-.0502l.5405-.6661c.0289-.0356.0666-.0697.1069-.0909.357-.1881.992-.4705 1.4368-.6192a.5085.5085 0 0 1 .1426-.0235l.5116-.0072zm-.6002-1.1984c1.2389-.109 2.9153-.1386 4.5168-.0173a.837.837 0 0 1 .2638.064c.5247.2209 1.4556.7042 2.4906 1.2969a.7764.7764 0 0 1 .1281.0917c.2742.2419.9689.9535.9689.9535l-.2167-.043a.2282.2282 0 0 1-.0844-.0351c-.4383-.2948-1.0782-.6785-1.6145-.949a.5915.5915 0 0 0-.2034-.0598 14.6895 14.6895 0 0 0-.8443-.0618c-.1138-.0047-.1913-.0237-.3026-.0803-.2127-.108-.728-.342-.9847-.44-.1098-.042-.1658-.0519-.2734-.0502-.441.0064-1.4457.0385-1.9588.0704a.2445.2445 0 0 1-.0521-.0025l-.2445-.0383c.6935-.1196 2.4077-.2725 3.1172-.3098l-.2887-.0966a.596.596 0 0 0-.1728-.0299c-.9698-.0218-2.3036-.0178-3.4321.067a.6098.6098 0 0 0-.2021.0504c-.3228.1419-1.11.5692-1.8994 1.0081-.2546.1416-.529.2952-.7731.4326 0 0 .0985-.1268.1175-.1515.0168-.0215.0219-.0255.0447-.0403.1018-.0684.4109-.2678.5343-.3585.2377-.1794.6128-.4956.8364-.6916a.6677.6677 0 0 0 .1288-.1529c.0723-.1171.1513-.2441.1999-.3145.0414-.0611.1123-.1038.2006-.1117zM4.655 2.404c.306-.0316.477.0875.477.3975v.1715c0 .3172-.171.4455-.477.4774a71.2552 71.2552 0 0 0-1.269.144v.4687c-.0886.0109-.1774.0218-.266.0331V2.5814a70.6625 70.6625 0 0 1 1.535-.1774zm14.2032-.0491a71.245 71.245 0 0 1 2.022.2263v.2444a68.7666 68.7666 0 0 0-.8741-.105v1.2707a94.0383 94.0383 0 0 0-.2663-.0299V2.6906a68.3322 68.3322 0 0 0-.8815-.0914v-.2443zM7.6494 2.1558v.2441a71.8527 71.8527 0 0 0-1.6641.1223v.3731a68.5725 68.5725 0 0 1 1.48-.1107v.2444a70.5409 70.5409 0 0 0-1.48.1104v.4094a69.7002 69.7002 0 0 1 1.6641-.1223v.2441a70.9377 70.9377 0 0 0-1.9245.145v-1.515a70.5346 70.5346 0 0 1 1.9245-.1448zm8.6326.4149c0-.3397.1683-.4097.5476-.384.3332.023.6658.0479.9988.0756.3295.0272.5469.1198.5469.4665v.6765c0 .3402-.1878.4015-.5469.3719a72.5525 72.5525 0 0 0-.9988-.0754c-.3628-.0245-.5476-.0946-.5476-.4546v-.6765zm-2.5812-.5284c.6426.0153 1.285.0395 1.9274.0726v.2441a70.7366 70.7366 0 0 0-1.6666-.0657v.3728c.4943.0139.9884.0327 1.4823.0567v.2444a70.4407 70.4407 0 0 0-1.4822-.0566v.4092a69.1564 69.1564 0 0 1 1.6666.066v.2441a71.29 71.29 0 0 0-1.9274-.0726v-1.515zm-3.344-.0013v1.0958c0 .3467-.1819.4228-.5484.4341a68.0289 68.0289 0 0 0-.9573.0361c-.3401.0153-.5479-.0494-.5479-.3926V2.1186l.2606-.0133v1.142c0 .0694.0595.126.1385.1223a70.1195 70.1195 0 0 1 1.2547-.0475c.0795-.0022.1323-.063.1323-.1324v-1.142c.089-.0025.1781-.0047.2675-.0067zm6.3245.3802c-.0792-.0054-.1387.0502-.1387.1295v.7491c0 .0694.0595.1423.1387.1478.4321.0287.8638.0613 1.2954.0978.0691.0059.1382-.0576.1382-.1268v-.7493c0-.0791-.0691-.1445-.1382-.1505a70.1864 70.1864 0 0 0-1.2954-.0976zm-5.1721-.3976c.479-.0035.958-.0017 1.4368.0047v.2441a72.1473 72.1473 0 0 0-1.536-.004c-.0693.0007-.1387.0608-.1387.1302v.759c0 .0694.0693.1381.1387.1374.4593-.004.9183-.0032 1.3776.002v-.4094a66.592 66.592 0 0 0-.7994-.0042v-.2443c.3534 0 .7068.0027 1.0602.0079v.8976a71.1228 71.1228 0 0 0-1.4896-.0064c-.3635.0025-.5484-.0603-.5484-.4136v-.6602c0-.3299.1651-.4383.4988-.4408zm-6.7546.6162l-.0206.0004a70.2289 70.2289 0 0 0-1.348.1522V3.35a71.0344 71.0344 0 0 1 1.348-.152c.0689-.0074.138-.0704.138-.1364v-.3068c0-.0694-.0691-.1218-.138-.1146l.0206-.0004z"></path></svg></div><span>Peugeot</span></div>
+    <div class="brand-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><div class="brand-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C6.684 0 2.292 5.38 2.292 12S6.652 24 12 24c5.347 0 9.708-5.38 9.708-12S17.316 0 12 0zM4.106 16.233c-.19-.604-.35-1.241-.414-1.878L12 8.18l8.371 6.175a12.334 12.334 0 0 1-.413 1.878v.032h-.032L12 10.345zm.923 2.101-.032-.032L12 13.114l7.003 5.188v.032c-1.655 2.897-4.202 4.616-6.987 4.616s-5.363-1.751-6.987-4.616zM12 5.347l-8.53 6.335v-.032c.063-2.674.954-5.284 2.61-7.385C7.67 2.324 9.772 1.21 12 1.21c2.228 0 4.36 1.114 5.92 3.055 1.56 1.942 2.515 4.616 2.61 7.417v.032l-.031-.032z"></path></svg></div><span>Citroën</span></div>
+    <div class="brand-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><div class="brand-icon"><svg width="28" height="28" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"></circle><line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="1.5"></line><line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.5"></line><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.2"></circle></svg></div><span>BMW</span></div>
+    <div class="brand-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><div class="brand-icon"><svg width="28" height="28" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M12 2L12 12L21 18M12 12L3 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg></div><span>Mercedes-Benz</span></div>
+    <div class="brand-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><div class="brand-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" xmlns="http://www.w3.org/2000/svg"><circle cx="4" cy="12" r="3"></circle><circle cx="9.33" cy="12" r="3"></circle><circle cx="14.66" cy="12" r="3"></circle><circle cx="20" cy="12" r="3"></circle></svg></div><span>Audi</span></div>
+    <div class="brand-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><div class="brand-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 3.848C5.223 3.848 0 7.298 0 12c0 4.702 5.224 8.152 12 8.152S24 16.702 24 12c0-4.702-5.223-8.152-12-8.152zm7.334 3.839c0 1.08-1.725 1.913-4.488 2.246-.26-2.58-1.005-4.279-1.963-4.913 2.948.184 6.45 1.227 6.45 2.667zM12 16.401c-.96 0-1.746-1.5-1.808-4.389.577.047 1.18.072 1.808.072.628 0 1.23-.025 1.807-.072-.061 2.89-.847 4.389-1.807 4.389zm0-6.308c-.59 0-1.155-.019-1.69-.054.261-1.728.92-3.15 1.69-3.15.77 0 1.428 1.422 1.689 3.15-.535.034-1.099.054-1.689.054zm-.882-5.075c-.956.633-1.706 2.333-1.964 4.915C6.391 9.6 4.665 8.767 4.665 7.687c0-1.44 3.504-2.49 6.453-2.669zM2.037 11.68a5.265 5.265 0 0 1 1.048-3.164c.27 1.547 2.522 2.881 5.972 3.37V12c0 3.772.879 6.203 2.087 6.97-5.107-.321-9.107-3.48-9.107-7.29zm10.823 7.29c1.207-.767 2.087-3.198 2.087-6.97v-.115c3.447-.488 5.704-1.826 5.972-3.37a5.26 5.26 0 0 1 1.049 3.165c-.004 3.81-4.008 6.969-9.109 7.29z"></path></svg></div><span>Toyota</span></div>
+    <div class="brand-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><div class="brand-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 8.236C5.872 8.236.905 9.93.905 12.002S5.872 15.767 12 15.767c6.127 0 11.094-1.693 11.094-3.765 0-2.073-4.967-3.766-11.094-3.766zm-5.698 6.24c-.656.005-1.233-.4-1.3-1.101a1.415 1.415 0 0 1 .294-1.02c.195-.254.525-.465.804-.517.09-.017.213-.006.264.054.079.093.056.194-.023.234-.213.109-.47.295-.597.55a.675.675 0 0 0 .034.696c.263.397.997.408 1.679-.225.169-.156.32-.304.473-.48.3-.344.4-.47.8-1.024.005-.006.006-.014.004-.018-.003-.007-.009-.01-.02-.01-.267.007-.5.087-.725.255-.065.048-.159.041-.2-.021-.046-.07-.013-.163.062-.215.363-.253.76-.298 1.166-.367 0 0 .028.002.051-.03.167-.213.292-.405.47-.621.178-.22.41-.42.586-.572.246-.212.404-.283.564-.37.043-.022-.005-.049-.018-.049-.896-.168-1.827-.386-2.717-.056-.616.23-.887.718-.757 1.045.093.231.397.27.683.13a1.55 1.55 0 0 0 .611-.544c.087-.134.27-.038.171.195-.26.611-.757 1.097-1.363 1.118-.516.016-.849-.363-.848-.831.002-.924 1.03-1.532 2.11-1.622 1.301-.108 2.533.239 3.825.395.989.12 1.938.123 2.932-.106.118-.025.2.05.193.168-.01.172-.143.337-.47.516-.373.204-.763.266-1.17.27-.984.008-1.901-.376-2.85-.582.002.041.012.091-.023.117-.525.388-1 .782-1.318 1.334-.011.013-.005.025.013.024.277-.015.525-.022.783-.042.045-.004.047-.015.043-.048a.64.64 0 0 1 .2-.558c.172-.153.387-.17.53-.06.16.126.147.353.058.523a.63.63 0 0 1-.382.31s-.03.006-.026.034c.006.043.2.151.217.18.017.027.008.07-.021.102a.123.123 0 0 1-.095.045c-.033 0-.053-.012-.096-.035a.92.92 0 0 1-.27-.217c-.024-.031-.037-.032-.099-.029-.279.017-.714.059-1.009.096-.071.008-.082.022-.096.047-.47.775-.972 1.61-1.523 2.17-.592.6-1.083.758-1.604.762zM19.05 10.71c-.091.158-1.849 2.834-1.96 3.11-.035.088-.04.155-.004.204.092.124.297.051.425-.038.381-.262.645-.58.937-.858.017-.013.046-.018.065 0 .043.04.106.091.15.137a.04.04 0 0 1 .002.057 5.873 5.873 0 0 1-.904.911c-.47.364-.939.457-1.172.224a.508.508 0 0 1-.14-.316c-.002-.057-.031-.06-.058-.034-.278.275-.76.579-1.198.362-.366-.18-.451-.618-.383-.986.001-.008-.006-.06-.051-.03a1.28 1.28 0 0 1-.3.162.853.853 0 0 1-.366.077.518.518 0 0 1-.451-.253.759.759 0 0 1-.095-.347c-.001-.011-.017-.032-.033-.005-.3.457-.579.899-.875 1.363-.016.022-.03.036-.06.037l-.587.001c-.036 0-.053-.028-.034-.063.104-.2.674-1.03 1.06-1.736.107-.194.085-.294.019-.337-.083-.054-.248.027-.387.133-.379.287-.697.735-.859.935-.095.117-.185.291-.433.56-.391.425-.91.669-1.408.5a.848.848 0 0 1-.546-.58c-.015-.052-.044-.066-.073-.032-.08.1-.245.249-.383.342-.015.011-.052.033-.084.017a.851.851 0 0 1-.152-.199.07.07 0 0 1 .016-.08c.197-.173.305-.271.391-.38.064-.08.113-.17.17-.315.12-.302.393-.866.938-1.158a1.81 1.81 0 0 1 .652-.219c.1-.01.183.002.213.08.011.033.039.105.056.158.011.032.003.057-.035.071-.32.122-.643.311-.865.61-.253.338-.321.746-.152.98.123.17.322.2.514.139.29-.092.538-.363.666-.663.138-.329.16-.717.058-1.059-.016-.059-.001-.104.037-.136.077-.063.184-.112.215-.128a.14.14 0 0 1 .182.045c.106.157.163.378.17.607.006.049.026.05.05.025.19-.202.366-.418.568-.58.185-.147.422-.267.643-.262.286.006.428.2.419.546-.001.044.03.04.051.011a1.19 1.19 0 0 1 .24-.264c.198-.163.4-.236.611-.222.26.02.468.257.425.527a.53.53 0 0 1-.281.406.362.362 0 0 1-.405-.044.336.336 0 0 1-.096-.322c.005-.025-.027-.048-.054-.02-.254.264-.273.606-.107.76.183.17.458.056.658-.075.366-.239.65-.563.979-.813.218-.166.467-.314.746-.351a.87.87 0 0 1 .454.052c.2.081.326.25.342.396.004.043.036.048.063.01.158-.246 1.005-1.517 1.075-1.65.02-.041.044-.047.089-.047h.606c.035 0 .051.02.036.047zm-2.32 2.204a.053.053 0 0 0-.003.04c.003.02.03.04.056.05.01.003.015.01.004.032-.075.16-.143.252-.237.391a1.472 1.472 0 0 1-.3.325c-.178.147-.424.307-.628.2-.09-.047-.13-.174-.127-.276.004-.288.132-.584.369-.875.288-.355.607-.539.816-.438.216.103.148.354.05.55zm-5.949-1.881a.398.398 0 0 1 .132-.345c.057-.05.133-.062.18-.022.052.045.027.157-.026.234a.43.43 0 0 1-.245.177c-.018.004-.034-.004-.041-.044zM12 7.5C5.34 7.5 0 9.497 0 12c0 2.488 5.383 4.5 12 4.5s12-2.02 12-4.5-5.383-4.5-12-4.5zm0 8.608C5.649 16.108.5 14.27.5 12.002.5 9.733 5.65 7.895 12 7.895s11.498 1.838 11.498 4.107c0 2.268-5.148 4.106-11.498 4.106z"></path></svg></div><span>Ford</span></div>
+    <div class="brand-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><div class="brand-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M20.576 14.955l-.01.028c-1.247 3.643-4.685 6.086-8.561 6.086-3.876 0-7.32-2.448-8.562-6.09l-.01-.029H.71v.329l1.133.133c.7.08.847.39 1.038.78l.048.096c1.638 3.495 5.204 5.752 9.08 5.752 3.877 0 7.443-2.257 9.081-5.747l.048-.095c.19-.39.338-.7 1.038-.781l1.134-.134v-.328zM3.443 9.012c1.247-3.643 4.686-6.09 8.562-6.09 3.876 0 7.319 2.447 8.562 6.09l.01.028h2.728v-.328l-1.134-.133c-.7-.081-.847-.39-1.038-.781l-.047-.096C19.448 4.217 15.88 1.96 12.005 1.96c-3.881 0-7.443 2.257-9.081 5.752l-.048.095c-.19.39-.338.7-1.038.781l-1.133.133v.329h2.724zm13.862 1.586l-1.743 2.795h.752l.31-.5h2.033l.31.5h.747l-1.743-2.795zm1.033 1.766h-1.395l.7-1.124zm2.81-1.066l2.071 2.095H24v-2.795h-.614v2.085l-2.062-2.085h-.795v2.795h.619zM0 13.393h.619v-2.095l2.076 2.095h.781v-2.795h-.619v2.085L.795 10.598H0zm4.843-2.795h.619v2.795h-.62zm4.486 2.204c-.02.005-.096.005-.124.005H6.743v.572h2.5c.019 0 .167 0 .195-.005.51-.048.743-.472.743-.843 0-.381-.243-.79-.705-.833-.09-.01-.166-.01-.2-.01H7.643a.83.83 0 0 1-.181-.014c-.129-.034-.176-.148-.176-.243 0-.086.047-.2.18-.238a.68.68 0 0 1 .172-.014h2.357v-.562H7.6c-.1 0-.176.004-.238.014a.792.792 0 0 0-.695.805c0 .343.214.743.685.81.086.009.205.009.258.009H9.2c.029 0 .1 0 .114.005.181.023.243.157.243.276a.262.262 0 0 1-.228.266zm4.657 0c-.02.005-.096.005-.129.005H11.4v.572h2.5c.019 0 .167 0 .195-.005.51-.048.743-.472.743-.843 0-.381-.243-.79-.705-.833-.09-.01-.166-.01-.2-.01H12.3a.83.83 0 0 1-.181-.014c-.129-.034-.176-.148-.176-.243 0-.086.047-.2.18-.238a.68.68 0 0 1 .172-.014h2.357v-.562h-2.395c-.1 0-.176.004-.238.014a.792.792 0 0 0-.695.805c0 .343.214.743.686.81.085.009.204.009.257.009h1.59c.029 0 .1 0 .114.005.181.023.243.157.243.276a.267.267 0 0 1-.228.266Z"></path></svg></div><span>Nissan</span></div>
+    <div class="brand-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><div class="brand-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12.291 4.57a7.46 7.46 0 0 0-7.338 5.006h.568a6.926 6.926 0 0 1 6.483-4.494 6.922 6.922 0 0 1 6.922 6.924c0 .116 0 .234-.01.351l.533.059c0-.134.01-.273.01-.4a7.46 7.46 0 0 0-7.168-7.446zM.869 10.113 0 10.566l13.25 1.44 3.63-1.893H.87zm3.682 1.483v.41a7.46 7.46 0 0 0 14.498 2.441h-.57a6.924 6.924 0 0 1-6.475 4.487 6.928 6.928 0 0 1-6.92-6.928v-.352l-.533-.058zm6.193.414-3.63 1.898h16.011l.873-.453v-.006l-13.254-1.44zm13.254 1.44H24l-.002-.007v.006z"></path></svg></div><span>Opel</span></div>
+    <div class="brand-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><div class="brand-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 18.1622c-6.6275 0-12-2.7586-12-6.163 0-3.4028 5.3725-6.1614 12-6.1614 6.6278 0 12 2.7586 12 6.1614 0 3.4044-5.3722 6.163-12 6.163zM7.6023 7.17C3.701 7.9784.973 9.8302.973 11.9844c0 1.1929.8382 2.2932 2.248 3.1757.1174.0724.1941.0862.251.0826.1019-.006.1593-.0698.201-.146.028-.0485.0631-.1225.0972-.1968.4601-1.0834 2.0776-4.8333 4.2023-7.3758a1.1775 1.1775 0 0 0 .1048-.1461c.046-.084.0356-.1513.0006-.192-.0593-.0647-.2247-.065-.4756-.016zM9.742 8.8995c-1.1728 2.8492 1.0473 2.4961 1.6478 2.3637 1.0203-.2258 1.9944-.6128 2.7746-.925 2.2216-.8887 3.4012-1.7804 3.7925-2.123a1.9839 1.9839 0 0 0 .1076-.0988c.0557-.058.0976-.1192.0976-.2002 0-.0936-.081-.1687-.2374-.2231-.012-.0049-.0517-.021-.0641-.025-1.698-.5415-3.724-.8563-5.9016-.8563-.0168 0-.0586-.0022-.1169 0-.2608.0078-.5509.0664-.787.1888-.7777.4049-1.1163 1.4235-1.313 1.899zm10.5851.0037c-.0268.0487-.0612.1224-.0962.1974-.4599 1.0826-2.0774 4.831-4.2018 7.3733-.0515.063-.0796.1031-.1042.1467-.0492.0846-.0388.1535 0 .1935.0572.0641.2235.0654.474.0157 3.8998-.81 6.628-2.6606 6.628-4.8149 0-1.1925-.836-2.2928-2.2472-3.1745-.1161-.073-.1934-.0871-.25-.083-.1028.0067-.16.0699-.2026.1458zM14.258 15.099c1.173-2.849-1.0483-2.494-1.6467-2.3622-1.0218.225-1.996.613-2.7757.924-2.2226.8883-3.4017 1.782-3.7944 2.1234-.0468.0428-.0833.0742-.1066.0995-.0564.0573-.0967.1178-.0967.2007 0 .0923.08.1688.2362.2229.012.0048.0511.0213.0657.0255 1.696.54 3.722.8557 5.9.8557.0177 0 .0592.0016.1178 0 .2609-.0081.5522-.0677.7871-.1888.7781-.4052 1.1169-1.4234 1.3133-1.9007z"></path></svg></div><span>Hyundai</span></div>
+    <div class="brand-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><div class="brand-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M13.923 14.175c0 .046.015.072.041.072a.123.123 0 0 0 .058-.024l7.48-4.854a.72.72 0 0 1 .432-.13h1.644c.252 0 .422.168.422.42v3.139c0 .38-.084.6-.42.801l-1.994 1.2a.137.137 0 0 1-.067.024c-.024 0-.048-.019-.048-.088v-3.663c0-.043-.012-.071-.041-.071a.113.113 0 0 0-.058.024l-5.466 3.551a.733.733 0 0 1-.42.127h-3.624c-.254 0-.422-.168-.422-.422V9.757c0-.033-.015-.064-.044-.064a.118.118 0 0 0-.057.024L7.732 11.88c-.036.024-.046.041-.046.058 0 .014.008.029.032.055l2.577 2.575c.034.034.058.06.058.089 0 .024-.039.043-.084.043H7.94c-.183 0-.324-.026-.423-.125l-1.562-1.56a.067.067 0 0 0-.048-.024.103.103 0 0 0-.048.015l-2.61 1.57a.72.72 0 0 1-.423.122H.425C.168 14.7 0 14.53 0 14.279v-3.08c0-.38.084-.6.422-.8L2.43 9.192a.103.103 0 0 1 .052-.016c.032 0 .048.03.048.1V13.4c0 .043.01.063.041.063a.144.144 0 0 0 .06-.024L9.407 9.36a.733.733 0 0 1 .446-.124h3.648c.252 0 .422.168.422.42l-.002 4.518z"></path></svg></div><span>Kia</span></div>
+    <div class="brand-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><div class="brand-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M11.999 12.876c-.036 0-.105-.046-.222-.26a7.531 7.531 0 0 0-1.975-2.353A8.255 8.255 0 0 0 7.7 9.065a17.945 17.945 0 0 0-.345-.136c-1.012-.4-2.061-.813-3.035-1.377A8.982 8.982 0 0 1 4 7.362c.194-.34.42-.665.67-.962a6.055 6.055 0 0 1 1.253-1.131 7.126 7.126 0 0 1 1.618-.806c1.218-.434 2.677-.647 4.458-.649 1.783.002 3.241.215 4.459.65a7.097 7.097 0 0 1 1.619.805c.471.319.892.699 1.253 1.13.25.298.475.623.67.963-.103.064-.212.129-.32.192-.976.564-2.023.977-3.037 1.376l-.345.136a8.26 8.26 0 0 0-2.1 1.198 7.519 7.519 0 0 0-1.975 2.354c-.117.213-.187.259-.224.259m0 7.072c-1.544-.002-2.798-.129-3.83-.387-1.013-.252-1.855-.64-2.576-1.188a5.792 5.792 0 0 1-1.392-1.537 7.607 7.607 0 0 1-.81-1.768 10.298 10.298 0 0 1-.467-2.983c0-.674.047-1.313.135-1.901 1.106.596 2.153.895 3.08 1.16l.215.06c1.29.371 2.314.857 3.135 1.488.475.368.89.793 1.23 1.264.369.508.663 1.088.877 1.725.096.289.2.468.403.468.207 0 .308-.18.405-.468a6.124 6.124 0 0 1 2.107-2.988c.82-.632 1.845-1.118 3.135-1.489l.216-.06c.926-.265 1.973-.564 3.078-1.16.09.589.136 1.227.136 1.9 0 .458-.046 1.664-.465 2.984a7.626 7.626 0 0 1-.809 1.768 5.789 5.789 0 0 1-1.396 1.537c-.723.548-1.565.936-2.574 1.188-1.035.258-2.288.385-3.833.387m9.692-14.556c-1.909-2.05-4.99-2.99-9.692-2.995-4.7.005-7.781.944-9.69 2.994C.89 6.913 0 9.018 0 11.874c0 1.579.39 5.6 3.564 7.676 1.9 1.242 4.354 2.046 8.435 2.052 4.083-.006 6.536-.81 8.437-2.052C23.609 17.474 24 13.452 24 11.874c0-2.848-.897-4.968-2.31-6.483Z"></path></svg></div><span>Mazda</span></div>
+    <div class="brand-card" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px);"><div class="brand-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M0 8.646v2.23h8.252v2.248H0v2.23h9.112a.62.62 0 0 0 .489-.201L12 12.819l2.399 2.334a.62.62 0 0 0 .49.201H24v-2.23h-8.252v-2.248H24v-2.23h-9.112a.62.62 0 0 0-.489.201L12 11.181 9.601 8.847a.62.62 0 0 0-.49-.201Z"></path></svg></div><span>Dacia</span></div>
+  </div>
+</section>
+
+<!-- ─── Contact ─── -->
+<section id="contact">
+  <div class="section-header" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+    <div class="section-label" data-l10n="contact.label">Контакти</div>
+    <h2 class="section-title" data-l10n="contact.title">Ми тут, щоб допомогти</h2>
+    <p class="section-subtitle" data-l10n="contact.subtitle">Завітайте до нас або зв'яжіться з нами з будь-якого питання. Ми надамо вам найвищий рівень обслуговування.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <h3 data-l10n="contact.info">Контактна інформація</h3>
+      <div class="contact-item" style="translate: none; rotate: none; scale: none; transform: translate(-20px, 0px);">
+        <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div>
+          <div class="ci-label" data-l10n="contact.address">Адреса</div>
+          <div class="ci-value">C. Atienza, 12, 28946 Fuenlabrada, Madrid</div>
+        </div>
+      </div>
+      <div class="contact-item" style="translate: none; rotate: none; scale: none; transform: translate(-20px, 0px);">
+        <div class="ci-icon"><i class="fas fa-phone"></i></div>
+        <div>
+          <div class="ci-label" data-l10n="contact.phone">Телефон</div>
+          <div class="ci-value"><a href="tel:+34916495672">+34 916 495 672</a></div>
+        </div>
+      </div>
+      <div class="contact-item" style="translate: none; rotate: none; scale: none; transform: translate(-20px, 0px);">
+        <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+        <div>
+          <div class="ci-label" data-l10n="contact.email">Email</div>
+          <div class="ci-value"><a href="mailto:info@garauto.es">info@garauto.es</a></div>
+        </div>
+      </div>
+      <div class="contact-item" style="translate: none; rotate: none; scale: none; transform: translate(-20px, 0px);">
+        <div class="ci-icon"><i class="fas fa-clock"></i></div>
+        <div>
+          <div class="ci-label" data-l10n="contact.hours">Графік роботи</div>
+          <div class="ci-value"><span data-l10n="contact.hours.week">Пн–Пт: 9:00–19:00</span><br><span data-l10n="contact.hours.sat">Сб: 9:00–14:00</span></div>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <input type="text" id="cfName" data-l10n-placeholder="form.name" placeholder="Ваше ім&#39;я" required="">
+      <input type="tel" id="cfPhone" data-l10n-placeholder="form.phone" placeholder="Ваш телефон" required="">
+      <input type="email" id="cfEmail" data-l10n-placeholder="form.email" placeholder="Ваш email">
+      <select id="cfService"><option value="">Оберіть послугу</option><option value="srv.1">Комп'ютерна діагностика</option><option value="srv.2">Заміна масла та фільтрів</option><option value="srv.3">Ремонт гальмівної системи</option><option value="srv.4">Ремонт підвіски</option><option value="srv.5">Кондиціонер</option><option value="srv.6">Ремонт двигуна</option><option value="srv.7">Електросистема</option><option value="srv.8">Шини та балансування</option><option value="srv.9">Підготовка до ITV</option><option value="srv.10">Коробка передач</option></select>
+      <textarea id="cfMsg" data-l10n-placeholder="form.msg" placeholder="Розкажіть, що вам потрібно..." required=""></textarea>
+      <button type="submit" class="btn-primary"><span data-l10n="form.send">Надіслати</span> <i class="fas fa-paper-plane"></i></button>
+    </form>
+  </div>
+</section>
+
+<!-- ─── Map ─── -->
+<div class="map-wrap" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+  <iframe src="/taller/embed.html" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="GarAuto location"></iframe>
+</div>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <a href="https://ellizz-nails.duckdns.org/taller#" class="nav-logo"><span class="gar">Gar</span><span class="auto">Auto</span><span class="dot">.</span></a>
+      <p data-l10n="footer.desc">Ваш надійний автосервіс у Fuenlabrada. Якість, досвід та відповідальність у кожній послузі.</p>
+    </div>
+    <div class="footer-col" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <h4 data-l10n="footer.nav">Навігація</h4>
+      <a href="https://ellizz-nails.duckdns.org/taller#hero" data-l10n="nav.home">Головна</a>
+      <a href="https://ellizz-nails.duckdns.org/taller#about" data-l10n="nav.about">Про нас</a>
+      <a href="https://ellizz-nails.duckdns.org/taller#services" data-l10n="nav.services">Послуги</a>
+      <a href="https://ellizz-nails.duckdns.org/taller#why" data-l10n="nav.why">Чому ми</a>
+      <a href="https://ellizz-nails.duckdns.org/taller#game" data-l10n="nav.game">Грати</a>
+      <a href="https://ellizz-nails.duckdns.org/taller#contact" data-l10n="nav.contact">Контакти</a>
+    </div>
+    <div class="footer-col" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <h4 data-l10n="footer.services">Послуги</h4>
+      <a href="https://ellizz-nails.duckdns.org/taller#services" data-l10n="srv.1.title">Комп'ютерна діагностика</a>
+      <a href="https://ellizz-nails.duckdns.org/taller#services" data-l10n="srv.2.title">Заміна масла та фільтрів</a>
+      <a href="https://ellizz-nails.duckdns.org/taller#services" data-l10n="srv.3.title">Ремонт гальмівної системи</a>
+      <a href="https://ellizz-nails.duckdns.org/taller#services" data-l10n="srv.4.title">Ремонт підвіски</a>
+      <a href="https://ellizz-nails.duckdns.org/taller#services" data-l10n="srv.9.title">Підготовка до ITV</a>
+    </div>
+    <div class="footer-col" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+      <h4 data-l10n="footer.contact">Контакти</h4>
+      <a href="https://maps.google.com/?q=C.+Atienza+12+28946+Fuenlabrada" target="_blank" rel="noopener">C. Atienza, 12</a>
+      <a href="tel:+34916495672">+34 916 495 672</a>
+      <a href="mailto:info@garauto.es">info@garauto.es</a>
+    </div>
+  </div>
+  <div class="footer-bottom" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+    <span>© 2026 GarAuto. <span data-l10n="footer.rights">Всі права захищено.</span></span>
+    <div class="footer-socials">
+      <a href="https://ellizz-nails.duckdns.org/taller#" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://ellizz-nails.duckdns.org/taller#" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://ellizz-nails.duckdns.org/taller#" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── Toast container ─── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ─── WhatsApp Floating Button ─── -->
+<a href="https://wa.me/34624374249" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ─── Back to Top ─── -->
+<button class="back-to-top visible" id="backToTop" aria-label="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- ─── Service Modal ─── -->
+<div class="modal-overlay" id="serviceModal">
+  <div class="modal-panel">
+    <button class="modal-x" aria-label="Close"><i class="fas fa-times"></i></button>
+    <div class="modal-body">
+      <div class="modal-badge"></div>
+      <div class="modal-icon"><i class="fas"></i></div>
+      <h2 class="modal-title"></h2>
+      <div class="modal-problem"></div>
+      <p class="modal-desc"></p>
+      <div class="modal-stat"><i class="fas fa-chart-line"></i> <span></span></div>
+      <div class="modal-why">
+        <h4 data-l10n="modal.why">Чому GarAuto?</h4>
+        <ul>
+          <li><i class="fas fa-check"></i> <span data-l10n="modal.wh.1">Професійний підхід та багаторічний досвід</span></li>
+          <li><i class="fas fa-check"></i> <span data-l10n="modal.wh.2">Гарантія на всі види робіт</span></li>
+          <li><i class="fas fa-check"></i> <span data-l10n="modal.wh.3">Прозорі ціни без прихованих платежів</span></li>
+        </ul>
+      </div>
+      <button class="btn-primary modal-order-btn"><span data-l10n="modal.order">Замовити ремонт</span> <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<script src="/taller/gsap.min.js.descarga"></script>
+<script src="/taller/ScrollTrigger.min.js.descarga"></script>
+<script src="/taller/TextPlugin.min.js.descarga"></script>
+<script>
+// ══════════════════════════════════════════
+//  LOCALES
+// ══════════════════════════════════════════
+const LOCALES = {
+  es: {
+    'nav.home': 'Inicio',
+    'nav.about': 'Nosotros',
+    'nav.services': 'Servicios',
+    'nav.why': 'Por qué nosotros',
+    'nav.gallery': 'Galería',
+    'nav.game': 'Jugar',
+    'nav.contact': 'Contacto',
+    'hero.badge': 'Taller de confianza',
+    'hero.subtitle': 'Reparación y mantenimiento profesional de vehículos en Fuenlabrada',
+    'hero.cta': 'Reservar cita',
+    'hero.services': 'Nuestros servicios',
+    'about.label': 'Sobre nosotros',
+    'about.title': 'Excelencia en cada reparación',
+    'about.subtitle': 'Más de 15 años cuidando los vehículos de nuestros clientes con profesionalidad y dedicación',
+    'about.p1': 'En <strong>GarAuto</strong> somos un taller mecánico de confianza ubicado en Fuenlabrada. Nos especializamos en el diagnóstico, reparación y mantenimiento de vehículos de todas las marcas, combinando experiencia técnica con un trato cercano y transparente.',
+    'about.p2': 'Nuestro equipo de mecánicos certificados utiliza equipos de diagnóstico de última generación para garantizar que cada vehículo reciba el cuidado que merece. Creemos en la honestidad, la calidad y el servicio excepcional.',
+    'about.f1': 'Mecánicos certificados',
+    'about.f2': 'Equipo de diagnóstico moderno',
+    'about.f3': 'Presupuesto sin compromiso',
+    'about.f4': 'Garantía en todas las reparaciones',
+    'stat.1': 'Años de experiencia',
+    'stat.2': 'Vehículos reparados',
+    'stat.3': 'Clientes satisfechos',
+    'stat.4': 'Servicios diferentes',
+    'services.label': 'Nuestros servicios',
+    'services.title': 'Todo para tu coche',
+    'services.subtitle': 'Ofrecemos una gama completa de servicios de reparación y mantenimiento para mantener tu vehículo en óptimas condiciones',
+    'srv.cta': 'Más información',
+    'srv.1.title': 'Diagnóstico por ordenador',
+    'srv.1.desc': 'Detección precisa de fallos electrónicos y mecánicos con equipos de última generación.',
+    'srv.2.title': 'Cambio de aceite y filtros',
+    'srv.2.desc': 'Aceites de alta calidad para prolongar la vida útil del motor. Incluye filtro de aceite y aire.',
+    'srv.3.title': 'Reparación de frenos',
+    'srv.3.desc': 'Revisión y sustitución de pastillas, discos y líquido de frenos para tu seguridad.',
+    'srv.4.title': 'Reparación de suspensión',
+    'srv.4.desc': 'Amortiguadores, muelles y dirección. Recupera la estabilidad y confort de conducción.',
+    'srv.5.title': 'Aire acondicionado',
+    'srv.5.desc': 'Carga de gas, revisión del compresor y mantenimiento del sistema de climatización.',
+    'srv.6.title': 'Reparación de motor',
+    'srv.6.desc': 'Diagnóstico y reparación de motores de gasolina y diésel. Cambio de correa de distribución.',
+    'srv.7.title': 'Sistema eléctrico',
+    'srv.7.desc': 'Batería, alternador, motor de arranque y toda la electrónica del vehículo.',
+    'srv.8.title': 'Neumáticos y balanceo',
+    'srv.8.desc': 'Montaje, equilibrado y alineación de neumáticos. Asesoramiento en la elección.',
+    'srv.9.title': 'Preparación ITV',
+    'srv.9.desc': 'Revisión completa previa a la ITV para asegurar que tu vehículo pase sin problemas.',
+    'srv.10.title': 'Caja de cambios',
+    'srv.10.desc': 'Reparación y mantenimiento de transmisiones manuales y automáticas.',
+    'srv.1.problem': '¿Testigo de motor encendido? El 70% de las averías están relacionadas con la electrónica.',
+    'srv.1.detail': 'Los vehículos modernos son ordenadores sobre ruedas. Con nuestros escáneres de última generación leemos todos los módulos de control en minutos, detectando no solo fallos activos sino también riesgos potenciales antes de que se conviertan en averías costosas.',
+    'srv.1.stat': '📊 Diagnosticamos más de 500 vehículos al año con una precisión del 99%.',
+    'srv.2.problem': 'El aceite pierde sus propiedades cada 10.000–15.000 km. Un motor mal lubricado se desgasta un 40% más rápido.',
+    'srv.2.detail': 'El aceite es la sangre del motor. Usamos lubricantes certificados de primeras marcas (Castrol, Mobil, Repsol) y filtros originales. El cambio completo dura apenas 30 minutos, pero alarga la vida de tu motor años enteros.',
+    'srv.2.stat': '📊 Más de 1.200 cambios de aceite realizados solo en el último año.',
+    'srv.3.problem': 'El 30% de los accidentes están relacionados con frenos en mal estado. Las pastillas se desgastan cada 30.000–50.000 km.',
+    'srv.3.detail': 'Los frenos son tu sistema de seguridad más importante. Revisamos pastillas, discos, pinzas y líquido de frenos. Sustituimos todo con piezas de alta calidad y purgamos el circuito para eliminar el aire. Tu seguridad no tiene precio.',
+    'srv.3.stat': '📊 Más de 800 reparaciones de frenos realizadas con cero reclamaciones.',
+    'srv.4.problem': 'Los amortiguadores pierden eficacia a partir de 80.000 km. Una suspensión desgastada dobla la distancia de frenado.',
+    'srv.4.detail': 'La suspensión es clave para tu seguridad y confort. Diagnosticamos cada elemento: amortiguadores, muelles, silentblocks, rótulas y barras estabilizadoras. Te ofrecemos la solución óptima, desde cambiar casquillos hasta restaurar la suspensión completa.',
+    'srv.4.stat': '📊 Recuperamos la estabilidad de más de 300 vehículos al año.',
+    'srv.5.problem': 'Sin aire acondicionado, el interior alcanza 60°C en verano. El gas se pierde un 10–15% anual por microfugas.',
+    'srv.5.detail': 'El aire acondicionado no es solo confort, también es seguridad. Comprobamos presión, estanqueidad, temperatura de salida y el estado del compresor. Recargamos con gas ecológico certificado y desinfectamos el sistema para eliminar bacterias y malos olores.',
+    'srv.5.stat': '📊 Más de 400 recargas y reparaciones de climatización al año.',
+    'srv.6.problem': 'El motor es la reparación más costosa. Las averías más comunes: sobrecalentamiento, rotura de correa de distribución y desgaste del grupo pistón.',
+    'srv.6.detail': 'Diagnosticamos y reparamos motores de gasolina y diésel de cualquier marca y modelo. Desde cambiar juntas de culata hasta reconstrucciones completas: rectificado, pistones, segmentos, cigüeñal, distribución. Cada motor sale de nuestro taller como nuevo.',
+    'srv.6.stat': '📊 Más de 200 reparaciones de motor con garantía de hasta 3 años.',
+    'srv.7.problem': 'Los coches modernos tienen más de 50 módulos electrónicos. Una batería descargada o un alternador defectuoso son las causas más frecuentes de avería.',
+    'srv.7.detail': 'Localizamos averías eléctricas que otros talleres no encuentran. Reparamos alternadores, motores de arranque, centralitas y todo el cableado. Usamos esquemas eléctricos digitales y equipos de diagnosis avanzada para cada sistema.',
+    'srv.7.stat': '📊 Resolvemos el 95% de las averías eléctricas en menos de 24 horas.',
+    'srv.8.problem': 'Los neumáticos son el único contacto con la carretera. Una presión incorrecta aumenta el consumo un 10% y reduce la vida útil del neumático.',
+    'srv.8.detail': 'Montaje, equilibrado y alineación de dirección con maquinaria digital de precisión. Te asesoramos sin presión para elegir los neumáticos ideales para tu vehículo y tu presupuesto. También realizamos reparaciones de pinchazos.',
+    'srv.8.stat': '📊 Más de 1.500 neumáticos montados y equilibrados el año pasado.',
+    'srv.9.problem': 'El 40% de los vehículos suspenden la ITV a la primera. Las causas principales: frenos, alumbrado y emisiones.',
+    'srv.9.detail': 'Hacemos una revisión completa siguiendo los puntos críticos de la ITV: luces, frenos, neumáticos, suspensión, dirección, emisiones y carrocería. Corregimos cualquier deficiencia para que tu coche pase sin sorpresas.',
+    'srv.9.stat': '📊 El 98% de nuestros clientes pasan la ITV a la primera.',
+    'srv.10.problem': 'Las cajas de cambio automáticas duran 150.000–200.000 km con mantenimiento. Un fallo puede costar miles de euros.',
+    'srv.10.detail': 'Reparamos transmisiones manuales y automáticas, incluyendo DSG, CVT y sistemas robóticos. Cambiamos embragues, retenes, sincronizadores y realizamos mantenimiento de ATF. Cada reparación se prueba exhaustivamente antes de entregar el vehículo.',
+    'srv.10.stat': '📊 Más de 150 transmisiones reparadas con éxito en los últimos 3 años.',
+    'form.service.placeholder': 'Selecciona un servicio',
+    'modal.why': '¿Por qué GarAuto?',
+    'modal.wh.1': 'Enfoque profesional y años de experiencia',
+    'modal.wh.2': 'Garantía en todos los trabajos',
+    'modal.wh.3': 'Precios transparentes sin sorpresas',
+    'modal.order': 'Solicitar reparación',
+    'why.label': 'Por qué elegirnos',
+    'why.title': 'Nuestro compromiso contigo',
+    'why.subtitle': 'En GarAuto no solo reparamos coches, construimos relaciones de confianza con cada cliente',
+    'wh.1.title': 'Mecánicos expertos',
+    'wh.1.desc': 'Un equipo con formación continua y años de experiencia en el sector.',
+    'wh.2.title': 'Tecnología avanzada',
+    'wh.2.desc': 'Equipos de diagnóstico y herramientas de última generación.',
+    'wh.3.title': 'Garantía total',
+    'wh.3.desc': 'Todas nuestras reparaciones están garantizadas por escrito.',
+    'wh.4.title': 'Precios justos',
+    'wh.4.desc': 'Presupuesto transparente sin sorpresas ni cargos ocultos.',
+    'wh.5.title': 'Rapidez y eficiencia',
+    'wh.5.desc': 'Diagnóstico rápido y reparaciones en el menor tiempo posible.',
+    'wh.6.title': 'Recambios de calidad',
+    'wh.6.desc': 'Solo utilizamos recambios originales o de la más alta calidad.',
+    'gallery.label': 'Galería',
+    'gallery.title': 'Nuestro taller',
+    'gallery.subtitle': 'Conoce nuestras instalaciones y el trabajo que realizamos',
+    'gal.1': 'Nuestro espacio',
+    'gal.2': 'Instalaciones',
+    'gal.3': 'Calidad',
+    'gal.4': 'Reparaciones',
+    'gal.5': 'Diagnóstico',
+    'gal.6': 'Equipamiento',
+    'reviews.label': 'Testimonios',
+    'reviews.title': 'Lo que dicen nuestros clientes',
+    'reviews.subtitle': 'Más de 14 opiniones nos avalan con una calificación de 5.0 en Google',
+    'brands.label': 'Marcas',
+    'brands.title': 'Trabajamos con todas las marcas',
+    'brands.subtitle': 'Diagnosticamos, reparamos y mantenemos vehículos de cualquier marca y modelo',
+    'contact.label': 'Contacto',
+    'contact.title': 'Estamos aquí para ayudarte',
+    'contact.subtitle': 'Visítanos o contáctanos para cualquier consulta. Te atenderemos con la máxima profesionalidad.',
+    'contact.info': 'Información de contacto',
+    'contact.address': 'Dirección',
+    'contact.phone': 'Teléfono',
+    'contact.email': 'Email',
+    'contact.hours': 'Horario',
+    'contact.hours.week': 'Lun–Vie: 9:00–19:00',
+    'contact.hours.sat': 'Sáb: 9:00–14:00',
+    'form.name': 'Tu nombre',
+    'form.phone': 'Tu teléfono',
+    'form.email': 'Tu email',
+    'form.msg': 'Cuéntanos qué necesitas...',
+    'form.send': 'Enviar mensaje',
+    'footer.desc': 'Tu taller de confianza en Fuenlabrada. Calidad, experiencia y compromiso en cada servicio.',
+    'footer.nav': 'Navegación',
+    'footer.services': 'Servicios',
+    'footer.contact': 'Contacto',
+    'footer.rights': 'Todos los derechos reservados.',
+    'game.label': 'Mini juego',
+    'game.title': 'Conduce y esquiv',
+    'game.subtitle': 'Esquiva los coches y sobrevive el mayor tiempo posible',
+    'game.play': 'Toca para jugar',
+    'game.over': 'Game Over',
+    'game.score': 'Puntuación',
+    'game.best': 'Récord',
+    'game.restart': 'Toca para reiniciar',
+    'game.controls': '← → o presiona A/D',
+  },
+  ua: {
+    'nav.home': 'Головна',
+    'nav.about': 'Про нас',
+    'nav.services': 'Послуги',
+    'nav.why': 'Чому ми',
+    'nav.gallery': 'Галерея',
+    'nav.game': 'Грати',
+    'nav.contact': 'Контакти',
+    'hero.badge': 'Надійний автосервіс',
+    'hero.subtitle': 'Професійний ремонт та обслуговування автомобілів у Fuenlabrada',
+    'hero.cta': 'Записатися на сервіс',
+    'hero.services': 'Наші послуги',
+    'about.label': 'Про нас',
+    'about.title': 'Досконалість у кожному ремонті',
+    'about.subtitle': 'Понад 15 років дбаємо про автомобілі наших клієнтів з професіоналізмом та відданістю',
+    'about.p1': '<strong>GarAuto</strong> — це надійний автосервіс, розташований у Fuenlabrada. Ми спеціалізуємося на діагностиці, ремонті та обслуговуванні автомобілів усіх марок, поєднуючи технічний досвід з чесним та прозорим підходом.',
+    'about.p2': 'Наша команда сертифікованих механіків використовує новітнє діагностичне обладнання, щоб гарантувати, що кожен автомобіль отримує належний догляд. Ми віримо в чесність, якість та винятковий сервіс.',
+    'about.f1': 'Сертифіковані механіки',
+    'about.f2': 'Сучасне діагностичне обладнання',
+    'about.f3': 'Безкоштовний кошторис',
+    'about.f4': 'Гарантія на всі роботи',
+    'stat.1': 'Років досвіду',
+    'stat.2': 'Відремонтовано авто',
+    'stat.3': 'Задоволених клієнтів',
+    'stat.4': 'Різних послуг',
+    'services.label': 'Наші послуги',
+    'services.title': 'Все для вашого авто',
+    'services.subtitle': 'Пропонуємо повний спектр послуг з ремонту та обслуговування, щоб ваш автомобіль був у ідеальному стані',
+    'srv.cta': 'Детальніше',
+    'srv.1.title': "Комп'ютерна діагностика",
+    'srv.1.desc': 'Точне виявлення електронних та механічних несправностей з використанням новітнього обладнання.',
+    'srv.2.title': 'Заміна масла та фільтрів',
+    'srv.2.desc': 'Високоякісні масла для продовження терміну служби двигуна. Включає заміну масляного та повітряного фільтрів.',
+    'srv.3.title': 'Ремонт гальмівної системи',
+    'srv.3.desc': 'Перевірка та заміна колодок, дисків та гальмівної рідини для вашої безпеки.',
+    'srv.4.title': 'Ремонт підвіски',
+    'srv.4.desc': 'Амортизатори, пружини та кермове управління. Відновлюємо стабільність та комфорт керування.',
+    'srv.5.title': 'Кондиціонер',
+    'srv.5.desc': 'Заправка газу, перевірка компресора та обслуговування системи клімат-контролю.',
+    'srv.6.title': 'Ремонт двигуна',
+    'srv.6.desc': 'Діагностика та ремонт бензинових та дизельних двигунів. Заміна ременя ГРМ.',
+    'srv.7.title': 'Електросистема',
+    'srv.7.desc': 'Акумулятор, генератор, стартер та вся електроніка автомобіля.',
+    'srv.8.title': 'Шини та балансування',
+    'srv.8.desc': 'Монтаж, балансування та сход-розвал коліс. Консультація у виборі шин.',
+    'srv.9.title': 'Підготовка до ITV',
+    'srv.9.desc': "Повна перевірка перед техоглядом, щоб ваш автомобіль пройшов ITV без проблем.",
+    'srv.10.title': 'Коробка передач',
+    'srv.10.desc': 'Ремонт та обслуговування механічних та автоматичних трансмісій.',
+    'srv.1.problem': 'Горить "Check Engine"? 70% несправностей пов\'язані з електронікою. Не відкладайте діагностику.',
+    'srv.1.detail': 'Сучасний автомобіль — це складний комп\'ютер на колесах. Наше діагностичне обладнання останнього покоління зчитує помилки з усіх блоків управління за лічені хвилини. Ми не просто знаходимо проблему — ми прогнозуємо потенційні ризики, щоб запобігти дорогому ремонту.',
+    'srv.1.stat': '📊 Діагностуємо понад 500 авто щороку з точністю 99%.',
+    'srv.2.problem': 'Олива втрачає властивості кожні 10 000–15 000 км. Двигун з поганим мастилом зношується на 40% швидше.',
+    'srv.2.detail': 'Олива — це кров двигуна. Ми використовуємо сертифіковані мастила провідних брендів (Castrol, Mobil, Repsol) та оригінальні фільтри. Заміна триває всього 30 хвилин, але подовжує ресурс двигуна на роки.',
+    'srv.2.stat': '📊 Понад 1 200 замін мастила виконано за останній рік.',
+    'srv.3.problem': '30% ДТП трапляються через несправні гальма. Колодки зношуються кожні 30 000–50 000 км, диски — 60 000–80 000 км.',
+    'srv.3.detail': 'Гальма — найважливіша система безпеки. Ми перевіряємо колодки, диски, супорти та гальмівну рідину. Замінюємо все якісними комплектуючими та прокачуємо контур, щоб видалити повітря. Ваша безпека — наш пріоритет.',
+    'srv.3.stat': '📊 Понад 800 ремонтів гальмівної системи з нульовою кількістю рекламацій.',
+    'srv.4.problem': 'Амортизатори втрачають ефективність після 80 000 км. Зношена підвіска подвоює гальмівний шлях.',
+    'srv.4.detail': 'Підвіска відповідає за комфорт та керованість. Діагностуємо кожен елемент: амортизатори, пружини, сайлентблоки, кульові опори, стабілізатори. Пропонуємо оптимальне рішення — від заміни втулок до повного відновлення ходової.',
+    'srv.4.stat': '📊 Відновлюємо стабільність понад 300 авто щороку.',
+    'srv.5.problem': 'Без кондиціонера в салоні до 60°C влітку. Холодоагент втрачається на 10–15% щороку через мікротріщини.',
+    'srv.5.detail': 'Справний кондиціонер — це не лише комфорт, а й безпека. Перевіряємо тиск, герметичність, температуру на виході та стан компресора. Заправляємо якісним екологічним холодоагентом та дезінфікуємо систему.',
+    'srv.5.stat': '📊 Понад 400 заправок та ремонтів кліматизації щороку.',
+    'srv.6.problem': 'Двигун — найдорожчий агрегат. Найчастіші проблеми: перегрів, обрив ременя/ланцюга ГРМ, знос поршневої групи.',
+    'srv.6.detail': 'Діагностуємо та ремонтуємо бензинові та дизельні двигуни будь-яких марок. Від заміни прокладки головки блоку до капітального ремонту: розточка, поршні, кільця, колінчастий вал, розподіл. Кожен двигун виходить з нашого сервісу як новий.',
+    'srv.6.stat': '📊 Понад 200 ремонтів двигунів з гарантією до 3 років.',
+    'srv.7.problem': 'Сучасні авто мають понад 50 електронних блоків. Найчастіше виходять з ладу акумулятор, генератор та стартер.',
+    'srv.7.detail': 'Знаходимо електричні несправності, які інші майстри пропускають. Ремонтуємо генератори, стартери, блоки управління та всю проводку. Використовуємо цифрові електросхеми та професійне діагностичне обладнання.',
+    'srv.7.stat': '📊 Вирішуємо 95% електричних проблем менш ніж за 24 години.',
+    'srv.8.problem': 'Шини — єдиний контакт авто з дорогою. Неправильний тиск збільшує витрату пального на 10% і скорочує ресурс шин.',
+    'srv.8.detail': 'Професійний монтаж, балансування та сход-розвал на цифровому обладнанні. Допоможемо вибрати ідеальні шини для вашого авто та бюджету без нав\'язливого продажу. Також ремонтуємо проколи.',
+    'srv.8.stat': '📊 Понад 1 500 шин змонтовано та відбалансовано минулого року.',
+    'srv.9.problem': '40% авто не проходять ITV з першого разу. Найчастіші причини: гальма, світло, викиди.',
+    'srv.9.detail': 'Проводимо повну передперевірку за всіма критичними пунктами ITV: світло, гальма, шини, підвіска, кермування, викиди, кузов. Усуваємо всі недоліки, щоб ваш автомобіль пройшов техогляд без проблем.',
+    'srv.9.stat': '📊 98% наших клієнтів проходять ITV з першого разу.',
+    'srv.10.problem': 'Автоматичні коробки передач служать 150 000–200 000 км при належному обслуговуванні. Поломка може коштувати тисячі євро.',
+    'srv.10.detail': 'Ремонтуємо механічні та автоматичні трансмісії, включаючи DSG, CVT та роботизовані системи. Замінюємо зчеплення, сальники, синхронізатори та обслуговуємо ATF. Кожна коробка проходить ретельне тестування перед видачею.',
+    'srv.10.stat': '📊 Понад 150 трансмісій відремонтовано за останні 3 роки.',
+    'form.service.placeholder': 'Оберіть послугу',
+    'modal.why': 'Чому GarAuto?',
+    'modal.wh.1': 'Професійний підхід та багаторічний досвід',
+    'modal.wh.2': 'Гарантія на всі види робіт',
+    'modal.wh.3': 'Прозорі ціни без прихованих платежів',
+    'modal.order': 'Замовити ремонт',
+    'why.label': 'Чому ми',
+    'why.title': 'Наші зобов\'язання перед вами',
+    'why.subtitle': 'У GarAuto ми не просто ремонтуємо авто — ми будуємо довірливі відносини з кожним клієнтом',
+    'wh.1.title': 'Досвідчені механіки',
+    'wh.1.desc': 'Команда з безперервним навчанням та багаторічним досвідом у сфері.',
+    'wh.2.title': 'Сучасні технології',
+    'wh.2.desc': 'Діагностичне обладнання та інструменти останнього покоління.',
+    'wh.3.title': 'Повна гарантія',
+    'wh.3.desc': 'Всі наші роботи мають письмову гарантію.',
+    'wh.4.title': 'Чесні ціни',
+    'wh.4.desc': 'Прозорий кошторис без несподіванок та прихованих платежів.',
+    'wh.5.title': 'Швидкість та ефективність',
+    'wh.5.desc': 'Швидка діагностика та ремонт у найкоротші терміни.',
+    'wh.6.title': 'Якісні запчастини',
+    'wh.6.desc': 'Використовуємо лише оригінальні запчастини або найвищої якості.',
+    'gallery.label': 'Галерея',
+    'gallery.title': 'Наш сервіс',
+    'gallery.subtitle': 'Ознайомтеся з нашими приміщеннями та роботами',
+    'gal.1': 'Наше приміщення',
+    'gal.2': 'Інтер\'єр',
+    'gal.3': 'Якість',
+    'gal.4': 'Ремонт',
+    'gal.5': 'Діагностика',
+    'gal.6': 'Обладнання',
+    'reviews.label': 'Відгуки',
+    'reviews.title': 'Що кажуть наші клієнти',
+    'reviews.subtitle': 'Понад 14 відгуків підтверджують нашу якість — рейтинг 5.0 на Google',
+    'brands.label': 'Марки',
+    'brands.title': 'Працюємо з усіма марками',
+    'brands.subtitle': 'Діагностуємо, ремонтуємо та обслуговуємо автомобілі будь-якої марки та моделі',
+    'contact.label': 'Контакти',
+    'contact.title': 'Ми тут, щоб допомогти',
+    'contact.subtitle': 'Завітайте до нас або зв\'яжіться з нами з будь-якого питання. Ми надамо вам найвищий рівень обслуговування.',
+    'contact.info': 'Контактна інформація',
+    'contact.address': 'Адреса',
+    'contact.phone': 'Телефон',
+    'contact.email': 'Email',
+    'contact.hours': 'Графік роботи',
+    'contact.hours.week': 'Пн–Пт: 9:00–19:00',
+    'contact.hours.sat': 'Сб: 9:00–14:00',
+    'form.name': "Ваше ім'я",
+    'form.phone': 'Ваш телефон',
+    'form.email': 'Ваш email',
+    'form.msg': 'Розкажіть, що вам потрібно...',
+    'form.send': 'Надіслати',
+    'footer.desc': 'Ваш надійний автосервіс у Fuenlabrada. Якість, досвід та відповідальність у кожній послузі.',
+    'footer.nav': 'Навігація',
+    'footer.services': 'Послуги',
+    'footer.contact': 'Контакти',
+    'footer.rights': 'Всі права захищено.',
+    'game.label': 'Міні гра',
+    'game.title': 'Керуй та ухиляйся',
+    'game.subtitle': 'Ухиляйся від машин та проживи якомога довше',
+    'game.play': 'Торкнись щоб грати',
+    'game.over': 'Гра закінчена',
+    'game.score': 'Рахунок',
+    'game.best': 'Рекорд',
+    'game.restart': 'Торкнись щоб почати знову',
+    'game.controls': '← → або натисни A/D',
+  },
+};
+
+let currentLang = localStorage.getItem('garauto-lang') || 'es';
+if (!['es', 'ua'].includes(currentLang)) currentLang = 'es';
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  localStorage.setItem('garauto-lang', lang);
+  document.querySelectorAll('[data-l10n]').forEach(el => {
+    const key = el.dataset.l10n;
+    const txt = LOCALES[lang]?.[key];
+    if (txt) el.innerHTML = txt;
+  });
+  document.querySelectorAll('[data-l10n-placeholder]').forEach(el => {
+    const key = el.dataset.l10nPlaceholder;
+    const txt = LOCALES[lang]?.[key];
+    if (txt) el.placeholder = txt;
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  document.documentElement.lang = lang === 'ua' ? 'uk' : lang;
+  populateServiceOptions();
+  applyModalLang();
+}
+
+function initLangToggle() {
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+  });
+}
+
+// ══════════════════════════════════════════
+//  SERVICE SELECT OPTIONS
+// ══════════════════════════════════════════
+function populateServiceOptions() {
+  const select = document.getElementById('cfService');
+  if (!select) return;
+  const lang = currentLang;
+  const locale = LOCALES[lang];
+  let html = '<option value="">' + (locale['form.service.placeholder'] || 'Оберіть послугу') + '</option>';
+  for (let i = 1; i <= 10; i++) {
+    const key = 'srv.' + i;
+    const title = locale[key + '.title'] || '';
+    if (title) html += '<option value="' + key + '">' + title + '</option>';
+  }
+  select.innerHTML = html;
+}
+
+// ══════════════════════════════════════════
+//  SERVICE MODAL
+// ══════════════════════════════════════════
+const SERVICE_ICON_MAP = {
+  'srv.1': 'fa-laptop-code',
+  'srv.2': 'fa-oil-can',
+  'srv.3': 'fa-stop',
+  'srv.4': 'fa-car-side',
+  'srv.5': 'fa-snowflake',
+  'srv.6': 'fa-fire',
+  'srv.7': 'fa-bolt',
+  'srv.8': 'fa-circle',
+  'srv.9': 'fa-clipboard-check',
+  'srv.10': 'fa-cogs',
+};
+
+function applyModalLang() {
+  const overlay = document.getElementById('serviceModal');
+  if (!overlay) return;
+  overlay.querySelectorAll('[data-l10n]').forEach(el => {
+    const key = el.dataset.l10n;
+    const txt = LOCALES[currentLang]?.[key];
+    if (txt) el.innerHTML = txt;
+  });
+}
+
+function openServiceModal(serviceKey) {
+  const overlay = document.getElementById('serviceModal');
+  if (!overlay) return;
+  const lang = currentLang;
+  const locale = LOCALES[lang];
+
+  overlay.querySelector('.modal-icon i').className = 'fas ' + (SERVICE_ICON_MAP[serviceKey] || 'fa-wrench');
+  overlay.querySelector('.modal-badge').textContent = locale[serviceKey + '.title'] || '';
+  overlay.querySelector('.modal-title').textContent = locale[serviceKey + '.title'] || '';
+  overlay.querySelector('.modal-problem').textContent = locale[serviceKey + '.problem'] || '';
+  overlay.querySelector('.modal-desc').textContent = locale[serviceKey + '.detail'] || '';
+  overlay.querySelector('.modal-stat span').textContent = locale[serviceKey + '.stat'] || '';
+  overlay.querySelector('.modal-order-btn').dataset.service = serviceKey;
+
+  applyModalLang();
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeServiceModal() {
+  const overlay = document.getElementById('serviceModal');
+  if (!overlay) return;
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function initServiceModal() {
+  const overlay = document.getElementById('serviceModal');
+  if (!overlay) return;
+
+  overlay.querySelector('.modal-x').addEventListener('click', closeServiceModal);
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeServiceModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeServiceModal();
+  });
+
+  overlay.querySelector('.modal-order-btn').addEventListener('click', function () {
+    const serviceKey = this.dataset.service;
+    closeServiceModal();
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+      const select = document.getElementById('cfService');
+      if (serviceKey && [...select.options].some(o => o.value === serviceKey)) {
+        select.value = serviceKey;
+      }
+    }, 600);
+  });
+
+  // Service card "детальніше" clicks
+  document.querySelectorAll('.service-card .service-cta').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const card = el.closest('.service-card');
+      if (card) openServiceModal(card.dataset.service);
+    });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const card = el.closest('.service-card');
+        if (card) openServiceModal(card.dataset.service);
+      }
+    });
+  });
+
+  populateServiceOptions();
+}
+
+// ══════════════════════════════════════════
+//  GSAP ANIMATIONS
+// ══════════════════════════════════════════
+gsap.registerPlugin(ScrollTrigger);
+gsap.ticker.lagSmoothing(0);
+
+function initAnimations() {
+  // ── Scroll Progress ── (CSS animation, no GSAP)
+  // Uses CSS transition via class toggle in initBackToTop
+
+  // ── Hero parallax ──
+  gsap.to('.hero-bg img', {
+    y: '15%',
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '.hero',
+      start: 'top top',
+      end: 'bottom top',
+      scrub: 1.5
+    }
+  });
+
+  // ── Hero entrance timeline ──
+  const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  heroTl
+    .from('.hero-badge', { y: 24, duration: 0.8 })
+    .from('.hero h1', { y: 40, duration: 1 }, '-=0.4')
+    .from('.hero p', { y: 24, duration: 0.8 }, '-=0.6')
+    .from('.hero-actions a', { y: 20, duration: 0.6, stagger: 0.15 }, '-=0.6')
+    .from('.scroll-indicator', { duration: 0.6 }, '-=0.2');
+
+  // ── Hero mouse parallax (optimized) ──
+  const heroSection = document.querySelector('.hero');
+  const heroBgImg = document.querySelector('.hero-bg img');
+  if (heroSection && heroBgImg) {
+    const xTo = gsap.quickTo(heroBgImg, 'x', { duration: 1.2, ease: 'power2.out' });
+    heroSection.addEventListener('mousemove', e => {
+      const { left, width } = heroSection.getBoundingClientRect();
+      xTo(((e.clientX - left) / width - 0.5) * 8);
+    });
+    heroSection.addEventListener('mouseleave', () => {
+      gsap.to(heroBgImg, { x: 0, duration: 1.5, ease: 'power3.out', overwrite: 'auto' });
+    });
+  }
+
+  // ── Hero ambient floating ── (CSS animation, no GSAP)
+
+  // ── Stats counter ──
+  const stats = document.querySelectorAll('.stat-number');
+  stats.forEach(el => {
+    const target = parseInt(el.dataset.count);
+    const suffix = el.querySelector('span')?.outerHTML || '';
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 85%',
+      once: true,
+      onEnter: () => {
+        gsap.to(el, {
+          innerText: target,
+          duration: 2,
+          ease: 'power2.out',
+          snap: { innerText: 1 },
+          onUpdate: function () {
+            const val = Math.round(parseFloat(el.innerText));
+            el.innerHTML = val + suffix;
+          },
+          onComplete: () => { el.innerHTML = target + suffix; }
+        });
+      }
+    });
+  });
+
+  // ── Section headers ──
+  gsap.utils.toArray('.section-header').forEach(header => {
+    gsap.from(header, {
+      scrollTrigger: { trigger: header, start: 'top 80%', once: true },
+      y: 40, duration: 1, ease: 'power3.out'
+    });
+  });
+
+  // ── About grid ──
+  gsap.from('.about-grid > *', {
+    scrollTrigger: { trigger: '.about-grid', start: 'top 80%', once: true },
+    y: 50, duration: 1.2, stagger: 0.2, ease: 'power3.out'
+  });
+
+  // ── About features stagger ──
+  gsap.from('.about-feature', {
+    scrollTrigger: { trigger: '.about-features', start: 'top 85%', once: true },
+    x: -20, duration: 0.6, stagger: 0.08, ease: 'power3.out'
+  });
+
+  // ── About image clip-path reveal ──
+  ScrollTrigger.create({
+    trigger: '.about-image-wrap',
+    start: 'top 80%',
+    once: true,
+    onEnter: () => {
+      gsap.to('#aboutClipReveal', {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        duration: 1.2,
+        ease: 'power3.out'
+      });
+    }
+  });
+
+  // ── Service cards stagger ──
+  gsap.from('.service-card', {
+    scrollTrigger: { trigger: '.services-grid', start: 'top 80%', once: true },
+    y: 50, duration: 0.8, stagger: 0.06, ease: 'power3.out'
+  });
+
+  // ── Why cards stagger (with scale) ──
+  gsap.from('.why-card', {
+    scrollTrigger: { trigger: '.why-grid', start: 'top 80%', once: true },
+    y: 40, scale: 0.92, duration: 0.8, stagger: 0.1, ease: 'power3.out'
+  });
+
+  // ── Carousel slides stagger ──
+  gsap.from('.carousel-slide', {
+    scrollTrigger: { trigger: '.carousel-wrap', start: 'top 80%', once: true },
+    y: 30, duration: 0.8, stagger: 0.08, ease: 'power3.out'
+  });
+
+  // ── Contact grid ──
+  gsap.from('.contact-grid > *', {
+    scrollTrigger: { trigger: '.contact-grid', start: 'top 80%', once: true },
+    y: 40, duration: 1, stagger: 0.2, ease: 'power3.out'
+  });
+
+  // ── Contact items stagger ──
+  gsap.from('.contact-item', {
+    scrollTrigger: { trigger: '.contact-info', start: 'top 80%', once: true },
+    x: -20, duration: 0.6, stagger: 0.08, ease: 'power3.out'
+  });
+
+  // ── Map reveal ──
+  gsap.from('.map-wrap', {
+    scrollTrigger: { trigger: '.map-wrap', start: 'top 85%', once: true },
+    y: 40, duration: 1, ease: 'power3.out'
+  });
+
+  // ── Reviews stagger (alternating directions) ──
+  gsap.utils.toArray('.review-card').forEach((card, i) => {
+    gsap.from(card, {
+      scrollTrigger: { trigger: '#reviews', start: 'top 85%', once: true },
+      x: i % 2 === 0 ? -30 : 30,
+      y: 20,
+      duration: 0.7,
+      delay: i * 0.12,
+      ease: 'power3.out'
+    });
+  });
+
+  // ── Brands stagger ──
+  gsap.from('.brand-card', {
+    scrollTrigger: { trigger: '#brands', start: 'top 85%', once: true },
+    y: 30, duration: 0.6, stagger: 0.05, ease: 'power3.out'
+  });
+
+  // ── Stats section entry ──
+  gsap.from('.stat-item', {
+    scrollTrigger: { trigger: '#stats', start: 'top 85%', once: true },
+    y: 30, duration: 0.8, stagger: 0.12, ease: 'power3.out'
+  });
+
+  // ── Game section entrance ──
+  gsap.from('#game .section-header', {
+    scrollTrigger: { trigger: '#game', start: 'top 80%', once: true },
+    y: 30, duration: 0.8, ease: 'power3.out'
+  });
+  gsap.from('#gameCanvas', {
+    scrollTrigger: { trigger: '#game', start: 'top 75%', once: true },
+    y: 30, scale: 0.95, duration: 1, ease: 'power3.out'
+  });
+
+  // ── Footer columns stagger ──
+  gsap.from('.footer-grid > *', {
+    scrollTrigger: { trigger: 'footer', start: 'top 85%', once: true },
+    y: 30, duration: 0.6, stagger: 0.1, ease: 'power3.out'
+  });
+  gsap.from('.footer-bottom', {
+    scrollTrigger: { trigger: 'footer', start: 'top 85%', once: true },
+    y: 20, duration: 0.6, delay: 0.4, ease: 'power3.out'
+  });
+}
+
+// ══════════════════════════════════════════
+//  NAV SCROLL EFFECT
+// ══════════════════════════════════════════
+function initNavScroll() {
+  const nav = document.getElementById('nav');
+  gsap.to(nav, {
+    scrollTrigger: {
+      trigger: document.body,
+      start: '80px top',
+      toggleClass: { targets: nav, className: 'scrolled' },
+      invalidateOnRefresh: true
+    }
+  });
+}
+
+// ══════════════════════════════════════════
+//  MOBILE MENU
+// ══════════════════════════════════════════
+function initMobileMenu() {
+  const toggle = document.getElementById('navToggle');
+  const overlay = document.getElementById('mobileOverlay');
+  const close = document.getElementById('closeOverlay');
+  toggle.addEventListener('click', () => overlay.classList.toggle('open'));
+  close.addEventListener('click', () => overlay.classList.remove('open'));
+  overlay.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => overlay.classList.remove('open'));
+  });
+}
+
+// ══════════════════════════════════════════
+//  CAROUSEL
+// ══════════════════════════════════════════
+function initCarousel() {
+  const track = document.getElementById('carouselTrack');
+  const slides = track.querySelectorAll('.carousel-slide');
+  const prev = document.getElementById('carouselPrev');
+  const next = document.getElementById('carouselNext');
+  const dotsContainer = document.getElementById('carouselDots');
+  let current = 0;
+  let auto = null;
+  const INTERVAL = 4000;
+
+  // Dots
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.addEventListener('click', () => { goTo(i); delayAuto(); });
+    dotsContainer.appendChild(dot);
+  });
+  function updateDots() {
+    dotsContainer.querySelectorAll('button').forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  function goTo(i) {
+    current = Math.max(0, Math.min(i, slides.length - 1));
+    const slide = slides[current];
+    track.scrollTo({
+      left: slide.offsetLeft - track.offsetLeft,
+      behavior: 'smooth'
+    });
+    updateDots();
+  }
+
+  // Scroll-track based dot sync
+  track.addEventListener('scroll', () => {
+    let closest = 0, minDist = Infinity;
+    slides.forEach((s, i) => {
+      const dist = Math.abs(s.getBoundingClientRect().left - track.getBoundingClientRect().left);
+      if (dist < minDist) { minDist = dist; closest = i; }
+    });
+    current = closest;
+    updateDots();
+  });
+
+  prev.addEventListener('click', () => { goTo(current - 1); delayAuto(); });
+  next.addEventListener('click', () => { goTo(current + 1); delayAuto(); });
+
+  // Auto-play
+  function startAuto() {
+    stopAuto();
+    auto = setInterval(() => goTo(current + 1), INTERVAL);
+  }
+  function stopAuto() {
+    if (auto) { clearInterval(auto); auto = null; }
+  }
+
+  let autoTimer = null;
+  function delayAuto() {
+    stopAuto();
+    if (autoTimer) clearTimeout(autoTimer);
+    autoTimer = setTimeout(startAuto, INTERVAL * 2);
+  }
+
+  track.addEventListener('mouseenter', stopAuto);
+  track.addEventListener('mouseleave', startAuto);
+  track.addEventListener('touchstart', stopAuto);
+  track.addEventListener('touchend', delayAuto);
+
+  // Only auto-play when visible
+  const visibleObserver = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) startAuto();
+    else stopAuto();
+  }, { threshold: 0.2 });
+  visibleObserver.observe(track);
+
+  startAuto();
+  updateDots();
+}
+
+// ══════════════════════════════════════════
+//  CAR DODGE GAME
+// ══════════════════════════════════════════
+function initGame() {
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const overlay = document.getElementById('gameOverlay');
+  const stateEl = document.getElementById('gameState');
+  const scoreEl = document.getElementById('scoreDisplay');
+  const highScoreEl = document.getElementById('highScoreDisplay');
+
+  const W = 440, H = 660;
+  const ROAD_W = 300, ROAD_L = (W - ROAD_W) / 2;
+  const LANE_COUNT = 3, LANE_W = ROAD_W / LANE_COUNT;
+
+  let player, enemies, score, highScore, spawnTimer, spawnInterval, speed, frame, playing;
+  let keys = { left: false, right: false };
+  let animId = null;
+  let roadOffset = 0;
+
+  function reset() {
+    player = { x: W / 2 - 22, y: H - 80, w: 44, h: 72 };
+    enemies = [];
+    score = 0;
+    spawnTimer = 0;
+    spawnInterval = 80;
+    speed = 3;
+    frame = 0;
+    playing = false;
+  }
+
+  function getHighScore() {
+    try { return parseInt(localStorage.getItem('garauto-game-hs')) || 0; } catch { return 0; }
+  }
+  function setHighScore(v) {
+    try { localStorage.setItem('garauto-game-hs', v); } catch {}
+  }
+
+  highScore = getHighScore();
+  highScoreEl.textContent = highScore;
+  reset();
+
+  function drawRoad() {
+    ctx.fillStyle = '#1a1a1a';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#222';
+    ctx.fillRect(ROAD_L, 0, ROAD_W, H);
+    ctx.strokeStyle = '#333';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(ROAD_L, 0, ROAD_W, H);
+    for (let i = 0; i <= LANE_COUNT; i++) {
+      const x = ROAD_L + i * LANE_W;
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+      ctx.strokeStyle = i === 0 || i === LANE_COUNT ? '#444' : '#333';
+      ctx.lineWidth = i === 0 || i === LANE_COUNT ? 2 : 1;
+      ctx.stroke();
+    }
+    roadOffset = (roadOffset + speed * 1.2) % 40;
+    for (let y = -40 + roadOffset; y < H; y += 40) {
+      for (let i = 0; i < LANE_COUNT; i++) {
+        const cx = ROAD_L + i * LANE_W + LANE_W / 2;
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.fillRect(cx - 2, y, 4, 24);
+      }
+    }
+    ctx.fillStyle = 'rgba(0,230,118,0.02)';
+    ctx.fillRect(ROAD_L, 0, ROAD_W, H);
+  }
+
+  function drawCar(x, y, w, h, color, isPlayer) {
+    const r = 6;
+    ctx.save();
+    ctx.translate(x, y);
+
+    ctx.shadowColor = isPlayer ? 'rgba(0,230,118,0.3)' : 'rgba(255,50,50,0.2)';
+    ctx.shadowBlur = isPlayer ? 16 : 8;
+
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(r, 0);
+    ctx.lineTo(w - r, 0);
+    ctx.quadraticCurveTo(w, 0, w, r);
+    ctx.lineTo(w, h - r);
+    ctx.quadraticCurveTo(w, h, w - r, h);
+    ctx.lineTo(r, h);
+    ctx.quadraticCurveTo(0, h, 0, h - r);
+    ctx.lineTo(0, r);
+    ctx.quadraticCurveTo(0, 0, r, 0);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+
+    const roofH = h * 0.45;
+    const roofW = w * 0.7;
+    const roofX = (w - roofW) / 2;
+    const roofY = h * 0.2;
+    const roofR = 6;
+    ctx.fillStyle = isPlayer ? 'rgba(0,0,0,0.5)' : 'rgba(0,0,0,0.4)';
+    ctx.beginPath();
+    ctx.moveTo(roofX + roofR, roofY);
+    ctx.lineTo(roofX + roofW - roofR, roofY);
+    ctx.quadraticCurveTo(roofX + roofW, roofY, roofX + roofW, roofY + roofR);
+    ctx.lineTo(roofX + roofW, roofY + roofH - roofR);
+    ctx.quadraticCurveTo(roofX + roofW, roofY + roofH, roofX + roofW - roofR, roofY + roofH);
+    ctx.lineTo(roofX + roofR, roofY + roofH);
+    ctx.quadraticCurveTo(roofX, roofY + roofH, roofX, roofY + roofH - roofR);
+    ctx.lineTo(roofX, roofY + roofR);
+    ctx.quadraticCurveTo(roofX, roofY, roofX + roofR, roofY);
+    ctx.closePath();
+    ctx.fill();
+
+    if (!isPlayer) {
+      ctx.fillStyle = 'rgba(255,255,255,0.15)';
+      ctx.fillRect(roofX + 4, roofY + 6, roofW / 2 - 6, roofH * 0.35);
+      ctx.fillRect(roofX + roofW / 2 + 2, roofY + 6, roofW / 2 - 6, roofH * 0.35);
+    }
+
+    const wheelW = w * 0.22, wheelH = h * 0.15;
+    ctx.fillStyle = '#111';
+    ctx.shadowBlur = 0;
+    ctx.fillRect(-2, h * 0.15, wheelW, wheelH);
+    ctx.fillRect(w - wheelW + 2, h * 0.15, wheelW, wheelH);
+    ctx.fillRect(-2, h * 0.7, wheelW, wheelH);
+    ctx.fillRect(w - wheelW + 2, h * 0.7, wheelW, wheelH);
+
+    if (isPlayer) {
+      ctx.fillStyle = 'rgba(0,230,118,0.15)';
+      ctx.fillRect(2, 4, 3, h - 8);
+      ctx.fillRect(w - 5, 4, 3, h - 8);
+    }
+
+    ctx.restore();
+  }
+
+  function spawnEnemy() {
+    const lane = Math.floor(Math.random() * LANE_COUNT);
+    const ex = ROAD_L + lane * LANE_W + (LANE_W - 40) / 2;
+    const colors = ['#e74c3c', '#3498db', '#f39c12', '#9b59b6', '#e67e22', '#1abc9c'];
+    enemies.push({
+      x: ex, y: -80, w: 40, h: 65,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      speed: speed * (0.7 + Math.random() * 0.4),
+    });
+  }
+
+  function checkCollision(a, b) {
+    return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  }
+
+  function gameOver() {
+    playing = false;
+    if (score > highScore) {
+      highScore = score;
+      setHighScore(highScore);
+      highScoreEl.textContent = highScore;
+    }
+    overlay.classList.remove('hidden');
+    stateEl.innerHTML = `
+      <div class="game-state-icon">💥</div>
+      <div class="game-state-title" style="color:var(--green);font-size:clamp(24px,5vw,36px)" data-l10n="game.over">Game Over</div>
+      <div style="margin:12px 0;font-size:14px;color:var(--text-muted)">
+        <span data-l10n="game.score">Puntuación</span>: <strong style="color:#fff;font-size:20px">${Math.floor(score)}</strong>
+        ${score >= highScore && score > 0 ? '<br><span style="color:var(--green)">🎉 Nuevo récord!</span>' : ''}
+      </div>
+      <div style="margin-top:16px;font-size:14px;color:var(--text-muted)" data-l10n="game.restart">Toca para reiniciar</div>
+    `;
+    applyLanguage(currentLang);
+  }
+
+  function update() {
+    if (!playing) return;
+    frame++;
+
+    spawnInterval = Math.max(25, 80 - frame * 0.015);
+    speed = Math.min(8, 3 + frame * 0.002);
+
+    spawnTimer++;
+    if (spawnTimer >= spawnInterval) {
+      spawnTimer = 0;
+      spawnEnemy();
+    }
+
+    const moveSpeed = 5;
+    if (keys.left) player.x -= moveSpeed;
+    if (keys.right) player.x += moveSpeed;
+    player.x = Math.max(ROAD_L + 4, Math.min(ROAD_L + ROAD_W - player.w - 4, player.x));
+
+    for (let i = enemies.length - 1; i >= 0; i--) {
+      const e = enemies[i];
+      e.y += e.speed;
+      if (e.y > H) {
+        enemies.splice(i, 1);
+        score += 0.5;
+      } else if (checkCollision(player, e)) {
+        gameOver();
+        return;
+      }
+    }
+
+    score += 0.016;
+    scoreEl.textContent = Math.floor(score);
+  }
+
+  function draw() {
+    drawRoad();
+    for (const e of enemies) drawCar(e.x, e.y, e.w, e.h, e.color, false);
+    drawCar(player.x, player.y, player.w, player.h, playing ? '#00e676' : '#555', playing);
+    if (!playing && !overlay.classList.contains('hidden')) return;
+  }
+
+  function loop() {
+    update();
+    draw();
+    animId = requestAnimationFrame(loop);
+  }
+
+  function startGame() {
+    reset();
+    playing = true;
+    scoreEl.textContent = '0';
+    overlay.classList.add('hidden');
+  }
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target.closest('.game-overlay')) {
+      startGame();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+      keys.left = true;
+      e.preventDefault();
+      if (!playing && !overlay.classList.contains('hidden')) startGame();
+    }
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+      keys.right = true;
+      e.preventDefault();
+      if (!playing && !overlay.classList.contains('hidden')) startGame();
+    }
+    if (e.key === ' ' && !playing) {
+      e.preventDefault();
+      startGame();
+    }
+  });
+  document.addEventListener('keyup', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+  });
+
+  canvas.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    if (!playing) { startGame(); return; }
+    const rect = canvas.getBoundingClientRect();
+    const touchX = e.touches[0].clientX - rect.left;
+    const mid = rect.width / 2;
+    if (touchX < mid) keys.left = true;
+    else keys.right = true;
+  });
+  canvas.addEventListener('touchend', (e) => {
+    keys.left = false;
+    keys.right = false;
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      if (!animId) loop();
+    } else {
+      if (animId) { cancelAnimationFrame(animId); animId = null; }
+    }
+  }, { threshold: 0.1 });
+  observer.observe(canvas);
+
+  draw();
+}
+
+// ══════════════════════════════════════════
+//  CONTACT FORM
+// ══════════════════════════════════════════
+function toast(msg, icon = 'fas fa-check-circle') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<i class="${icon}"></i> ${msg}`;
+  c.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .3s'; setTimeout(() => t.remove(), 300); }, 4000);
+}
+
+function initContactForm() {
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    const name = document.getElementById('cfName').value.trim();
+    const phone = document.getElementById('cfPhone').value.trim();
+    const email = document.getElementById('cfEmail').value.trim();
+    const serviceEl = document.getElementById('cfService');
+    const service = serviceEl ? serviceEl.options[serviceEl.selectedIndex]?.text || '' : '';
+    const msg = document.getElementById('cfMsg').value.trim();
+    if (!name || !phone || !msg) {
+      toast(currentLang === 'ua' ? "Будь ласка, заповніть всі обов'язкові поля" : 'Por favor, completa todos los campos obligatorios', 'fas fa-exclamation-circle');
+      return;
+    }
+    btn.disabled = true;
+    btn.querySelector('span').textContent = currentLang === 'ua' ? 'Надсилання…' : 'Enviando…';
+    try {
+      const r = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, phone, email, service, message: msg }),
+      });
+      const d = await r.json();
+      if (r.ok && d.success) {
+        toast(currentLang === 'ua' ? 'Дякуємо! Ми зв\'яжемося з вами найближчим часом.' : '¡Gracias! Te contactaremos en breve.');
+        form.reset();
+      } else {
+        toast(d.error || 'Error', 'fas fa-exclamation-circle');
+      }
+    } catch {
+      toast(currentLang === 'ua' ? 'Помилка з\'єднання. Спробуйте пізніше.' : 'Error de conexión. Inténtalo más tarde.', 'fas fa-exclamation-circle');
+    } finally {
+      btn.disabled = false;
+      btn.querySelector('span').textContent = currentLang === 'ua' ? 'Надіслати' : 'Enviar mensaje';
+    }
+  });
+}
+
+// ══════════════════════════════════════════
+//  BACK TO TOP
+// ══════════════════════════════════════════
+function initBackToTop() {
+  const btn = document.getElementById('backToTop');
+  const progress = document.getElementById('scrollProgress');
+  let ticking = false;
+  const onScroll = () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        if (progress) progress.style.width = pct + '%';
+        if (btn) btn.classList.toggle('visible', scrollTop > 300);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  if (btn) btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+// ══════════════════════════════════════════
+//  SMOOTH ANCHOR LINKS
+// ══════════════════════════════════════════
+function initSmoothLinks() {
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const el = document.querySelector(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+}
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  applyLanguage(currentLang);
+  initLangToggle();
+  initMobileMenu();
+  initServiceModal();
+  initContactForm();
+  initSmoothLinks();
+  initBackToTop();
+  initAnimations();
+  initNavScroll();
+  initCarousel();
+  initGame();
+});
+</script>
+
+
+</body></html>

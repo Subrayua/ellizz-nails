@@ -420,20 +420,22 @@ section { padding: 120px 60px; position: relative; }
 .about-card-main {
   width: 320px; height: 380px;
   top: 0; left: 0;
-  background: linear-gradient(160deg, var(--lavender) 0%, var(--lavender-deep) 100%);
-  display: flex; align-items: center; justify-content: center;
   position: relative; overflow: hidden;
+  background-size: cover;
+  background-position: center;
 }
 .about-card-main::before {
-  content: '💅'; font-size: 5rem;
-  position: relative; z-index: 2;
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(160deg, rgba(201,184,216,.3) 0%, rgba(139,114,168,.4) 100%);
+  z-index: 1;
 }
 .about-card-main::after {
-  content: '';
-  position: absolute; top: -30%; right: -30%;
-  width: 200px; height: 200px;
-  background: radial-gradient(circle, rgba(255,255,255,.2) 0%, transparent 70%);
-  border-radius: 50%;
+  content: '💅';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 5rem; z-index: 2;
+  filter: drop-shadow(0 4px 20px rgba(0,0,0,.2));
 }
 .about-card-side {
   width: 200px;
@@ -1394,10 +1396,10 @@ footer {
 <section id="hero">
   <div class="hero-left">
     <div class="hero-badge-mobile">💅</div>
-    <div class="hero-eyebrow" data-l10n="hero.eyebrow">Manicura y extensiones · Parla, Madrid</div>
+    <div class="hero-eyebrow" data-l10n="hero.eyebrow">Manicura y diseños · Parla, Madrid</div>
     <h1 class="hero-title" data-l10n="hero.title">Cuidado y estilo<br>para tus<br><em>uñas</em></h1>
     <p class="hero-desc" data-l10n="hero.desc">
-      Manicura y extensiones con atención personalizada en Parla, Madrid.
+      Manicura y diseños con atención personalizada en Parla, Madrid.
       Instrumentos esterilizados, materiales de calidad y cuidado en cada detalle.
     </p>
     <div class="hero-actions">
@@ -1446,7 +1448,7 @@ footer {
 <!-- ABOUT -->
 <section id="about">
   <div class="about-visual reveal">
-    <div class="about-card about-card-main"></div>
+    <div class="about-card about-card-main" id="aboutCardMain"></div>
     <div class="about-card about-card-side">
       <div class="card-num">5★</div>
       <div class="card-desc" data-l10n="about.card">Atención personal<br>con cita previa</div>
@@ -1458,7 +1460,7 @@ footer {
     <h2 class="section-title" data-l10n="about.title">Hola,<br>soy <em>Ellizz</em>,<br>tu manicurista</h2>
     <p class="about-desc" data-l10n="about.desc">
       Creo manicuras bonitas y cuidadas para cada estilo. Puedes reservar manicura o
-      extensiones de uñas y comentar el acabado que buscas. Tu comodidad y seguridad son mi prioridad.
+      diseños personalizados y comentar el acabado que buscas. Tu comodidad y seguridad son mi prioridad.
     </p>
     <div class="about-features">
       <div class="about-feature">
@@ -1498,8 +1500,8 @@ footer {
     </div>
     <div class="service-card reveal">
       <div class="service-emoji">✨</div>
-      <div class="service-name" data-l10n="service2.name">Extensiones de uñas</div>
-      <div class="service-desc" data-l10n="service2.desc">Extensiones adaptadas a la forma y longitud que buscas, con asesoramiento personalizado.</div>
+      <div class="service-name" data-l10n="service2.name">Diseños de uñas</div>
+      <div class="service-desc" data-l10n="service2.desc">Diseños adaptados a la forma y longitud que buscas, con asesoramiento personalizado.</div>
       <div class="service-price">
         <span class="price-amount" data-l10n="service2.price">por confirmar</span>
         <span class="price-time" data-l10n="service2.time">—</span>
@@ -1597,7 +1599,7 @@ footer {
           <div class="cs-dropdown" id="csDropdown">
             <div class="cs-option" data-value="" data-l10n="booking.service_placeholder">— Elige un servicio —</div>
             <div class="cs-option" data-value="Manicura" data-l10n="booking.service1_opt">Manicura · desde 25€</div>
-            <div class="cs-option" data-value="Extensiones de uñas" data-l10n="booking.service2_opt">Extensiones de uñas · desde 40€</div>
+            <div class="cs-option" data-value="Diseños" data-l10n="booking.service2_opt">Diseños · desde 40€</div>
           </div>
         </div>
       </div>
@@ -1689,7 +1691,7 @@ footer {
       <div class="contact-icon">💅</div>
       <div>
         <div class="contact-label" data-l10n="contact.services_label">Servicios</div>
-        <div class="contact-val" data-l10n="contact.services_val">Manicura · Extensiones de uñas</div>
+        <div class="contact-val" data-l10n="contact.services_val">Manicura · Diseños</div>
       </div>
     </div>
     <div class="contact-item">
@@ -1749,9 +1751,9 @@ const LOCALES = {
     'nav.portfolio': 'Trabajos',
     'nav.contact': 'Contacto',
     'nav.book': 'Reservar',
-    'hero.eyebrow': 'Manicura y extensiones · Parla, Madrid',
+    'hero.eyebrow': 'Manicura y diseños · Parla, Madrid',
     'hero.title': 'Cuidado y estilo<br>para tus<br><em>uñas</em>',
-    'hero.desc': 'Manicura y extensiones con atención personalizada en Parla, Madrid. Instrumentos esterilizados, materiales de calidad y cuidado en cada detalle.',
+    'hero.desc': 'Manicura y diseños con atención personalizada en Parla, Madrid. Instrumentos esterilizados, materiales de calidad y cuidado en cada detalle.',
     'hero.book': '✦ Reservar online',
     'hero.work': 'Ver trabajos',
     'hero.scroll': 'Descubre más',
@@ -1762,7 +1764,7 @@ const LOCALES = {
     'hero.badge': 'Próxima cita disponible',
     'about.label': 'Sobre mí',
     'about.title': 'Hola,<br>soy <em>Ellizz</em>,<br>tu manicurista',
-    'about.desc': 'Creo manicuras bonitas y cuidadas para cada estilo. Puedes reservar manicura o extensiones de uñas y comentar el acabado que buscas. Tu comodidad y seguridad son mi prioridad.',
+    'about.desc': 'Creo manicuras bonitas y cuidadas para cada estilo. Puedes reservar manicura o diseños personalizados y comentar el acabado que buscas. Tu comodidad y seguridad son mi prioridad.',
     'about.feat1': 'Esterilización de instrumentos después de cada cita',
     'about.feat2': 'Materiales de calidad para un acabado duradero',
     'about.feat3': 'Diseños adaptados a tu estilo y a tus preferencias',
@@ -1775,15 +1777,15 @@ const LOCALES = {
     'service1.desc': 'Cuidado de uñas y cutículas con acabado limpio y elegante.',
     'service1.price': 'desde 15€',
     'service1.time': '1–2 h',
-    'service2.name': 'Extensiones de uñas',
-    'service2.desc': 'Extensiones adaptadas a la forma y longitud que buscas, con asesoramiento personalizado.',
+    'service2.name': 'Diseños de uñas',
+    'service2.desc': 'Diseños adaptados a la forma y longitud que buscas, con asesoramiento personalizado.',
     'service2.price': 'por confirmar',
     'service2.time': '—',
     'portfolio.label': 'Mis trabajos',
     'portfolio.title': 'Ideas para<br><em>inspirarte</em>',
     'portfolio.tag1': 'Nail art · Pastel',
     'portfolio.tag2': 'Manicura francesa',
-    'portfolio.tag3': 'Extensiones · Gel',
+    'portfolio.tag3': 'Diseños · Gel',
     'portfolio.tag4': 'Brillo · Ombré',
     'portfolio.tag5': 'Minimalismo · Lavanda',
     'booking.label': 'Reserva online',
@@ -1800,7 +1802,7 @@ const LOCALES = {
     'booking.service_label': 'Elige un servicio',
     'booking.service_placeholder': '— Elige un servicio —',
     'booking.service1_opt': 'Manicura · desde 15€',
-    'booking.service2_opt': 'Extensiones de uñas · por confirmar',
+    'booking.service2_opt': 'Diseños · por confirmar',
     'booking.comment_label': 'Comentario (opcional)',
     'booking.comment_placeholder': 'Diseño, alergias, preferencias…',
     'booking.name_label': 'Tu nombre *',
@@ -1828,7 +1830,7 @@ const LOCALES = {
     'contact.zone_label': 'Zona',
     'contact.zone_val': 'Parla, Madrid · atención con cita previa',
     'contact.services_label': 'Servicios',
-    'contact.services_val': 'Manicura · Extensiones de uñas',
+    'contact.services_val': 'Manicura · Diseños',
     'contact.hours_label': 'Horario',
     'contact.hours_val': 'Lun–Vie: 16:00–20:00 · Sáb–Dom: 14:00–20:00',
     'contact.telegram_label': 'Telegram',
@@ -1849,20 +1851,20 @@ const LOCALES = {
     'nav.portfolio': 'Роботи',
     'nav.contact': 'Контакти',
     'nav.book': 'Записатись',
-    'hero.eyebrow': 'Манікюр та нарощування · Парла, Мадрид',
+    'hero.eyebrow': 'Манікюр та дизайн · Parla, Madrid',
     'hero.title': 'Догляд та стиль<br>для ваших<br><em>нігтів</em>',
-    'hero.desc': 'Манікюр та нарощування з індивідуальним підходом у Парлі, Мадрид. Стерильні інструменти, якісні матеріали та увага до кожної деталі.',
+    'hero.desc': 'Манікюр та дизайн з індивідуальним підходом у Parla, Madrid. Стерильні інструменти, якісні матеріали та увага до кожної деталі.',
     'hero.book': '✦ Записатись онлайн',
     'hero.work': 'Роботи',
     'hero.scroll': 'Дізнатись більше',
-    'hero.stat1': 'Парла',
+    'hero.stat1': 'Parla',
     'hero.stat1l': 'Мадрид',
     'hero.stat2l': 'Доступні послуги',
     'hero.stat3l': 'Днів для запису',
     'hero.badge': 'Найближчий вільний час',
     'about.label': 'Про мене',
     'about.title': 'Привіт,<br>я <em>Ellizz</em>,<br>твій майстер манікюру',
-    'about.desc': 'Я створюю красиві та доглянуті манікюри для будь-якого стилю. Ви можете записатись на манікюр або нарощування нігтів та обговорити бажаний дизайн. Ваш комфорт та безпека — мій пріоритет.',
+    'about.desc': 'Я створюю красиві та доглянуті манікюри для будь-якого стилю. Ви можете записатись на манікюр або дизайн та обговорити бажане покриття. Ваш комфорт та безпека — мій пріоритет.',
     'about.feat1': 'Стерилізація інструментів після кожного клієнта',
     'about.feat2': 'Якісні матеріали для довговічного покриття',
     'about.feat3': 'Дизайн під ваш стиль та вподобання',
@@ -1875,15 +1877,15 @@ const LOCALES = {
     'service1.desc': 'Догляд за нігтями та кутикулою з чистим та елегантним покриттям.',
     'service1.price': 'від 15€',
     'service1.time': '1–2 год',
-    'service2.name': 'Нарощування нігтів',
-    'service2.desc': 'Нарощування адаптоване до форми та довжини, яку ви бажаєте, з індивідуальною консультацією.',
+    'service2.name': 'Дизайн нігтів',
+    'service2.desc': 'Дизайн адаптований до форми та довжини, яку ви бажаєте, з індивідуальною консультацією.',
     'service2.price': 'за домовленністю',
     'service2.time': '2–3 год',
     'portfolio.label': 'Мої роботи',
     'portfolio.title': 'Ідеї для<br><em>натхнення</em>',
     'portfolio.tag1': 'Нейл-арт · Пастель',
     'portfolio.tag2': 'Французький манікюр',
-    'portfolio.tag3': 'Нарощування · Гель',
+    'portfolio.tag3': 'Дизайн · Гель',
     'portfolio.tag4': 'Блиск · Омбре',
     'portfolio.tag5': 'Мінімалізм · Лаванда',
     'booking.label': 'Онлайн запис',
@@ -1900,7 +1902,7 @@ const LOCALES = {
     'booking.service_label': 'Оберіть послугу',
     'booking.service_placeholder': '— Оберіть послугу —',
     'booking.service1_opt': 'Манікюр · від 15€',
-    'booking.service2_opt': 'Нарощування нігтів · за домовленністю',
+    'booking.service2_opt': 'Дизайн · за домовленністю',
     'booking.comment_label': 'Коментар (необов\'язково)',
     'booking.comment_placeholder': 'Дизайн, алергія, побажання…',
     'booking.name_label': 'Ім\'я *',
@@ -1926,16 +1928,16 @@ const LOCALES = {
     'contact.label': 'Контакти',
     'contact.title': 'Де мене<br><em>знайти</em>',
     'contact.zone_label': 'Район',
-    'contact.zone_val': 'Парла, Мадрид · за попереднім записом',
+    'contact.zone_val': 'Parla, Madrid · за попереднім записом',
     'contact.services_label': 'Послуги',
-    'contact.services_val': 'Манікюр · Нарощування нігтів',
+    'contact.services_val': 'Манікюр · Дизайн',
     'contact.hours_label': 'Години роботи',
     'contact.hours_val': 'Пн–Пт: 16:00–20:00 · Сб–Нд: 14:00–20:00',
     'contact.telegram_label': 'Telegram',
     'contact.telegram_val': '@ellizzabez',
     'contact.instagram_label': 'Instagram',
     'contact.instagram_val': '@nails.ellizzbeauty',
-    'footer.copyright': '© 2026 Ellizz.Nails · Парла, Мадрид',
+    'footer.copyright': '© 2026 Ellizz.Nails · Parla, Madrid',
     'footer.about': 'Про мене',
     'footer.services': 'Послуги',
     'footer.book': 'Записатись',
@@ -2476,6 +2478,20 @@ loadPortfolioPhotos();
 setTimeout(() => {
   document.querySelectorAll('.hero-badge-mobile').forEach(el => el.classList.add('show'));
 }, 200);
+
+// Set random photo as about card background
+(async function setAboutPhoto() {
+  try {
+    const r = await fetch(`${API_BASE}/photos`);
+    const d = await r.json();
+    const images = d.images || [];
+    if (images.length) {
+      const pick = images[Math.floor(Math.random() * images.length)];
+      const card = document.getElementById('aboutCardMain');
+      card.style.backgroundImage = `url(/images/${pick}?v=${Date.now()})`;
+    }
+  } catch {}
+})();
 
 /* ══════════════════════════════════════════
    PORTFOLIO PHOTOS (dynamic from API)

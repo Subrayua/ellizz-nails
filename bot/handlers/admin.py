@@ -1,18 +1,19 @@
 import logging
 import os
 import time
-from datetime import timedelta
+from datetime import date, timedelta
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, InputMediaPhoto, Update
 from telegram.ext import ContextTypes
 
 from config import ADMIN_USERNAME
 from database import set_setting, get_client_by_phone, get_client_by_id, get_client_bookings, get_all_clients, migrate_bookings_to_clients
-from keyboards.menus import admin_booking_actions, admin_menu
+from keyboards.menus import admin_booking_actions, admin_menu, confirmed_booking_actions
 from services.booking_service import (
     approve_booking,
     block_day,
     cancel_booking,
+    complete_booking,
     format_date_ua,
     free_slot,
     get_booking,
@@ -21,6 +22,7 @@ from services.booking_service import (
     list_bookings_for_date,
     list_bookings_for_week,
     list_pending_bookings,
+    list_week_schedule,
     today,
 )
 from services.notification_service import notify_client_approved, notify_client_rejected
@@ -87,11 +89,14 @@ async def master_menu(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     _remember_admin_chat(update)
     pending_count = len(list_pending_bookings(limit=100))
     today_count = len(list_bookings_for_date(today().isoformat()))
+    schedule = list_week_schedule()
+    week_count = sum(len(bookings) for bookings in schedule.values())
     await update.message.reply_text(
         "💅 <b>Кабінет майстра</b>\n"
         "━━━━━━━━━━━━━━\n"
         f"🕊️ Очікують підтвердження: <b>{pending_count}</b>\n"
-        f"📅 Записів сьогодні: <b>{today_count}</b>\n\n"
+        f"📅 Сьогодні: <b>{today_count}</b>\n"
+        f"🗓️ На тижні: <b>{week_count}</b>\n\n"
         "Оберіть потрібний розділ нижче.",
         reply_markup=admin_menu(),
         parse_mode="HTML",
@@ -126,12 +131,30 @@ async def tomorrow_bookings(update: Update, context: ContextTypes.DEFAULT_TYPE) 
     await _send_booking_list(update, "🌙 Записи на завтра", list_bookings_for_date(day.isoformat()))
 
 
-async def week_bookings(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+async def week_schedule(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if not _is_admin(update):
         await _deny(update)
         return
     _remember_admin_chat(update)
-    await _send_booking_list(update, "🗓️ Записи на найближчі 7 днів", list_bookings_for_week())
+    schedule = list_week_schedule()
+    if not schedule:
+        await update.message.reply_text("📅 Розклад на цей тиждень порожній.", reply_markup=admin_menu())
+        return
+    total = sum(len(bookings) for bookings in schedule.values())
+    lines = ["📅 <b>Розклад на тиждень</b>\n"]
+    for day_iso in sorted(schedule):
+        d = date.fromisoformat(day_iso)
+        day_name = format_date_ua(day_iso).split(",")[0] if "," in format_date_ua(day_iso) else format_date_ua(day_iso)
+        lines.append(f"📆 {format_date_ua(day_iso)}")
+        for b in schedule[day_iso]:
+            name = b.get("name") or "—"
+            phone = b.get("phone") or "—"
+            service = b.get("service") or "—"
+            done = " ✅" if b.get("completed_at") else ""
+            lines.append(f"  {b['time_slot']} — {name} {phone} 💅 {service}{done}")
+        lines.append("")
+    lines.append(f"━━━━━━━━━━━━━━\n✅ Всього: {total} записів")
+    await update.message.reply_text("\n".join(lines), reply_markup=admin_menu(), parse_mode="HTML")
 
 
 async def blocked_days(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -197,10 +220,11 @@ async def bookings(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await update.message.reply_text("📋 Підтверджених записів немає.", reply_markup=admin_menu())
         return
 
-    lines = ["📋 Підтверджені записи\n"]
     for row in rows:
-        lines.append(_booking_card(row, "✅ Підтверджено"))
-    await update.message.reply_text("\n\n".join(lines), reply_markup=admin_menu())
+        await update.message.reply_text(
+            _booking_card(row, "✅ Підтверджено"),
+            reply_markup=confirmed_booking_actions(row["id"]),
+        )
 
 
 async def handle_booking_action(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -209,8 +233,8 @@ async def handle_booking_action(update: Update, context: ContextTypes.DEFAULT_TY
         return
 
     query = update.callback_query
-    await query.answer()
     try:
+        await query.answer()
         _remember_admin_chat(update)
         _, action, raw_booking_id = query.data.split(":")
         booking_id = int(raw_booking_id)
@@ -223,6 +247,15 @@ async def handle_booking_action(update: Update, context: ContextTypes.DEFAULT_TY
 
             await query.edit_message_text(_booking_card(booking, "✅ Підтверджено майстром"))
             await notify_client_approved(context, booking)
+            return
+
+        if action == "complete":
+            booking = complete_booking(booking_id)
+            if not booking:
+                await query.edit_message_text("Запис не знайдено або вже завершено.")
+                return
+
+            await query.edit_message_text(_booking_card(booking, "🔖 Завершено"))
             return
 
         booking = get_booking(booking_id)

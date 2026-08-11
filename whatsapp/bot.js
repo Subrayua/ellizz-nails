@@ -581,8 +581,19 @@ setInterval(async () => {
         continue;
       }
       try {
-        const message = item.message.replace(/<[^>]+>/g, '');
-        await client.sendMessage(recipient, message);
+        const raw = item.message;
+        if (raw.startsWith('IMG:')) {
+          const imgPath = raw.slice(4).trim();
+          if (fs.existsSync(imgPath)) {
+            const media = MessageMedia.fromFilePath(imgPath);
+            await client.sendMessage(recipient, media, { caption: '📸 GarAuto — скріншот сайту' });
+          } else {
+            await client.sendMessage(recipient, `❌ Файл не знайдено: ${imgPath}`);
+          }
+        } else {
+          const message = raw.replace(/<[^>]+>/g, '');
+          await client.sendMessage(recipient, message);
+        }
         await db.markOutboundNotification(item.id);
         log('INFO', `Outbound #${item.id} sent to ${recipient}`);
       } catch (e) {

@@ -17,7 +17,7 @@ from config import LOG_FILE, REMINDER_HOURS_BEFORE
 from database import init_db, log_event
 from handlers import admin, booking, start
 from services.booking_service import due_reminders, mark_reminded
-from services.notification_service import send_due_reminders
+from services.notification_service import notify_admin_reminder, send_due_reminders
 
 warnings.filterwarnings("ignore", message="If 'per_message=False'.*", category=PTBUserWarning)
 
@@ -38,6 +38,7 @@ async def reminders_job(context) -> None:
     for row in due_reminders(REMINDER_HOURS_BEFORE):
         try:
             await send_due_reminders(context, [row])
+            await notify_admin_reminder(context, row)
             mark_reminded(row["id"])
         except Exception as exc:
             logging.exception("Failed to send reminder for booking %s", row["id"])
@@ -82,23 +83,21 @@ def build_app() -> Application:
     app.add_handler(CommandHandler("bookings", admin.bookings))
     app.add_handler(CommandHandler("blockday", admin.blockday))
     app.add_handler(CommandHandler("freeslot", admin.freeslot))
-    app.add_handler(CommandHandler("adminid", admin.adminid))
     app.add_handler(CommandHandler("cliente", admin.cliente))
     app.add_handler(CommandHandler("clientes", admin.clientes))
     app.add_handler(CommandHandler("migrate", admin.migrate))
-    app.add_handler(CallbackQueryHandler(admin.handle_booking_action, pattern="^admin:(confirm|cancel):\\d+$"))
+    app.add_handler(CallbackQueryHandler(admin.handle_booking_action, pattern="^admin:(confirm|cancel|complete):\\d+$"))
 
     app.add_handler(booking_conversation)
     app.add_handler(CommandHandler("cancel", admin.cancel))
     app.add_handler(MessageHandler(filters.Regex("^🕊️ Очікують підтвердження$"), admin.pending))
     app.add_handler(MessageHandler(filters.Regex("^📅 Сьогодні$"), admin.today_bookings))
     app.add_handler(MessageHandler(filters.Regex("^🌙 Завтра$"), admin.tomorrow_bookings))
-    app.add_handler(MessageHandler(filters.Regex("^🗓️ Тиждень$"), admin.week_bookings))
-    app.add_handler(MessageHandler(filters.Regex("^📋 Підтверджені записи$"), admin.bookings))
+    app.add_handler(MessageHandler(filters.Regex("^🗓️ Розклад$"), admin.week_schedule))
+    app.add_handler(MessageHandler(filters.Regex("^📋 Підтверджені$"), admin.bookings))
     app.add_handler(MessageHandler(filters.Regex("^🚫 Заблоковані дні$"), admin.blocked_days))
     app.add_handler(MessageHandler(filters.Regex("^🛠️ Керування слотами$"), admin.slot_help))
     app.add_handler(MessageHandler(filters.Regex("^🔄 Оновити меню$"), admin.master_menu))
-    app.add_handler(MessageHandler(filters.Regex("^🆔 Мій chat_id$"), admin.adminid))
     app.add_handler(MessageHandler(filters.Regex("^(💵 Ціни|💵 Precios)$"), start.prices))
     app.add_handler(MessageHandler(filters.Regex("^📸 Instagram$"), start.instagram))
     app.add_handler(MessageHandler(filters.Regex("^(🖼️ Роботи|🖼️ Trabajos)$"), start.portfolio))

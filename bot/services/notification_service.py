@@ -1,3 +1,4 @@
+import logging
 from html import escape
 
 from telegram.ext import ContextTypes
@@ -109,3 +110,31 @@ async def _notify_client(context: ContextTypes.DEFAULT_TYPE, booking: dict, mess
 async def send_due_reminders(context: ContextTypes.DEFAULT_TYPE, bookings: list[dict]) -> None:
     for booking in bookings:
         await _notify_client(context, booking, reminder_message(booking))
+
+
+def admin_reminder_text(booking: dict) -> str:
+    name = escape(booking.get("name") or "—")
+    phone = escape(booking.get("phone") or "—")
+    service = escape(booking.get("service") or "—")
+    return (
+        "⏰ <b>Нагадування про запис</b>\n"
+        "━━━━━━━━━━━━━━\n"
+        f"👤 {name}\n"
+        f"📞 {phone}\n"
+        f"📅 {format_date_ua(booking['date'])}\n"
+        f"🕓 {booking['time_slot']}\n"
+        f"💅 {service}"
+    )
+
+
+async def notify_admin_reminder(context: ContextTypes.DEFAULT_TYPE, booking: dict) -> None:
+    admin_chat_id = ADMIN_CHAT_ID or get_setting("admin_chat_id")
+    if admin_chat_id:
+        try:
+            await context.bot.send_message(
+                chat_id=int(admin_chat_id),
+                text=admin_reminder_text(booking),
+                parse_mode="HTML",
+            )
+        except Exception:
+            logging.exception("Failed to send admin reminder")

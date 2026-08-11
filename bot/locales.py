@@ -60,7 +60,7 @@ TEXTS = {
             "▫️ Сучасні матеріали та дизайни\n"
             "▫️ Тепла, приємна атмосфера ☕️\n\n"
             "💖 <b>Оплата — тільки за матеріал!</b>\n\n"
-            "Місце знаходиться в <b>Парлі</b> (Calle Carolina Coronado, 15).\n\n"
+            "Місце знаходиться в <b>Parla</b> (Calle Carolina Coronado, 15).\n\n"
             "Нижче можете обрати дію 👇"
         ),
         "book": "📅 Записатись",
@@ -73,9 +73,8 @@ TEXTS = {
             "💵 <b>Прайс Ellizz Nails</b>\n"
             "━━━━━━━━━━━━━━\n"
             "💅 Манікюр (моделі) — від 15€\n"
-            "✨ Нарощування нігтів — за домовленністю\n"
-            "✨ Покриття гель-лаком — за домовленністю\n"
-            "🎨 Дизайн — за домовленністю\n\n"
+            "💅 Манікюр з дизайном — за домовленністю\n"
+            "✨ Покриття гель-лаком — за домовленністю\n\n"
             "Точна ціна залежить від дизайну та довжини."
         ),
         "info_text": (
@@ -177,9 +176,8 @@ TEXTS = {
             "💵 <b>Precios Ellizz Nails</b>\n"
             "━━━━━━━━━━━━━━\n"
             "💅 Manicura (modelo) — desde 15€\n"
-            "✨ Extensiones de uñas — por confirmar\n"
-            "✨ Esmaltado semipermanente — por confirmar\n"
-            "🎨 Diseño — según el trabajo\n\n"
+            "💅 Manicura con diseño — por confirmar\n"
+            "✨ Esmaltado semipermanente — por confirmar\n\n"
             "El precio final depende del diseño y la longitud."
         ),
         "info_text": (

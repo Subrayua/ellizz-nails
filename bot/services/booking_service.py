@@ -201,7 +201,7 @@ def submit_booking_request(booking_id: int, user_id: int, name: str, phone: str 
         )
         # Link or create client profile
         if phone:
-            client_id = find_or_create_client(phone, name=name, language="uk", source="telegram")
+            client_id = find_or_create_client(phone, name=name, language="uk", source="telegram", conn=conn)
             conn.execute(
                 "UPDATE bookings SET client_id = ? WHERE id = ?",
                 (client_id, booking_id),
@@ -228,7 +228,7 @@ def approve_booking(booking_id: int) -> dict | None:
         approved = conn.execute("SELECT * FROM bookings WHERE id = ?", (booking_id,)).fetchone()
         log_event("booking_approved", f"Booking {booking_id} approved by admin", conn)
         if approved and approved["client_id"]:
-            update_client_stats(approved["client_id"])
+            update_client_stats(approved["client_id"], conn)
         return dict(approved)
 
 
@@ -304,6 +304,28 @@ def list_bookings_for_week() -> list[dict]:
         return [dict(row) for row in rows]
 
 
+def list_week_schedule() -> dict[str, list[dict]]:
+    start = today()
+    end = start + timedelta(days=7)
+    cleanup_expired_reservations()
+    with get_db() as conn:
+        rows = conn.execute(
+            """
+            SELECT * FROM bookings
+            WHERE date >= ? AND date < ? AND status = ?
+            ORDER BY date ASC, time_slot ASC
+            """,
+            (start.isoformat(), end.isoformat(), STATUS_BOOKED),
+        ).fetchall()
+        schedule: dict[str, list[dict]] = {}
+        for row in rows:
+            d = row["date"]
+            if d not in schedule:
+                schedule[d] = []
+            schedule[d].append(dict(row))
+        return schedule
+
+
 def list_blocked_days() -> list[dict]:
     with get_db() as conn:
         rows = conn.execute(
@@ -320,6 +342,23 @@ def get_booking(booking_id: int) -> dict | None:
         return dict(row) if row else None
 
 
+def complete_booking(booking_id: int) -> dict | None:
+    with get_db() as conn:
+        row = conn.execute(
+            "SELECT * FROM bookings WHERE id = ? AND status = ?",
+            (booking_id, STATUS_BOOKED),
+        ).fetchone()
+        if not row:
+            return None
+        conn.execute(
+            "UPDATE bookings SET completed_at = ?, updated_at = ? WHERE id = ?",
+            (utc_now_iso(), utc_now_iso(), booking_id),
+        )
+        completed = conn.execute("SELECT * FROM bookings WHERE id = ?", (booking_id,)).fetchone()
+        log_event("booking_completed", f"Booking {booking_id} completed", conn)
+        return dict(completed)
+
+
 def cancel_booking(booking_id: int) -> bool:
     with get_db() as conn:
         row = conn.execute(
@@ -330,7 +369,7 @@ def cancel_booking(booking_id: int) -> bool:
             (STATUS_CANCELED, utc_now_iso(), booking_id, STATUS_RESERVED, STATUS_PENDING, STATUS_BOOKED),
         )
         if cursor.rowcount and row and row["client_id"]:
-            update_client_stats(row["client_id"])
+            update_client_stats(row["client_id"], conn)
         if cursor.rowcount:
             log_event("booking_canceled", f"Booking {booking_id} canceled", conn)
         return bool(cursor.rowcount)

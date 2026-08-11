@@ -26,8 +26,11 @@ env/
 *.db-journal
 
 # Logs
-*.log
+*.log*
 logs/
+
+# WhatsApp web cache
+.wwebjs_cache/
 
 # OS
 .DS_Store
